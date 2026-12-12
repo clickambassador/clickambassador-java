@@ -248,11 +248,18 @@ def load_ops():
 # ---------------------------------------------------------------- Java output
 
 USES = set()  # model names referenced by the file being rendered
+SHADOWED = set()  # names of the classes nested in the class being rendered: they hide a model of the same name
+
+
+def nested_names(cls):
+    return {n.name for n in cls.nested} | {x for n in cls.nested for x in nested_names(n)}
 
 
 def jt(t, request=False):
     k = t[0]
     if k == "ref":
+        if t[1] in SHADOWED:
+            return PKG + ".models." + t[1]
         USES.add(t[1])
         return t[1]
     if k == "obj":
@@ -317,6 +324,8 @@ def write(rel, package, body, extra_imports):
 
 
 def emit_model(cls):
+    SHADOWED.clear()
+    SHADOWED.update(nested_names(cls))
     body = record(cls, 0)
     write("models/" + cls.name + ".java", "models", body, [
         "com.fasterxml.jackson.annotation.JsonInclude", "com.fasterxml.jackson.annotation.JsonProperty",
@@ -326,6 +335,8 @@ def emit_model(cls):
 
 def emit_params(op):
     pc = op.params
+    SHADOWED.clear()
+    SHADOWED.update(nested_names(pc))
     required = [f for f in pc.fields if f.required]
     b = javadoc(["Input of {@code " + op.id + "}: " + esc(op.summary) + ".",
                  "Required: " + ", ".join(f.name for f in required) + "." if required else None], 0)
@@ -377,6 +388,7 @@ def op_doc(op, extra=None):
 
 
 def emit_resources(ops):
+    SHADOWED.clear()
     tree = {}  # path tuple -> {"ops": [...], "children": [...]}
     for op in ops:
         *path, _ = op.id.split(".")
