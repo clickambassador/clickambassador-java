@@ -87,10 +87,10 @@ public final class ConversionsResource {
   /**
    * Report a customer event for attribution.
    *
-   * <p>Report a customer event (lead, signup, purchase, renewal, refund). Name the creator once per customer with creatorCode or clickId; later events need only externalCustomerId. The bearer is an organization token or key, or the campaign's conversion secret (cas_...), which is how a program on another platform reports. The answer is { data: { attributed } }; false means no creator referred the customer. An attributed event creates the creator's commission, charged to the campaign; repeating an eventId changes nothing.
+   * <p>Report a customer event (lead, signup, purchase, renewal, refund). Name the creator once per customer with creatorCode or clickId; later events need only externalCustomerId. The bearer is an organization token or key, or the campaign's conversion secret (cas_...), which is how a program on another platform reports. The answer is { data: { attributed } }; false means no creator referred the customer. An attributed event creates the creator's commission, charged to the campaign; repeating an eventId changes nothing. With a token or key the commission counts against its daily cap, and passing it undoes the call.
    *
-   * <p>Operation {@code conversions.report}; audience business; scopes conversions:write.
-   * Flags: mutates, idempotent.
+   * <p>Operation {@code conversions.report}; audience business; scopes conversions:write, money:write.
+   * Flags: mutates, idempotent, moneyMovement.
    */
   public ConversionsReportResult report(ConversionsReportParams params) {
     return report(params, null);
@@ -99,10 +99,10 @@ public final class ConversionsResource {
   /**
    * Report a customer event for attribution.
    *
-   * <p>Report a customer event (lead, signup, purchase, renewal, refund). Name the creator once per customer with creatorCode or clickId; later events need only externalCustomerId. The bearer is an organization token or key, or the campaign's conversion secret (cas_...), which is how a program on another platform reports. The answer is { data: { attributed } }; false means no creator referred the customer. An attributed event creates the creator's commission, charged to the campaign; repeating an eventId changes nothing.
+   * <p>Report a customer event (lead, signup, purchase, renewal, refund). Name the creator once per customer with creatorCode or clickId; later events need only externalCustomerId. The bearer is an organization token or key, or the campaign's conversion secret (cas_...), which is how a program on another platform reports. The answer is { data: { attributed } }; false means no creator referred the customer. An attributed event creates the creator's commission, charged to the campaign; repeating an eventId changes nothing. With a token or key the commission counts against its daily cap, and passing it undoes the call.
    *
-   * <p>Operation {@code conversions.report}; audience business; scopes conversions:write.
-   * Flags: mutates, idempotent.
+   * <p>Operation {@code conversions.report}; audience business; scopes conversions:write, money:write.
+   * Flags: mutates, idempotent, moneyMovement.
    */
   public ConversionsReportResult report(ConversionsReportParams params, RequestOptions options) {
     return transport.execute(Operations.CONVERSIONS_REPORT, List.of(), params, options);
