@@ -12,7 +12,7 @@ import java.util.Map;
 /**
  * @param id Format: uuid.
  * @param userId Format: uuid.
- * @param kind One of: organization, creator.
+ * @param kind One of: organization, creator, account.
  * @param orgId Format: uuid. May be null.
  * @param creatorId Format: uuid. May be null.
  * @param dailySpendCapCents May be null.

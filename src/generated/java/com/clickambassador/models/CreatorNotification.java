@@ -13,6 +13,7 @@ import java.util.Map;
  * @param id Format: uuid.
  * @param body May be null.
  * @param href May be null.
+ * @param orgId Format: uuid. May be null.
  * @param readAt Format: date-time. May be null.
  * @param createdAt Format: date-time.
  */
@@ -23,5 +24,6 @@ public record CreatorNotification(
     @JsonProperty("title") String title,
     @JsonProperty("body") String body,
     @JsonProperty("href") String href,
+    @JsonProperty("orgId") String orgId,
     @JsonProperty("readAt") String readAt,
     @JsonProperty("createdAt") String createdAt) {}

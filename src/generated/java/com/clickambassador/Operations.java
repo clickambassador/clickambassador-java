@@ -8,6 +8,7 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import com.clickambassador.models.AccountOrganization;
 import com.clickambassador.models.AnalyticsOrganizationGetResult;
 import com.clickambassador.models.ApiToken;
 import com.clickambassador.models.Asset;
@@ -157,6 +158,14 @@ public final class Operations {
   public static final Operation<Me> ME_GET =
       new Operation<>("me.get", "GET", "/api/v1/me", new TypeReference<Me>() {}, true, false, true, false, false, false, false, false, false, "any", List.of(), List.of(), List.of(), null);
 
+  /** The organizations an account token can act in. */
+  public static final Operation<List<AccountOrganization>> ORGANIZATIONS_LIST =
+      new Operation<>("organizations.list", "GET", "/api/v1/organizations", new TypeReference<List<AccountOrganization>>() {}, true, false, true, false, false, false, false, false, false, "any", List.of(), List.of(), List.of(), null);
+
+  /** Create an organization with its first brand. */
+  public static final Operation<AccountOrganization> ORGANIZATIONS_CREATE =
+      new Operation<>("organizations.create", "POST", "/api/v1/organizations", new TypeReference<AccountOrganization>() {}, true, true, false, false, false, false, false, true, false, "any", List.of("organizations:write"), List.of(), List.of(), null);
+
   /** List API tokens. */
   public static final Operation<List<ApiToken>> TOKENS_LIST =
       new Operation<>("tokens.list", "GET", "/api/v1/tokens", new TypeReference<List<ApiToken>>() {}, true, false, true, false, false, false, false, false, false, "any", List.of("tokens:read"), List.of(), List.of(), null);
@@ -279,7 +288,7 @@ public final class Operations {
 
   /** Agree different pay with one creator, or put them back on the campaign's terms. */
   public static final Operation<Participation> PARTICIPATIONS_TERMS_SET =
-      new Operation<>("participations.terms.set", "PUT", "/api/v1/participations/{id}/terms", new TypeReference<Participation>() {}, true, true, true, false, false, false, false, true, false, "business", List.of("participations:write"), List.of("id"), List.of(), null);
+      new Operation<>("participations.terms.set", "PUT", "/api/v1/participations/{id}/terms", new TypeReference<Participation>() {}, true, true, true, false, true, false, false, true, false, "business", List.of("participations:write", "money:write"), List.of("id"), List.of(), null);
 
   /** Pay a hybrid campaign's fixed activity amount to a creator. */
   public static final Operation<ParticipationsActivityBonusPayResult> PARTICIPATIONS_ACTIVITY_BONUS_PAY =
@@ -307,7 +316,7 @@ public final class Operations {
 
   /** Approve, reject, flag or send back a publication. */
   public static final Operation<Publication> PUBLICATIONS_REVIEW =
-      new Operation<>("publications.review", "POST", "/api/v1/publications/{id}/review", new TypeReference<Publication>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("publications:write"), List.of("id"), List.of(), null);
+      new Operation<>("publications.review", "POST", "/api/v1/publications/{id}/review", new TypeReference<Publication>() {}, true, true, false, false, true, false, false, true, false, "business", List.of("publications:write", "money:write"), List.of("id"), List.of(), null);
 
   /** One publication with its view history. */
   public static final Operation<PublicationDetail> PUBLICATIONS_GET =
@@ -315,7 +324,7 @@ public final class Operations {
 
   /** Record a publication's view count by hand. */
   public static final Operation<PublicationsMetricsRecordResult> PUBLICATIONS_METRICS_RECORD =
-      new Operation<>("publications.metrics.record", "POST", "/api/v1/publications/{id}/metrics", new TypeReference<PublicationsMetricsRecordResult>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("publications:write"), List.of("id"), List.of(), null);
+      new Operation<>("publications.metrics.record", "POST", "/api/v1/publications/{id}/metrics", new TypeReference<PublicationsMetricsRecordResult>() {}, true, true, false, false, true, false, false, true, false, "business", List.of("publications:write", "money:write"), List.of("id"), List.of(), null);
 
   /** Referral results of an ambassador campaign, per ambassador. */
   public static final Operation<ConversionsListResponse> CONVERSIONS_LIST =
@@ -323,7 +332,7 @@ public final class Operations {
 
   /** Report a customer event for attribution. */
   public static final Operation<ConversionsReportResult> CONVERSIONS_REPORT =
-      new Operation<>("conversions.report", "POST", "/api/v1/conversions", new TypeReference<ConversionsReportResult>() {}, true, true, true, false, false, false, false, true, false, "business", List.of("conversions:write"), List.of(), List.of(), null);
+      new Operation<>("conversions.report", "POST", "/api/v1/conversions", new TypeReference<ConversionsReportResult>() {}, true, true, true, false, true, false, false, true, false, "business", List.of("conversions:write", "money:write"), List.of(), List.of(), null);
 
   /** The latest conversions of an ambassador campaign, one row per event. */
   public static final Operation<Page<ConversionEvent>> CONVERSIONS_EVENTS_LIST =
@@ -815,7 +824,7 @@ public final class Operations {
 
   /** Set how the creator is paid. */
   public static final Operation<CreatorPayoutProfile> PAYOUT_PROFILE_UPDATE =
-      new Operation<>("payout_profile.update", "PUT", "/api/v1/creator/payout-profile", new TypeReference<CreatorPayoutProfile>() {}, true, true, true, false, false, false, false, true, false, "creator", List.of("payouts:write"), List.of(), List.of(), null);
+      new Operation<>("payout_profile.update", "PUT", "/api/v1/creator/payout-profile", new TypeReference<CreatorPayoutProfile>() {}, true, true, true, false, true, false, false, true, false, "creator", List.of("payouts:write", "money:write"), List.of(), List.of(), null);
 
   /** Submit the creator's tax form. */
   public static final Operation<TaxFormSubmitResult> TAX_FORM_SUBMIT =
@@ -981,6 +990,8 @@ public final class Operations {
 
   static {
     BY_ID.put(ME_GET.id(), ME_GET);
+    BY_ID.put(ORGANIZATIONS_LIST.id(), ORGANIZATIONS_LIST);
+    BY_ID.put(ORGANIZATIONS_CREATE.id(), ORGANIZATIONS_CREATE);
     BY_ID.put(TOKENS_LIST.id(), TOKENS_LIST);
     BY_ID.put(TOKENS_CREATE.id(), TOKENS_CREATE);
     BY_ID.put(TOKENS_REVOKE.id(), TOKENS_REVOKE);

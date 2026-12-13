@@ -15,6 +15,7 @@ import java.util.Map;
  */
 public abstract class Resources {
   private final MeResource me;
+  private final OrganizationsResource organizations;
   private final TokensResource tokens;
   private final OperationsResource operations;
   private final CampaignsResource campaigns;
@@ -58,6 +59,7 @@ public abstract class Resources {
 
   protected Resources(Transport transport) {
     this.me = new MeResource(transport);
+    this.organizations = new OrganizationsResource(transport);
     this.tokens = new TokensResource(transport);
     this.operations = new OperationsResource(transport);
     this.campaigns = new CampaignsResource(transport);
@@ -105,6 +107,13 @@ public abstract class Resources {
    */
   public MeResource me() {
     return me;
+  }
+
+  /**
+   * Operations under {@code organizations}.
+   */
+  public OrganizationsResource organizations() {
+    return organizations;
   }
 
   /**

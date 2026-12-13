@@ -87,10 +87,10 @@ public final class PublicationsResource {
   /**
    * Approve, reject, flag or send back a publication.
    *
-   * <p>Decides on a submitted clip. `approve` verifies it, so its views earn from the campaign budget; `reject` ends it; `request_changes` sends it back to the creator; `flag` raises it for a fraud check. Every decision except `approve` needs a note the creator can read.
+   * <p>Decides on a submitted clip. `approve` verifies it, so its views earn from the campaign budget; `reject` ends it; `request_changes` sends it back to the creator; `flag` raises it for a fraud check. Every decision except `approve` needs a note the creator can read. What an approval credits at once counts against the token's daily cap; passing it undoes the call.
    *
-   * <p>Operation {@code publications.review}; audience business; scopes publications:write.
-   * Flags: mutates.
+   * <p>Operation {@code publications.review}; audience business; scopes publications:write, money:write.
+   * Flags: mutates, moneyMovement.
    */
   public Publication review(String id, PublicationsReviewParams params) {
     return review(id, params, null);
@@ -99,10 +99,10 @@ public final class PublicationsResource {
   /**
    * Approve, reject, flag or send back a publication.
    *
-   * <p>Decides on a submitted clip. `approve` verifies it, so its views earn from the campaign budget; `reject` ends it; `request_changes` sends it back to the creator; `flag` raises it for a fraud check. Every decision except `approve` needs a note the creator can read.
+   * <p>Decides on a submitted clip. `approve` verifies it, so its views earn from the campaign budget; `reject` ends it; `request_changes` sends it back to the creator; `flag` raises it for a fraud check. Every decision except `approve` needs a note the creator can read. What an approval credits at once counts against the token's daily cap; passing it undoes the call.
    *
-   * <p>Operation {@code publications.review}; audience business; scopes publications:write.
-   * Flags: mutates.
+   * <p>Operation {@code publications.review}; audience business; scopes publications:write, money:write.
+   * Flags: mutates, moneyMovement.
    */
   public Publication review(String id, PublicationsReviewParams params, RequestOptions options) {
     return transport.execute(Operations.PUBLICATIONS_REVIEW, List.of(id), params, options);

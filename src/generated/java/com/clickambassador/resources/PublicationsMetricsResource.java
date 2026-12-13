@@ -24,10 +24,10 @@ public final class PublicationsMetricsResource {
   /**
    * Record a publication's view count by hand.
    *
-   * <p>For a clip whose platform cannot be synced: stores the view count a reviewer read off the post as a manual snapshot and settles the clip, so views above what was already paid earn from the campaign budget at the campaign's rate. Returns what was credited now and the clip's total.
+   * <p>For a clip whose platform cannot be synced: stores the view count a reviewer read off the post as a manual snapshot and settles the clip, so views above what was already paid earn from the campaign budget at the campaign's rate. Returns what was credited now and the clip's total. What is credited counts against the token's daily cap; passing it undoes the call.
    *
-   * <p>Operation {@code publications.metrics.record}; audience business; scopes publications:write.
-   * Flags: mutates.
+   * <p>Operation {@code publications.metrics.record}; audience business; scopes publications:write, money:write.
+   * Flags: mutates, moneyMovement.
    */
   public PublicationsMetricsRecordResult record(String id, PublicationsMetricsRecordParams params) {
     return record(id, params, null);
@@ -36,10 +36,10 @@ public final class PublicationsMetricsResource {
   /**
    * Record a publication's view count by hand.
    *
-   * <p>For a clip whose platform cannot be synced: stores the view count a reviewer read off the post as a manual snapshot and settles the clip, so views above what was already paid earn from the campaign budget at the campaign's rate. Returns what was credited now and the clip's total.
+   * <p>For a clip whose platform cannot be synced: stores the view count a reviewer read off the post as a manual snapshot and settles the clip, so views above what was already paid earn from the campaign budget at the campaign's rate. Returns what was credited now and the clip's total. What is credited counts against the token's daily cap; passing it undoes the call.
    *
-   * <p>Operation {@code publications.metrics.record}; audience business; scopes publications:write.
-   * Flags: mutates.
+   * <p>Operation {@code publications.metrics.record}; audience business; scopes publications:write, money:write.
+   * Flags: mutates, moneyMovement.
    */
   public PublicationsMetricsRecordResult record(String id, PublicationsMetricsRecordParams params, RequestOptions options) {
     return transport.execute(Operations.PUBLICATIONS_METRICS_RECORD, List.of(id), params, options);
