@@ -14,6 +14,8 @@ import java.util.Map;
  * @param campaignId Format: uuid.
  * @param creatorId Format: uuid. May be null.
  * @param email May be null.
+ * @param platform One of: tiktok, instagram, youtube, facebook, x. May be null.
+ * @param handle May be null.
  * @param message May be null.
  * @param status One of: pending, accepted, revoked, expired.
  * @param expiresAt Format: date-time. May be null.
@@ -27,6 +29,8 @@ public record Invitation(
     @JsonProperty("token") String token,
     @JsonProperty("creatorId") String creatorId,
     @JsonProperty("email") String email,
+    @JsonProperty("platform") String platform,
+    @JsonProperty("handle") String handle,
     @JsonProperty("message") String message,
     @JsonProperty("followUpDays") List<Long> followUpDays,
     @JsonProperty("followUpsSent") Long followUpsSent,

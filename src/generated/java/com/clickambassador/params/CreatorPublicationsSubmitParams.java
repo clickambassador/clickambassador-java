@@ -58,6 +58,13 @@ public final class CreatorPublicationsSubmitParams extends Params {
     }
 
     /**
+     * Which of the brief's `angles` the clip takes; must be one of them when the brief lists any
+     */
+    public Builder angle(String angle) {
+      return putBody("angle", angle);
+    }
+
+    /**
      * The approved draft this clip was made from. Required when the campaign approves every publication first, or the creator's first one (422 says so) Format: uuid.
      */
     public Builder draftId(String draftId) {

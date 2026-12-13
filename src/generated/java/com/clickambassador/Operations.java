@@ -75,7 +75,9 @@ import com.clickambassador.models.CreatorPayoutProfile;
 import com.clickambassador.models.CreatorPerformance;
 import com.clickambassador.models.CreatorProfile;
 import com.clickambassador.models.CreatorPublication;
-import com.clickambassador.models.CreatorPublicationRow;
+import com.clickambassador.models.CreatorPublicationsAdCodeSetResult;
+import com.clickambassador.models.CreatorPublicationsSubmitResult;
+import com.clickambassador.models.CreatorPublicationsUpdateResult;
 import com.clickambassador.models.CreatorRecommendedCampaign;
 import com.clickambassador.models.CreatorRecord;
 import com.clickambassador.models.CreatorReferralLink;
@@ -114,6 +116,8 @@ import com.clickambassador.models.Order;
 import com.clickambassador.models.OrdersPayResult;
 import com.clickambassador.models.OrdersPlaceResult;
 import com.clickambassador.models.Organization;
+import com.clickambassador.models.OrganizationAiKeyRemoveResult;
+import com.clickambassador.models.OrganizationAiKeySetResult;
 import com.clickambassador.models.Package;
 import com.clickambassador.models.PackagesDeleteResult;
 import com.clickambassador.models.Participation;
@@ -133,14 +137,16 @@ import com.clickambassador.models.PublicCreator;
 import com.clickambassador.models.PublicCreatorCard;
 import com.clickambassador.models.PublicLevelsListResult;
 import com.clickambassador.models.PublicPackage;
-import com.clickambassador.models.Publication;
 import com.clickambassador.models.PublicationDetail;
 import com.clickambassador.models.PublicationWithCreator;
 import com.clickambassador.models.PublicationsMetricsRecordResult;
+import com.clickambassador.models.PublicationsReviewResult;
 import com.clickambassador.models.Review;
 import com.clickambassador.models.ReviewsListResult;
 import com.clickambassador.models.ReviewsReportResult;
 import com.clickambassador.models.RulesDeleteResult;
+import com.clickambassador.models.SandboxPublicationsSetViewsResult;
+import com.clickambassador.models.SandboxPublicationsSubmitResult;
 import com.clickambassador.models.SavedReply;
 import com.clickambassador.models.SavedSearch;
 import com.clickambassador.models.SavedSearchesDeleteResult;
@@ -349,11 +355,11 @@ public final class Operations {
 
   /** List the clips creators posted: one campaign's, or the organization's whole library. */
   public static final Operation<Page<PublicationWithCreator>> PUBLICATIONS_LIST =
-      new Operation<>("publications.list", "GET", "/api/v1/publications", new TypeReference<Page<PublicationWithCreator>>() {}, false, false, true, false, false, false, false, false, false, "business", List.of("publications:read"), List.of(), List.of("limit", "offset", "campaignId", "status", "platform", "minViews", "sort"), "offset");
+      new Operation<>("publications.list", "GET", "/api/v1/publications", new TypeReference<Page<PublicationWithCreator>>() {}, false, false, true, false, false, false, false, false, false, "business", List.of("publications:read"), List.of(), List.of("limit", "offset", "campaignId", "status", "platform", "creatorId", "angle", "minViews", "sort"), "offset");
 
   /** Approve, reject, flag or send back a publication. */
-  public static final Operation<Publication> PUBLICATIONS_REVIEW =
-      new Operation<>("publications.review", "POST", "/api/v1/publications/{id}/review", new TypeReference<Publication>() {}, true, true, false, false, true, false, false, true, false, "business", List.of("publications:write", "money:write"), List.of("id"), List.of(), null);
+  public static final Operation<PublicationsReviewResult> PUBLICATIONS_REVIEW =
+      new Operation<>("publications.review", "POST", "/api/v1/publications/{id}/review", new TypeReference<PublicationsReviewResult>() {}, true, true, false, false, true, false, false, true, false, "business", List.of("publications:write", "money:write"), List.of("id"), List.of(), null);
 
   /** One publication with its view history. */
   public static final Operation<PublicationDetail> PUBLICATIONS_GET =
@@ -552,12 +558,12 @@ public final class Operations {
       new Operation<>("sandbox.drafts.submit", "POST", "/api/v1/sandbox/drafts", new TypeReference<ContentDraft>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("campaigns:write"), List.of(), List.of(), null);
 
   /** A test creator posts a clip with a number of views. */
-  public static final Operation<Publication> SANDBOX_PUBLICATIONS_SUBMIT =
-      new Operation<>("sandbox.publications.submit", "POST", "/api/v1/sandbox/publications", new TypeReference<Publication>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("campaigns:write"), List.of(), List.of(), null);
+  public static final Operation<SandboxPublicationsSubmitResult> SANDBOX_PUBLICATIONS_SUBMIT =
+      new Operation<>("sandbox.publications.submit", "POST", "/api/v1/sandbox/publications", new TypeReference<SandboxPublicationsSubmitResult>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("campaigns:write"), List.of(), List.of(), null);
 
   /** Set what the platform reports for a sandbox clip. */
-  public static final Operation<Publication> SANDBOX_PUBLICATIONS_SET_VIEWS =
-      new Operation<>("sandbox.publications.set_views", "POST", "/api/v1/sandbox/publications/{id}/views", new TypeReference<Publication>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("campaigns:write"), List.of("id"), List.of(), null);
+  public static final Operation<SandboxPublicationsSetViewsResult> SANDBOX_PUBLICATIONS_SET_VIEWS =
+      new Operation<>("sandbox.publications.set_views", "POST", "/api/v1/sandbox/publications/{id}/views", new TypeReference<SandboxPublicationsSetViewsResult>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("campaigns:write"), List.of("id"), List.of(), null);
 
   /** The content library and campaign assets. */
   public static final Operation<Page<Asset>> ASSETS_LIST =
@@ -694,6 +700,14 @@ public final class Operations {
   /** Replace the organization's campaign defaults. */
   public static final Operation<CampaignDefaults> ORGANIZATION_CAMPAIGN_DEFAULTS_UPDATE =
       new Operation<>("organization.campaign_defaults.update", "PUT", "/api/v1/organization/campaign-defaults", new TypeReference<CampaignDefaults>() {}, true, true, true, false, false, false, false, true, false, "business", List.of("organization:write"), List.of(), List.of(), null);
+
+  /** Save the organization's own Anthropic API key. */
+  public static final Operation<OrganizationAiKeySetResult> ORGANIZATION_AI_KEY_SET =
+      new Operation<>("organization.ai_key.set", "PUT", "/api/v1/organization/ai-key", new TypeReference<OrganizationAiKeySetResult>() {}, true, true, true, false, false, false, false, true, false, "business", List.of("organization:write"), List.of(), List.of(), null);
+
+  /** Remove the organization's Anthropic API key. */
+  public static final Operation<OrganizationAiKeyRemoveResult> ORGANIZATION_AI_KEY_REMOVE =
+      new Operation<>("organization.ai_key.remove", "DELETE", "/api/v1/organization/ai-key", new TypeReference<OrganizationAiKeyRemoveResult>() {}, true, true, true, true, false, false, false, false, false, "business", List.of("organization:write"), List.of(), List.of(), null);
 
   /** The organization's brands. */
   public static final Operation<List<Brand>> BRANDS_LIST =
@@ -892,16 +906,20 @@ public final class Operations {
       new Operation<>("creator.publications.list", "GET", "/api/v1/creator/publications", new TypeReference<Page<CreatorPublication>>() {}, false, false, true, false, false, false, false, false, false, "creator", List.of("content:read"), List.of(), List.of("limit", "offset", "campaignId", "status"), "offset");
 
   /** Submit a published clip to a clipping campaign. */
-  public static final Operation<CreatorPublicationRow> CREATOR_PUBLICATIONS_SUBMIT =
-      new Operation<>("creator.publications.submit", "POST", "/api/v1/creator/publications", new TypeReference<CreatorPublicationRow>() {}, true, true, false, false, false, true, false, true, false, "creator", List.of("content:write"), List.of(), List.of(), null);
+  public static final Operation<CreatorPublicationsSubmitResult> CREATOR_PUBLICATIONS_SUBMIT =
+      new Operation<>("creator.publications.submit", "POST", "/api/v1/creator/publications", new TypeReference<CreatorPublicationsSubmitResult>() {}, true, true, false, false, false, true, false, true, false, "creator", List.of("content:write"), List.of(), List.of(), null);
 
   /** One of the creator's publications with its view history. */
   public static final Operation<CreatorPublication> CREATOR_PUBLICATIONS_GET =
       new Operation<>("creator.publications.get", "GET", "/api/v1/creator/publications/{id}", new TypeReference<CreatorPublication>() {}, true, false, true, false, false, false, false, false, false, "creator", List.of("content:read"), List.of("id"), List.of(), null);
 
   /** Answer a change request with new evidence. */
-  public static final Operation<CreatorPublicationRow> CREATOR_PUBLICATIONS_UPDATE =
-      new Operation<>("creator.publications.update", "PATCH", "/api/v1/creator/publications/{id}", new TypeReference<CreatorPublicationRow>() {}, true, true, true, false, false, false, false, true, false, "creator", List.of("content:write"), List.of("id"), List.of(), null);
+  public static final Operation<CreatorPublicationsUpdateResult> CREATOR_PUBLICATIONS_UPDATE =
+      new Operation<>("creator.publications.update", "PATCH", "/api/v1/creator/publications/{id}", new TypeReference<CreatorPublicationsUpdateResult>() {}, true, true, true, false, false, false, false, true, false, "creator", List.of("content:write"), List.of("id"), List.of(), null);
+
+  /** Give the brand the ad code of a clip, or withdraw it. */
+  public static final Operation<CreatorPublicationsAdCodeSetResult> CREATOR_PUBLICATIONS_AD_CODE_SET =
+      new Operation<>("creator.publications.ad_code.set", "PUT", "/api/v1/creator/publications/{id}/ad-code", new TypeReference<CreatorPublicationsAdCodeSetResult>() {}, true, true, true, false, false, false, false, true, false, "creator", List.of("content:write"), List.of("id"), List.of(), null);
 
   /** The creator's headline numbers. */
   public static final Operation<CreatorOverview> CREATOR_ANALYTICS_OVERVIEW_GET =
@@ -1238,6 +1256,8 @@ public final class Operations {
     BY_ID.put(ORGANIZATION_PAGE_UPDATE.id(), ORGANIZATION_PAGE_UPDATE);
     BY_ID.put(ORGANIZATION_CAMPAIGN_DEFAULTS_GET.id(), ORGANIZATION_CAMPAIGN_DEFAULTS_GET);
     BY_ID.put(ORGANIZATION_CAMPAIGN_DEFAULTS_UPDATE.id(), ORGANIZATION_CAMPAIGN_DEFAULTS_UPDATE);
+    BY_ID.put(ORGANIZATION_AI_KEY_SET.id(), ORGANIZATION_AI_KEY_SET);
+    BY_ID.put(ORGANIZATION_AI_KEY_REMOVE.id(), ORGANIZATION_AI_KEY_REMOVE);
     BY_ID.put(BRANDS_LIST.id(), BRANDS_LIST);
     BY_ID.put(BRANDS_CREATE.id(), BRANDS_CREATE);
     BY_ID.put(BRANDS_UPDATE.id(), BRANDS_UPDATE);
@@ -1290,6 +1310,7 @@ public final class Operations {
     BY_ID.put(CREATOR_PUBLICATIONS_SUBMIT.id(), CREATOR_PUBLICATIONS_SUBMIT);
     BY_ID.put(CREATOR_PUBLICATIONS_GET.id(), CREATOR_PUBLICATIONS_GET);
     BY_ID.put(CREATOR_PUBLICATIONS_UPDATE.id(), CREATOR_PUBLICATIONS_UPDATE);
+    BY_ID.put(CREATOR_PUBLICATIONS_AD_CODE_SET.id(), CREATOR_PUBLICATIONS_AD_CODE_SET);
     BY_ID.put(CREATOR_ANALYTICS_OVERVIEW_GET.id(), CREATOR_ANALYTICS_OVERVIEW_GET);
     BY_ID.put(CREATOR_ANALYTICS_TIMESERIES_GET.id(), CREATOR_ANALYTICS_TIMESERIES_GET);
     BY_ID.put(CREATOR_ANALYTICS_PERFORMANCE_GET.id(), CREATOR_ANALYTICS_PERFORMANCE_GET);

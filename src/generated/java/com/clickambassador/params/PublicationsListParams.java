@@ -53,6 +53,20 @@ public final class PublicationsListParams extends Params {
       return putQuery("platform", platform);
     }
 
+    /**
+     * Library only: one creator's clips Format: uuid.
+     */
+    public Builder creatorId(String creatorId) {
+      return putQuery("creatorId", creatorId);
+    }
+
+    /**
+     * Library only: clips that take this one of the brief's angles
+     */
+    public Builder angle(String angle) {
+      return putQuery("angle", angle);
+    }
+
     public Builder minViews(long minViews) {
       return putQuery("minViews", minViews);
     }

@@ -87,10 +87,12 @@ public record CreatorDraft(
 
   /**
    * @param checkedAt Format: date-time.
+   * @param frames The video itself, where the platform publishes pictures of it (YouTube): `match` when those pictures are moments of the approved draft, `differ` when they are not (a problem), `unread` when the draft is a link to a page and not a video file; absent where the platform gives no pictures One of: match, differ, unread. May be null.
    */
   @JsonInclude(JsonInclude.Include.NON_NULL)
   public record PostMatch(
       @JsonProperty("checkedAt") String checkedAt,
       @JsonProperty("ok") Boolean ok,
-      @JsonProperty("problems") List<String> problems) {}
+      @JsonProperty("problems") List<String> problems,
+      @JsonProperty("frames") String frames) {}
 }

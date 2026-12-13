@@ -26,6 +26,7 @@ import java.util.Map;
  * @param verifiedAt Format: date-time. May be null.
  * @param suspendedAt Format: date-time. May be null.
  * @param createdAt Format: date-time.
+ * @param aiKeySet Whether the organization has saved its own Anthropic API key (organization.ai_key.set); the key itself is never returned
  * @param role One of: owner, admin, campaign_manager, recruiter, analyst, finance, viewer.
  * @param rating From public reviews by creators; null without any May be null.
  */
@@ -52,6 +53,7 @@ public record Organization(
     @JsonProperty("verifiedAt") String verifiedAt,
     @JsonProperty("suspendedAt") String suspendedAt,
     @JsonProperty("createdAt") String createdAt,
+    @JsonProperty("aiKeySet") Boolean aiKeySet,
     @JsonProperty("role") String role,
     @JsonProperty("rating") Organization.Rating rating) {
   /**

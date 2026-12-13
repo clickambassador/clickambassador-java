@@ -9,9 +9,9 @@ import com.clickambassador.params.*;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.util.List;
 import java.util.Map;
-import com.clickambassador.models.Publication;
 import com.clickambassador.models.PublicationDetail;
 import com.clickambassador.models.PublicationWithCreator;
+import com.clickambassador.models.PublicationsReviewResult;
 
 /**
  * Operations under {@code publications}.
@@ -118,7 +118,7 @@ public final class PublicationsResource {
    * <p>Operation {@code publications.review}; audience business; scopes publications:write, money:write.
    * Flags: mutates, moneyMovement.
    */
-  public Publication review(String id, PublicationsReviewParams params) {
+  public PublicationsReviewResult review(String id, PublicationsReviewParams params) {
     return review(id, params, null);
   }
 
@@ -130,7 +130,7 @@ public final class PublicationsResource {
    * <p>Operation {@code publications.review}; audience business; scopes publications:write, money:write.
    * Flags: mutates, moneyMovement.
    */
-  public Publication review(String id, PublicationsReviewParams params, RequestOptions options) {
+  public PublicationsReviewResult review(String id, PublicationsReviewParams params, RequestOptions options) {
     return transport.execute(Operations.PUBLICATIONS_REVIEW, List.of(id), params, options);
   }
 

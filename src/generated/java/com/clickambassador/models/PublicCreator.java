@@ -76,12 +76,14 @@ public record PublicCreator(
 
   /**
    * @param countries Percent of the audience per country, five at most May be null.
+   * @param verified Present when the figures were read from that platform's own analytics of the creator's connected account; absent: stated by the creator Always "youtube". May be null.
    * @param ageGroup The largest age group One of: 13-17, 18-24, 25-34, 35-44, 45+. May be null.
    * @param femalePercent May be null.
    */
   @JsonInclude(JsonInclude.Include.NON_NULL)
   public record Audience(
       @JsonProperty("countries") Map<String, Long> countries,
+      @JsonProperty("verified") String verified,
       @JsonProperty("ageGroup") String ageGroup,
       @JsonProperty("femalePercent") Long femalePercent) {}
 

@@ -24,9 +24,13 @@ import java.util.Map;
  * @param verifiedAt Format: date-time. May be null.
  * @param lastSyncedAt Format: date-time. May be null.
  * @param syncError May be null.
+ * @param angle Which of the brief's angles the clip takes, when the creator said May be null.
+ * @param adCode The creator's authorization to run the clip as a paid ad (a TikTok Spark Ads code, a Meta partnership ad code), in a campaign whose `config.rights.paidAds` is on May be null.
+ * @param adCodeAt Format: date-time. May be null.
+ * @param duplicateOfId The earlier publication this is the same video as (by the same creator on another account, or by another creator in the campaign). The first post of a video counts; a later one waits in `pending_verification` with a `duplicate_clip` fraud alert until a reviewer decides. Detected where the platform publishes pictures of the video (YouTube) Format: uuid. May be null.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public record Publication(
+public record SandboxPublicationsSubmitResult(
     @JsonProperty("id") String id,
     @JsonProperty("participationId") String participationId,
     @JsonProperty("campaignId") String campaignId,
@@ -44,4 +48,8 @@ public record Publication(
     @JsonProperty("submittedAt") String submittedAt,
     @JsonProperty("verifiedAt") String verifiedAt,
     @JsonProperty("lastSyncedAt") String lastSyncedAt,
-    @JsonProperty("syncError") String syncError) {}
+    @JsonProperty("syncError") String syncError,
+    @JsonProperty("angle") String angle,
+    @JsonProperty("adCode") String adCode,
+    @JsonProperty("adCodeAt") String adCodeAt,
+    @JsonProperty("duplicateOfId") String duplicateOfId) {}
