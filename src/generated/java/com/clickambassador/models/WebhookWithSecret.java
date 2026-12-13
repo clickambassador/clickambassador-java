@@ -12,6 +12,9 @@ import java.util.Map;
 /**
  * @param id Format: uuid.
  * @param orgId Format: uuid.
+ * @param failures Failed attempts in a row; 25 pause the address
+ * @param disabledAt Format: date-time. May be null.
+ * @param disabledReason May be null.
  * @param createdAt Format: date-time.
  * @param secret Signs every delivery. Shown only here
  */
@@ -21,5 +24,8 @@ public record WebhookWithSecret(
     @JsonProperty("orgId") String orgId,
     @JsonProperty("url") String url,
     @JsonProperty("events") List<String> events,
+    @JsonProperty("failures") Long failures,
+    @JsonProperty("disabledAt") String disabledAt,
+    @JsonProperty("disabledReason") String disabledReason,
     @JsonProperty("createdAt") String createdAt,
     @JsonProperty("secret") String secret) {}

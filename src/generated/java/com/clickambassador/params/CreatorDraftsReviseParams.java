@@ -50,6 +50,24 @@ public final class CreatorDraftsReviseParams extends Params {
       return putBody("note", note);
     }
 
+    /**
+     * Length of the video in seconds; needed when the brief sets minSeconds or maxSeconds
+     */
+    public Builder durationSeconds(Double durationSeconds) {
+      return putBody("durationSeconds", durationSeconds);
+    }
+
+    /**
+     * Frame width in pixels; with height, needed when the brief sets aspectRatio
+     */
+    public Builder width(long width) {
+      return putBody("width", width);
+    }
+
+    public Builder height(long height) {
+      return putBody("height", height);
+    }
+
     public CreatorDraftsReviseParams build() {
       return new CreatorDraftsReviseParams(this);
     }

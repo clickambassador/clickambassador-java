@@ -25,6 +25,7 @@ import java.util.Map;
  * @param lastSyncedAt Format: date-time. May be null.
  * @param syncError May be null.
  * @param accountHandle May be null.
+ * @param campaignName In the library listing May be null.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record PublicationWithCreator(
@@ -48,4 +49,5 @@ public record PublicationWithCreator(
     @JsonProperty("syncError") String syncError,
     @JsonProperty("creatorName") String creatorName,
     @JsonProperty("creatorUsername") String creatorUsername,
-    @JsonProperty("accountHandle") String accountHandle) {}
+    @JsonProperty("accountHandle") String accountHandle,
+    @JsonProperty("campaignName") String campaignName) {}

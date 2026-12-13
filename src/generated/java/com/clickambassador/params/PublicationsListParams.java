@@ -8,8 +8,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Input of {@code publications.list}: List the publications submitted to a clipping campaign.
- * Required: campaignId.
+ * Input of {@code publications.list}: List the clips creators posted: one campaign's, or the organization's whole library.
  */
 public final class PublicationsListParams extends Params {
   private PublicationsListParams(Builder builder) {
@@ -22,7 +21,7 @@ public final class PublicationsListParams extends Params {
 
   public static final class Builder extends Params.Builder<Builder> {
     private Builder() {
-      super(List.of("campaignId"));
+      super(List.of());
     }
 
     public Builder limit(long limit) {
@@ -34,7 +33,7 @@ public final class PublicationsListParams extends Params {
     }
 
     /**
-     * Format: uuid.
+     * One campaign; the whole organization when absent Format: uuid.
      */
     public Builder campaignId(String campaignId) {
       return putQuery("campaignId", campaignId);
@@ -45,6 +44,24 @@ public final class PublicationsListParams extends Params {
      */
     public Builder status(String status) {
       return putQuery("status", status);
+    }
+
+    /**
+     * One of: tiktok, instagram, youtube, facebook, x.
+     */
+    public Builder platform(String platform) {
+      return putQuery("platform", platform);
+    }
+
+    public Builder minViews(long minViews) {
+      return putQuery("minViews", minViews);
+    }
+
+    /**
+     * Library only; newest when absent One of: newest, views.
+     */
+    public Builder sort(String sort) {
+      return putQuery("sort", sort);
     }
 
     public PublicationsListParams build() {

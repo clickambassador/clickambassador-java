@@ -72,6 +72,13 @@ public final class OrganizationsCreateParams extends Params {
       return putBody("brandName", brandName);
     }
 
+    /**
+     * Make it a sandbox, for good: it funds campaigns with test money, its campaigns never reach the marketplace or real creators, and the sandbox.* operations act for test creators (join, send drafts, post clips with any number of views). Nothing in it is ever charged or paid out
+     */
+    public Builder sandbox(Boolean sandbox) {
+      return putBody("sandbox", sandbox);
+    }
+
     public OrganizationsCreateParams build() {
       return new OrganizationsCreateParams(this);
     }

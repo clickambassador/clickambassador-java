@@ -19,6 +19,7 @@ import java.util.Map;
  * @param country May be null.
  * @param categories Niches: category slugs, and the creator's own tags
  * @param audienceNotes May be null.
+ * @param audience Who watches, as the creator states it from their own platform analytics. Self-reported: Click Ambassador has not checked it May be null.
  * @param availability One of: open, limited, unavailable.
  * @param listedPublicly Whether the creator appears in the public directory
  * @param payoutsEnabled Whether the Stripe payout account, if any, can receive money
@@ -41,6 +42,7 @@ public record CreatorProfile(
     @JsonProperty("preferredPlatforms") List<String> preferredPlatforms,
     @JsonProperty("creatorTypes") List<String> creatorTypes,
     @JsonProperty("audienceNotes") String audienceNotes,
+    @JsonProperty("audience") CreatorProfile.Audience audience,
     @JsonProperty("availability") String availability,
     @JsonProperty("links") List<CreatorProfile.Link> links,
     @JsonProperty("sections") CreatorProfile.Sections sections,
@@ -50,6 +52,17 @@ public record CreatorProfile(
     @JsonProperty("suspendedAt") String suspendedAt,
     @JsonProperty("createdAt") String createdAt,
     @JsonProperty("socialAccounts") List<CreatorSocialAccount> socialAccounts) {
+  /**
+   * @param countries Percent of the audience per country, five at most May be null.
+   * @param ageGroup The largest age group One of: 13-17, 18-24, 25-34, 35-44, 45+. May be null.
+   * @param femalePercent May be null.
+   */
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public record Audience(
+      @JsonProperty("countries") Map<String, Long> countries,
+      @JsonProperty("ageGroup") String ageGroup,
+      @JsonProperty("femalePercent") Long femalePercent) {}
+
   @JsonInclude(JsonInclude.Include.NON_NULL)
   public record Link(
       @JsonProperty("label") String label,

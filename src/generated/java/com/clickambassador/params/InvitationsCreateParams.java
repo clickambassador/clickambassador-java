@@ -36,8 +36,18 @@ public final class InvitationsCreateParams extends Params {
       return putBody("target", target);
     }
 
+    /**
+     * A personal note in the invitation. {name}, {username}, {campaign} and {brand} are filled in for each creator
+     */
     public Builder message(String message) {
       return putBody("message", message);
+    }
+
+    /**
+     * Send the invitation again this many days after it was created while it is unanswered, like [3, 7]; ascending, three at most
+     */
+    public Builder followUpDays(List<Long> followUpDays) {
+      return putBody("followUpDays", followUpDays);
     }
 
     /**

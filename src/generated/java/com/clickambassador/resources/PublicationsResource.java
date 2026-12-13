@@ -33,9 +33,21 @@ public final class PublicationsResource {
   }
 
   /**
-   * List the publications submitted to a clipping campaign.
+   * List the clips creators posted: one campaign's, or the organization's whole library.
    *
-   * <p>Every clip creators submitted to one clipping campaign, with its views, what it has earned and who posted it. Filter by status: `submitted` and `pending_verification` are waiting for review. Reads only.
+   * <p>With `campaignId`: every clip submitted to that clipping campaign, oldest first, with its views, what it has earned and who posted it. Without it: the organization's clip library across all campaigns, newest first, or most viewed first with `sort=views`. Filter by status (`submitted` and `pending_verification` are waiting for review), platform and `minViews`. Reads only.
+   *
+   * <p>Operation {@code publications.list}; audience business; scopes publications:read.
+   * Flags: idempotent.
+   */
+  public Page<PublicationWithCreator> list() {
+    return list(null, null);
+  }
+
+  /**
+   * List the clips creators posted: one campaign's, or the organization's whole library.
+   *
+   * <p>With `campaignId`: every clip submitted to that clipping campaign, oldest first, with its views, what it has earned and who posted it. Without it: the organization's clip library across all campaigns, newest first, or most viewed first with `sort=views`. Filter by status (`submitted` and `pending_verification` are waiting for review), platform and `minViews`. Reads only.
    *
    * <p>Operation {@code publications.list}; audience business; scopes publications:read.
    * Flags: idempotent.
@@ -45,9 +57,9 @@ public final class PublicationsResource {
   }
 
   /**
-   * List the publications submitted to a clipping campaign.
+   * List the clips creators posted: one campaign's, or the organization's whole library.
    *
-   * <p>Every clip creators submitted to one clipping campaign, with its views, what it has earned and who posted it. Filter by status: `submitted` and `pending_verification` are waiting for review. Reads only.
+   * <p>With `campaignId`: every clip submitted to that clipping campaign, oldest first, with its views, what it has earned and who posted it. Without it: the organization's clip library across all campaigns, newest first, or most viewed first with `sort=views`. Filter by status (`submitted` and `pending_verification` are waiting for review), platform and `minViews`. Reads only.
    *
    * <p>Operation {@code publications.list}; audience business; scopes publications:read.
    * Flags: idempotent.
@@ -57,9 +69,23 @@ public final class PublicationsResource {
   }
 
   /**
-   * List the publications submitted to a clipping campaign.
+   * List the clips creators posted: one campaign's, or the organization's whole library.
    *
-   * <p>Every clip creators submitted to one clipping campaign, with its views, what it has earned and who posted it. Filter by status: `submitted` and `pending_verification` are waiting for review. Reads only.
+   * <p>With `campaignId`: every clip submitted to that clipping campaign, oldest first, with its views, what it has earned and who posted it. Without it: the organization's clip library across all campaigns, newest first, or most viewed first with `sort=views`. Filter by status (`submitted` and `pending_verification` are waiting for review), platform and `minViews`. Reads only.
+   *
+   * <p>Operation {@code publications.list}; audience business; scopes publications:read.
+   * Flags: idempotent.
+   *
+   * <p>Iterates every item, fetching the following pages as needed.
+   */
+  public Iterable<PublicationWithCreator> listAll() {
+    return listAll(null, null);
+  }
+
+  /**
+   * List the clips creators posted: one campaign's, or the organization's whole library.
+   *
+   * <p>With `campaignId`: every clip submitted to that clipping campaign, oldest first, with its views, what it has earned and who posted it. Without it: the organization's clip library across all campaigns, newest first, or most viewed first with `sort=views`. Filter by status (`submitted` and `pending_verification` are waiting for review), platform and `minViews`. Reads only.
    *
    * <p>Operation {@code publications.list}; audience business; scopes publications:read.
    * Flags: idempotent.
@@ -71,9 +97,9 @@ public final class PublicationsResource {
   }
 
   /**
-   * List the publications submitted to a clipping campaign.
+   * List the clips creators posted: one campaign's, or the organization's whole library.
    *
-   * <p>Every clip creators submitted to one clipping campaign, with its views, what it has earned and who posted it. Filter by status: `submitted` and `pending_verification` are waiting for review. Reads only.
+   * <p>With `campaignId`: every clip submitted to that clipping campaign, oldest first, with its views, what it has earned and who posted it. Without it: the organization's clip library across all campaigns, newest first, or most viewed first with `sort=views`. Filter by status (`submitted` and `pending_verification` are waiting for review), platform and `minViews`. Reads only.
    *
    * <p>Operation {@code publications.list}; audience business; scopes publications:read.
    * Flags: idempotent.

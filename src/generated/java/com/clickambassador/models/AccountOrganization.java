@@ -45,6 +45,8 @@ public record AccountOrganization(
     @JsonProperty("country") String country,
     @JsonProperty("contactEmail") String contactEmail,
     @JsonProperty("platformFeeBps") Long platformFeeBps,
+    @JsonProperty("creditLimitCents") Long creditLimitCents,
+    @JsonProperty("sandbox") Boolean sandbox,
     @JsonProperty("verifiedAt") String verifiedAt,
     @JsonProperty("suspendedAt") String suspendedAt,
     @JsonProperty("createdAt") String createdAt,

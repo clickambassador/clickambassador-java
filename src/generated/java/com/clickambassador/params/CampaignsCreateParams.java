@@ -154,6 +154,9 @@ public final class CampaignsCreateParams extends Params {
    * @param prohibitedClaims Things creators must not say May be null.
    * @param angles Content angles creators can pick from, like "before and after" or "day in the life" May be null.
    * @param lengthGuidance How long a clip should be, like 15 to 45 seconds May be null.
+   * @param minSeconds Shortest clip accepted, in seconds; drafts are checked against it May be null.
+   * @param maxSeconds Longest clip accepted, in seconds; drafts are checked against it May be null.
+   * @param aspectRatio The frame a clip must have; drafts are checked against it One of: 9:16, 16:9, 1:1, 4:5. May be null.
    * @param editingRequirements Captions, format, watermark and similar rules May be null.
    * @param platformNotes A note per platform, keyed by platform name May be null.
    * @param disclosure The ad disclosure creators must use, like #ad May be null.
@@ -169,6 +172,9 @@ public final class CampaignsCreateParams extends Params {
       @JsonProperty("prohibitedClaims") List<String> prohibitedClaims,
       @JsonProperty("angles") List<String> angles,
       @JsonProperty("lengthGuidance") String lengthGuidance,
+      @JsonProperty("minSeconds") Long minSeconds,
+      @JsonProperty("maxSeconds") Long maxSeconds,
+      @JsonProperty("aspectRatio") String aspectRatio,
       @JsonProperty("editingRequirements") String editingRequirements,
       @JsonProperty("platformNotes") Map<String, String> platformNotes,
       @JsonProperty("disclosure") String disclosure,

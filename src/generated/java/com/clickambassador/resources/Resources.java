@@ -26,6 +26,7 @@ public abstract class Resources {
   private final ConversionsResource conversions;
   private final EarningsResource earnings;
   private final PayoutsResource payouts;
+  private final InvoicesResource invoices;
   private final DisputesResource disputes;
   private final AnalyticsResource analytics;
   private final CreatorsResource creators;
@@ -34,6 +35,7 @@ public abstract class Resources {
   private final SavedSearchesResource savedSearches;
   private final RulesResource rules;
   private final WebhooksResource webhooks;
+  private final SandboxResource sandbox;
   private final AssetsResource assets;
   private final ConversationsResource conversations;
   private final MessagesResource messages;
@@ -72,6 +74,7 @@ public abstract class Resources {
     this.conversions = new ConversionsResource(transport);
     this.earnings = new EarningsResource(transport);
     this.payouts = new PayoutsResource(transport);
+    this.invoices = new InvoicesResource(transport);
     this.disputes = new DisputesResource(transport);
     this.analytics = new AnalyticsResource(transport);
     this.creators = new CreatorsResource(transport);
@@ -80,6 +83,7 @@ public abstract class Resources {
     this.savedSearches = new SavedSearchesResource(transport);
     this.rules = new RulesResource(transport);
     this.webhooks = new WebhooksResource(transport);
+    this.sandbox = new SandboxResource(transport);
     this.assets = new AssetsResource(transport);
     this.conversations = new ConversationsResource(transport);
     this.messages = new MessagesResource(transport);
@@ -191,6 +195,13 @@ public abstract class Resources {
   }
 
   /**
+   * Operations under {@code invoices}.
+   */
+  public InvoicesResource invoices() {
+    return invoices;
+  }
+
+  /**
    * Operations under {@code disputes}.
    */
   public DisputesResource disputes() {
@@ -244,6 +255,13 @@ public abstract class Resources {
    */
   public WebhooksResource webhooks() {
     return webhooks;
+  }
+
+  /**
+   * Operations under {@code sandbox}.
+   */
+  public SandboxResource sandbox() {
+    return sandbox;
   }
 
   /**

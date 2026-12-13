@@ -94,12 +94,14 @@ import com.clickambassador.models.CreatorUpload;
 import com.clickambassador.models.CreatorsSaveResult;
 import com.clickambassador.models.CreatorsSavedListResult;
 import com.clickambassador.models.Dispute;
+import com.clickambassador.models.DraftsBulkReviewResult;
 import com.clickambassador.models.EarningsListResponse;
 import com.clickambassador.models.FavoritesAddResult;
 import com.clickambassador.models.FavoritesListResult;
 import com.clickambassador.models.FavoritesRemoveResult;
 import com.clickambassador.models.Invitation;
 import com.clickambassador.models.InvitationsCreateResponse;
+import com.clickambassador.models.Invoices;
 import com.clickambassador.models.Me;
 import com.clickambassador.models.Member;
 import com.clickambassador.models.MembersInviteResult;
@@ -147,11 +149,15 @@ import com.clickambassador.models.SocialAccountsRemoveResult;
 import com.clickambassador.models.SocialAccountsVerificationCheckResult;
 import com.clickambassador.models.SocialAccountsVerificationStartResult;
 import com.clickambassador.models.TaxFormSubmitResult;
+import com.clickambassador.models.TestCreator;
 import com.clickambassador.models.Thread;
 import com.clickambassador.models.TokensCreateResult;
+import com.clickambassador.models.WebhookDelivery;
 import com.clickambassador.models.WebhookWithSecret;
 import com.clickambassador.models.WebhooksDeleteResult;
 import com.clickambassador.models.WebhooksListResult;
+import com.clickambassador.models.WebhooksTestResult;
+import com.clickambassador.models.WebhooksUpdateResult;
 
 /**
  * Every operation of the API, generated from the OpenAPI document.
@@ -337,9 +343,13 @@ public final class Operations {
   public static final Operation<ContentDraft> DRAFTS_REJECT =
       new Operation<>("drafts.reject", "POST", "/api/v1/drafts/{id}/reject", new TypeReference<ContentDraft>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("publications:write"), List.of("id"), List.of(), null);
 
-  /** List the publications submitted to a clipping campaign. */
+  /** Give several drafts the same answer. */
+  public static final Operation<DraftsBulkReviewResult> DRAFTS_BULK_REVIEW =
+      new Operation<>("drafts.bulk_review", "POST", "/api/v1/drafts/bulk-review", new TypeReference<DraftsBulkReviewResult>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("publications:write"), List.of(), List.of(), null);
+
+  /** List the clips creators posted: one campaign's, or the organization's whole library. */
   public static final Operation<Page<PublicationWithCreator>> PUBLICATIONS_LIST =
-      new Operation<>("publications.list", "GET", "/api/v1/publications", new TypeReference<Page<PublicationWithCreator>>() {}, false, false, true, false, false, false, false, false, false, "business", List.of("publications:read"), List.of(), List.of("limit", "offset", "campaignId", "status"), "offset");
+      new Operation<>("publications.list", "GET", "/api/v1/publications", new TypeReference<Page<PublicationWithCreator>>() {}, false, false, true, false, false, false, false, false, false, "business", List.of("publications:read"), List.of(), List.of("limit", "offset", "campaignId", "status", "platform", "minViews", "sort"), "offset");
 
   /** Approve, reject, flag or send back a publication. */
   public static final Operation<Publication> PUBLICATIONS_REVIEW =
@@ -385,6 +395,10 @@ public final class Operations {
   public static final Operation<CampaignsRefundResult> CAMPAIGNS_REFUND =
       new Operation<>("campaigns.refund", "POST", "/api/v1/campaigns/{id}/refund", new TypeReference<CampaignsRefundResult>() {}, true, true, false, false, true, false, false, false, false, "business", List.of("finance:write", "money:write"), List.of("id"), List.of(), null);
 
+  /** The organization's invoices and its credit. */
+  public static final Operation<Invoices> INVOICES_LIST =
+      new Operation<>("invoices.list", "GET", "/api/v1/invoices", new TypeReference<Invoices>() {}, true, false, true, false, false, false, false, false, false, "business", List.of("finance:read"), List.of(), List.of(), null);
+
   /** Disputes that involve the organization. */
   public static final Operation<Page<Dispute>> DISPUTES_LIST =
       new Operation<>("disputes.list", "GET", "/api/v1/disputes", new TypeReference<Page<Dispute>>() {}, false, false, true, false, false, false, false, false, false, "business", List.of("finance:read"), List.of(), List.of("limit", "offset", "status"), "offset");
@@ -407,7 +421,7 @@ public final class Operations {
 
   /** Search creators. */
   public static final Operation<Page<CreatorSearchResult>> CREATORS_SEARCH =
-      new Operation<>("creators.search", "GET", "/api/v1/creators", new TypeReference<Page<CreatorSearchResult>>() {}, false, false, true, false, false, false, false, false, false, "business", List.of("creators:read"), List.of(), List.of("platform", "username", "category", "minFollowers", "maxFollowers", "verifiedFollowersOnly", "country", "language", "verified", "minVerifiedViews", "minCompletedCampaigns", "page", "pageSize"), "page");
+      new Operation<>("creators.search", "GET", "/api/v1/creators", new TypeReference<Page<CreatorSearchResult>>() {}, false, false, true, false, false, false, false, false, false, "business", List.of("creators:read"), List.of(), List.of("platform", "username", "category", "minFollowers", "maxFollowers", "verifiedFollowersOnly", "country", "audienceCountry", "minAudiencePercent", "language", "verified", "minVerifiedViews", "minCompletedCampaigns", "page", "pageSize"), "page");
 
   /** Everything the organization knows about one creator. */
   public static final Operation<CreatorRecord> CREATORS_GET =
@@ -501,9 +515,49 @@ public final class Operations {
   public static final Operation<WebhookWithSecret> WEBHOOKS_CREATE =
       new Operation<>("webhooks.create", "POST", "/api/v1/webhooks", new TypeReference<WebhookWithSecret>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("organization:write"), List.of(), List.of(), null);
 
+  /** Change, pause or resume a webhook address. */
+  public static final Operation<WebhooksUpdateResult> WEBHOOKS_UPDATE =
+      new Operation<>("webhooks.update", "PATCH", "/api/v1/webhooks/{id}", new TypeReference<WebhooksUpdateResult>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("organization:write"), List.of("id"), List.of(), null);
+
   /** Stop sending events to an address. */
   public static final Operation<WebhooksDeleteResult> WEBHOOKS_DELETE =
       new Operation<>("webhooks.delete", "DELETE", "/api/v1/webhooks/{id}", new TypeReference<WebhooksDeleteResult>() {}, true, true, true, true, false, false, false, false, false, "business", List.of("organization:write"), List.of("id"), List.of(), null);
+
+  /** Replace a webhook address's signing secret. */
+  public static final Operation<WebhookWithSecret> WEBHOOKS_ROTATE_SECRET =
+      new Operation<>("webhooks.rotate_secret", "POST", "/api/v1/webhooks/{id}/rotate-secret", new TypeReference<WebhookWithSecret>() {}, true, true, false, false, false, false, false, false, false, "business", List.of("organization:write"), List.of("id"), List.of(), null);
+
+  /** Send a test event to a webhook address. */
+  public static final Operation<WebhooksTestResult> WEBHOOKS_TEST =
+      new Operation<>("webhooks.test", "POST", "/api/v1/webhooks/{id}/test", new TypeReference<WebhooksTestResult>() {}, true, true, false, false, false, false, false, false, false, "business", List.of("organization:write"), List.of("id"), List.of(), null);
+
+  /** What was sent to a webhook address and what came back. */
+  public static final Operation<List<WebhookDelivery>> WEBHOOKS_DELIVERIES_LIST =
+      new Operation<>("webhooks.deliveries.list", "GET", "/api/v1/webhooks/{id}/deliveries", new TypeReference<List<WebhookDelivery>>() {}, true, false, true, false, false, false, false, false, false, "business", List.of("organization:read"), List.of("id"), List.of("limit"), null);
+
+  /** The sandbox organization's test creators. */
+  public static final Operation<List<TestCreator>> SANDBOX_CREATORS_LIST =
+      new Operation<>("sandbox.creators.list", "GET", "/api/v1/sandbox/creators", new TypeReference<List<TestCreator>>() {}, true, false, true, false, false, false, false, false, false, "business", List.of("campaigns:read"), List.of(), List.of(), null);
+
+  /** Make a test creator. */
+  public static final Operation<TestCreator> SANDBOX_CREATORS_CREATE =
+      new Operation<>("sandbox.creators.create", "POST", "/api/v1/sandbox/creators", new TypeReference<TestCreator>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("campaigns:write"), List.of(), List.of(), null);
+
+  /** A test creator joins a campaign. */
+  public static final Operation<Participation> SANDBOX_JOIN =
+      new Operation<>("sandbox.join", "POST", "/api/v1/sandbox/join", new TypeReference<Participation>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("campaigns:write"), List.of(), List.of(), null);
+
+  /** A test creator sends a draft for approval. */
+  public static final Operation<ContentDraft> SANDBOX_DRAFTS_SUBMIT =
+      new Operation<>("sandbox.drafts.submit", "POST", "/api/v1/sandbox/drafts", new TypeReference<ContentDraft>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("campaigns:write"), List.of(), List.of(), null);
+
+  /** A test creator posts a clip with a number of views. */
+  public static final Operation<Publication> SANDBOX_PUBLICATIONS_SUBMIT =
+      new Operation<>("sandbox.publications.submit", "POST", "/api/v1/sandbox/publications", new TypeReference<Publication>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("campaigns:write"), List.of(), List.of(), null);
+
+  /** Set what the platform reports for a sandbox clip. */
+  public static final Operation<Publication> SANDBOX_PUBLICATIONS_SET_VIEWS =
+      new Operation<>("sandbox.publications.set_views", "POST", "/api/v1/sandbox/publications/{id}/views", new TypeReference<Publication>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("campaigns:write"), List.of("id"), List.of(), null);
 
   /** The content library and campaign assets. */
   public static final Operation<Page<Asset>> ASSETS_LIST =
@@ -1096,6 +1150,7 @@ public final class Operations {
     BY_ID.put(DRAFTS_APPROVE.id(), DRAFTS_APPROVE);
     BY_ID.put(DRAFTS_REQUEST_CHANGES.id(), DRAFTS_REQUEST_CHANGES);
     BY_ID.put(DRAFTS_REJECT.id(), DRAFTS_REJECT);
+    BY_ID.put(DRAFTS_BULK_REVIEW.id(), DRAFTS_BULK_REVIEW);
     BY_ID.put(PUBLICATIONS_LIST.id(), PUBLICATIONS_LIST);
     BY_ID.put(PUBLICATIONS_REVIEW.id(), PUBLICATIONS_REVIEW);
     BY_ID.put(PUBLICATIONS_GET.id(), PUBLICATIONS_GET);
@@ -1108,6 +1163,7 @@ public final class Operations {
     BY_ID.put(CAMPAIGNS_BUDGET_GET.id(), CAMPAIGNS_BUDGET_GET);
     BY_ID.put(CAMPAIGNS_FUND.id(), CAMPAIGNS_FUND);
     BY_ID.put(CAMPAIGNS_REFUND.id(), CAMPAIGNS_REFUND);
+    BY_ID.put(INVOICES_LIST.id(), INVOICES_LIST);
     BY_ID.put(DISPUTES_LIST.id(), DISPUTES_LIST);
     BY_ID.put(DISPUTES_OPEN.id(), DISPUTES_OPEN);
     BY_ID.put(DISPUTES_GET.id(), DISPUTES_GET);
@@ -1137,7 +1193,17 @@ public final class Operations {
     BY_ID.put(RULES_DELETE.id(), RULES_DELETE);
     BY_ID.put(WEBHOOKS_LIST.id(), WEBHOOKS_LIST);
     BY_ID.put(WEBHOOKS_CREATE.id(), WEBHOOKS_CREATE);
+    BY_ID.put(WEBHOOKS_UPDATE.id(), WEBHOOKS_UPDATE);
     BY_ID.put(WEBHOOKS_DELETE.id(), WEBHOOKS_DELETE);
+    BY_ID.put(WEBHOOKS_ROTATE_SECRET.id(), WEBHOOKS_ROTATE_SECRET);
+    BY_ID.put(WEBHOOKS_TEST.id(), WEBHOOKS_TEST);
+    BY_ID.put(WEBHOOKS_DELIVERIES_LIST.id(), WEBHOOKS_DELIVERIES_LIST);
+    BY_ID.put(SANDBOX_CREATORS_LIST.id(), SANDBOX_CREATORS_LIST);
+    BY_ID.put(SANDBOX_CREATORS_CREATE.id(), SANDBOX_CREATORS_CREATE);
+    BY_ID.put(SANDBOX_JOIN.id(), SANDBOX_JOIN);
+    BY_ID.put(SANDBOX_DRAFTS_SUBMIT.id(), SANDBOX_DRAFTS_SUBMIT);
+    BY_ID.put(SANDBOX_PUBLICATIONS_SUBMIT.id(), SANDBOX_PUBLICATIONS_SUBMIT);
+    BY_ID.put(SANDBOX_PUBLICATIONS_SET_VIEWS.id(), SANDBOX_PUBLICATIONS_SET_VIEWS);
     BY_ID.put(ASSETS_LIST.id(), ASSETS_LIST);
     BY_ID.put(ASSETS_CREATE.id(), ASSETS_CREATE);
     BY_ID.put(ASSETS_UPLOAD_URL.id(), ASSETS_UPLOAD_URL);
