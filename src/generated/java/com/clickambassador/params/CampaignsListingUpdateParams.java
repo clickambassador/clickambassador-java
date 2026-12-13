@@ -66,7 +66,7 @@ public final class CampaignsListingUpdateParams extends Params {
       @JsonProperty("answer") String answer) {}
 
   /**
-   * @param type One of: short_text, long_text, single_choice, link.
+   * @param type One of: short_text, long_text, single_choice, link, file.
    * @param options May be null.
    * @param required May be null.
    */

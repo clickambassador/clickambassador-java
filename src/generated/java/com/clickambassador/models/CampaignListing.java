@@ -28,7 +28,7 @@ public record CampaignListing(
       @JsonProperty("answer") String answer) {}
 
   /**
-   * @param type One of: short_text, long_text, single_choice, link.
+   * @param type One of: short_text, long_text, single_choice, link, file.
    */
   @JsonInclude(JsonInclude.Include.NON_NULL)
   public record Question(

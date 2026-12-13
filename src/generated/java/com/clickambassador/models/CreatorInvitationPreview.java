@@ -50,11 +50,18 @@ public record CreatorInvitationPreview(
       @JsonProperty("brandName") String brandName,
       @JsonProperty("brandLogoUrl") String brandLogoUrl) {
     /**
-     * @param messaging May be null.
-     * @param lengthGuidance May be null.
-     * @param editingRequirements May be null.
-     * @param disclosure May be null.
-     * @param publicationInstructions May be null.
+     * @param objective Required to publish. What the content should achieve
+     * @param messaging Key points to get across May be null.
+     * @param requiredMentions Accounts or names every publication must mention
+     * @param hashtags Hashtags every publication must carry
+     * @param prohibitedClaims Things creators must not say
+     * @param angles Content angles creators can pick from, like "before and after" or "day in the life"
+     * @param lengthGuidance How long a clip should be, like 15 to 45 seconds May be null.
+     * @param editingRequirements Captions, format, watermark and similar rules May be null.
+     * @param platformNotes A note per platform, keyed by platform name
+     * @param disclosure The ad disclosure creators must use, like #ad May be null.
+     * @param publicationInstructions How and when to post May be null.
+     * @param exampleUrls Links to content that shows the style wanted
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
     public record Brief(
@@ -63,6 +70,7 @@ public record CreatorInvitationPreview(
         @JsonProperty("requiredMentions") List<String> requiredMentions,
         @JsonProperty("hashtags") List<String> hashtags,
         @JsonProperty("prohibitedClaims") List<String> prohibitedClaims,
+        @JsonProperty("angles") List<String> angles,
         @JsonProperty("lengthGuidance") String lengthGuidance,
         @JsonProperty("editingRequirements") String editingRequirements,
         @JsonProperty("platformNotes") Map<String, String> platformNotes,
