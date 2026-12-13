@@ -10,16 +10,26 @@ import com.fasterxml.jackson.databind.JsonNode;
 import java.util.List;
 import java.util.Map;
 import com.clickambassador.models.CreatorPublication;
-import com.clickambassador.models.CreatorPublicationRow;
+import com.clickambassador.models.CreatorPublicationsSubmitResult;
+import com.clickambassador.models.CreatorPublicationsUpdateResult;
 
 /**
  * Operations under {@code creator.publications}.
  */
 public final class CreatorPublicationsResource {
   private final Transport transport;
+  private final CreatorPublicationsAdCodeResource adCode;
 
   public CreatorPublicationsResource(Transport transport) {
     this.transport = transport;
+    this.adCode = new CreatorPublicationsAdCodeResource(transport);
+  }
+
+  /**
+   * Operations under {@code creator.publications.ad_code}.
+   */
+  public CreatorPublicationsAdCodeResource adCode() {
+    return adCode;
   }
 
   /**
@@ -108,7 +118,7 @@ public final class CreatorPublicationsResource {
    * <p>Operation {@code creator.publications.submit}; audience creator; scopes content:write.
    * Flags: mutates, dryRun.
    */
-  public CreatorPublicationRow submit(CreatorPublicationsSubmitParams params) {
+  public CreatorPublicationsSubmitResult submit(CreatorPublicationsSubmitParams params) {
     return submit(params, null);
   }
 
@@ -120,7 +130,7 @@ public final class CreatorPublicationsResource {
    * <p>Operation {@code creator.publications.submit}; audience creator; scopes content:write.
    * Flags: mutates, dryRun.
    */
-  public CreatorPublicationRow submit(CreatorPublicationsSubmitParams params, RequestOptions options) {
+  public CreatorPublicationsSubmitResult submit(CreatorPublicationsSubmitParams params, RequestOptions options) {
     return transport.execute(Operations.CREATOR_PUBLICATIONS_SUBMIT, List.of(), params, options);
   }
 
@@ -156,7 +166,7 @@ public final class CreatorPublicationsResource {
    * <p>Operation {@code creator.publications.update}; audience creator; scopes content:write.
    * Flags: mutates, idempotent.
    */
-  public CreatorPublicationRow update(String id) {
+  public CreatorPublicationsUpdateResult update(String id) {
     return update(id, null, null);
   }
 
@@ -168,7 +178,7 @@ public final class CreatorPublicationsResource {
    * <p>Operation {@code creator.publications.update}; audience creator; scopes content:write.
    * Flags: mutates, idempotent.
    */
-  public CreatorPublicationRow update(String id, CreatorPublicationsUpdateParams params) {
+  public CreatorPublicationsUpdateResult update(String id, CreatorPublicationsUpdateParams params) {
     return update(id, params, null);
   }
 
@@ -180,7 +190,7 @@ public final class CreatorPublicationsResource {
    * <p>Operation {@code creator.publications.update}; audience creator; scopes content:write.
    * Flags: mutates, idempotent.
    */
-  public CreatorPublicationRow update(String id, CreatorPublicationsUpdateParams params, RequestOptions options) {
+  public CreatorPublicationsUpdateResult update(String id, CreatorPublicationsUpdateParams params, RequestOptions options) {
     return transport.execute(Operations.CREATOR_PUBLICATIONS_UPDATE, List.of(id), params, options);
   }
 }

@@ -9,7 +9,8 @@ import com.clickambassador.params.*;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.util.List;
 import java.util.Map;
-import com.clickambassador.models.Publication;
+import com.clickambassador.models.SandboxPublicationsSetViewsResult;
+import com.clickambassador.models.SandboxPublicationsSubmitResult;
 
 /**
  * Operations under {@code sandbox.publications}.
@@ -29,7 +30,7 @@ public final class SandboxPublicationsResource {
    * <p>Operation {@code sandbox.publications.submit}; audience business; scopes campaigns:write.
    * Flags: mutates.
    */
-  public Publication submit(SandboxPublicationsSubmitParams params) {
+  public SandboxPublicationsSubmitResult submit(SandboxPublicationsSubmitParams params) {
     return submit(params, null);
   }
 
@@ -41,7 +42,7 @@ public final class SandboxPublicationsResource {
    * <p>Operation {@code sandbox.publications.submit}; audience business; scopes campaigns:write.
    * Flags: mutates.
    */
-  public Publication submit(SandboxPublicationsSubmitParams params, RequestOptions options) {
+  public SandboxPublicationsSubmitResult submit(SandboxPublicationsSubmitParams params, RequestOptions options) {
     return transport.execute(Operations.SANDBOX_PUBLICATIONS_SUBMIT, List.of(), params, options);
   }
 
@@ -53,7 +54,7 @@ public final class SandboxPublicationsResource {
    * <p>Operation {@code sandbox.publications.set_views}; audience business; scopes campaigns:write.
    * Flags: mutates.
    */
-  public Publication setViews(String id, SandboxPublicationsSetViewsParams params) {
+  public SandboxPublicationsSetViewsResult setViews(String id, SandboxPublicationsSetViewsParams params) {
     return setViews(id, params, null);
   }
 
@@ -65,7 +66,7 @@ public final class SandboxPublicationsResource {
    * <p>Operation {@code sandbox.publications.set_views}; audience business; scopes campaigns:write.
    * Flags: mutates.
    */
-  public Publication setViews(String id, SandboxPublicationsSetViewsParams params, RequestOptions options) {
+  public SandboxPublicationsSetViewsResult setViews(String id, SandboxPublicationsSetViewsParams params, RequestOptions options) {
     return transport.execute(Operations.SANDBOX_PUBLICATIONS_SET_VIEWS, List.of(id), params, options);
   }
 }

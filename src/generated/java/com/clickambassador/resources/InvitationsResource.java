@@ -25,7 +25,7 @@ public final class InvitationsResource {
   /**
    * List a campaign's invitations.
    *
-   * <p>Invitations sent for one campaign: to creators, to email addresses, and open links, with their status. `token` is the secret part of the invitation link. Reads only.
+   * <p>Invitations sent for one campaign: to creators, to email addresses, to social handles (`platform` and `handle`), and open links, with their status. `token` is the secret part of the invitation link (https://clickambassador.com/invite/{token}). Reads only.
    *
    * <p>Operation {@code invitations.list}; audience business; scopes invitations:read.
    * Flags: idempotent.
@@ -37,7 +37,7 @@ public final class InvitationsResource {
   /**
    * List a campaign's invitations.
    *
-   * <p>Invitations sent for one campaign: to creators, to email addresses, and open links, with their status. `token` is the secret part of the invitation link. Reads only.
+   * <p>Invitations sent for one campaign: to creators, to email addresses, to social handles (`platform` and `handle`), and open links, with their status. `token` is the secret part of the invitation link (https://clickambassador.com/invite/{token}). Reads only.
    *
    * <p>Operation {@code invitations.list}; audience business; scopes invitations:read.
    * Flags: idempotent.
@@ -49,7 +49,7 @@ public final class InvitationsResource {
   /**
    * List a campaign's invitations.
    *
-   * <p>Invitations sent for one campaign: to creators, to email addresses, and open links, with their status. `token` is the secret part of the invitation link. Reads only.
+   * <p>Invitations sent for one campaign: to creators, to email addresses, to social handles (`platform` and `handle`), and open links, with their status. `token` is the secret part of the invitation link (https://clickambassador.com/invite/{token}). Reads only.
    *
    * <p>Operation {@code invitations.list}; audience business; scopes invitations:read.
    * Flags: idempotent.
@@ -63,7 +63,7 @@ public final class InvitationsResource {
   /**
    * List a campaign's invitations.
    *
-   * <p>Invitations sent for one campaign: to creators, to email addresses, and open links, with their status. `token` is the secret part of the invitation link. Reads only.
+   * <p>Invitations sent for one campaign: to creators, to email addresses, to social handles (`platform` and `handle`), and open links, with their status. `token` is the secret part of the invitation link (https://clickambassador.com/invite/{token}). Reads only.
    *
    * <p>Operation {@code invitations.list}; audience business; scopes invitations:read.
    * Flags: idempotent.

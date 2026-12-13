@@ -18,11 +18,13 @@ public final class OrganizationResource {
   private final Transport transport;
   private final OrganizationPageResource page;
   private final OrganizationCampaignDefaultsResource campaignDefaults;
+  private final OrganizationAiKeyResource aiKey;
 
   public OrganizationResource(Transport transport) {
     this.transport = transport;
     this.page = new OrganizationPageResource(transport);
     this.campaignDefaults = new OrganizationCampaignDefaultsResource(transport);
+    this.aiKey = new OrganizationAiKeyResource(transport);
   }
 
   /**
@@ -37,6 +39,13 @@ public final class OrganizationResource {
    */
   public OrganizationCampaignDefaultsResource campaignDefaults() {
     return campaignDefaults;
+  }
+
+  /**
+   * Operations under {@code organization.ai_key}.
+   */
+  public OrganizationAiKeyResource aiKey() {
+    return aiKey;
   }
 
   /**

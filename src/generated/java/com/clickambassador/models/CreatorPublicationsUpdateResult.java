@@ -25,9 +25,13 @@ import java.util.Map;
  * @param verifiedAt Format: date-time. May be null.
  * @param lastSyncedAt Format: date-time. May be null.
  * @param syncError May be null.
+ * @param angle May be null.
+ * @param adCode May be null.
+ * @param adCodeAt Format: date-time. May be null.
+ * @param duplicateOfId Set when this is the same video as an earlier publication: it then waits for the brand's review and earns nothing meanwhile Format: uuid. May be null.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public record CreatorPublicationRow(
+public record CreatorPublicationsUpdateResult(
     @JsonProperty("id") String id,
     @JsonProperty("participationId") String participationId,
     @JsonProperty("campaignId") String campaignId,
@@ -45,4 +49,8 @@ public record CreatorPublicationRow(
     @JsonProperty("submittedAt") String submittedAt,
     @JsonProperty("verifiedAt") String verifiedAt,
     @JsonProperty("lastSyncedAt") String lastSyncedAt,
-    @JsonProperty("syncError") String syncError) {}
+    @JsonProperty("syncError") String syncError,
+    @JsonProperty("angle") String angle,
+    @JsonProperty("adCode") String adCode,
+    @JsonProperty("adCodeAt") String adCodeAt,
+    @JsonProperty("duplicateOfId") String duplicateOfId) {}

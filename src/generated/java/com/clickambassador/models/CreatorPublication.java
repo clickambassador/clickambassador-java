@@ -25,6 +25,11 @@ import java.util.Map;
  * @param verifiedAt Format: date-time. May be null.
  * @param lastSyncedAt Format: date-time. May be null.
  * @param syncError May be null.
+ * @param angle May be null.
+ * @param adCode May be null.
+ * @param adCodeAt Format: date-time. May be null.
+ * @param duplicateOfId Set when this is the same video as an earlier publication: it then waits for the brand's review and earns nothing meanwhile Format: uuid. May be null.
+ * @param rights What the business may do with the clip beyond the creator's own post (the campaign's `config.rights`); null when the campaign asks for nothing May be null.
  * @param history View counts over time, oldest first
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -47,9 +52,26 @@ public record CreatorPublication(
     @JsonProperty("verifiedAt") String verifiedAt,
     @JsonProperty("lastSyncedAt") String lastSyncedAt,
     @JsonProperty("syncError") String syncError,
+    @JsonProperty("angle") String angle,
+    @JsonProperty("adCode") String adCode,
+    @JsonProperty("adCodeAt") String adCodeAt,
+    @JsonProperty("duplicateOfId") String duplicateOfId,
     @JsonProperty("campaignName") String campaignName,
     @JsonProperty("currency") String currency,
+    @JsonProperty("rights") CreatorPublication.Rights rights,
     @JsonProperty("history") List<CreatorPublication.History> history) {
+  /**
+   * @param until When the rights end; null: for as long as the clip is online Format: date-time. May be null.
+   * @param adCode Whether the creator has given the ad code
+   */
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public record Rights(
+      @JsonProperty("organicRepost") Boolean organicRepost,
+      @JsonProperty("paidAds") Boolean paidAds,
+      @JsonProperty("until") String until,
+      @JsonProperty("expired") Boolean expired,
+      @JsonProperty("adCode") Boolean adCode) {}
+
   /**
    * @param source One of: platform_api, third_party, creator_authorized, manual.
    * @param confidence 0 to 100

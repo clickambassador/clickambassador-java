@@ -24,8 +24,15 @@ import java.util.Map;
  * @param verifiedAt Format: date-time. May be null.
  * @param lastSyncedAt Format: date-time. May be null.
  * @param syncError May be null.
+ * @param angle Which of the brief's angles the clip takes, when the creator said May be null.
+ * @param adCode The creator's authorization to run the clip as a paid ad (a TikTok Spark Ads code, a Meta partnership ad code), in a campaign whose `config.rights.paidAds` is on May be null.
+ * @param adCodeAt Format: date-time. May be null.
+ * @param duplicateOfId The earlier publication this is the same video as (by the same creator on another account, or by another creator in the campaign). The first post of a video counts; a later one waits in `pending_verification` with a `duplicate_clip` fraud alert until a reviewer decides. Detected where the platform publishes pictures of the video (YouTube) Format: uuid. May be null.
  * @param accountHandle May be null.
  * @param campaignName In the library listing May be null.
+ * @param currency In the library listing: the currency of `settledCents` May be null.
+ * @param downloadUrl In the library listing: the file of the approved draft the clip was made from, the clean copy to download; null when the campaign did not review drafts May be null.
+ * @param rights In the library listing: what the organization may do with the clip under the campaign's `config.rights`; null when the campaign asks for nothing May be null.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record PublicationWithCreator(
@@ -47,7 +54,26 @@ public record PublicationWithCreator(
     @JsonProperty("verifiedAt") String verifiedAt,
     @JsonProperty("lastSyncedAt") String lastSyncedAt,
     @JsonProperty("syncError") String syncError,
+    @JsonProperty("angle") String angle,
+    @JsonProperty("adCode") String adCode,
+    @JsonProperty("adCodeAt") String adCodeAt,
+    @JsonProperty("duplicateOfId") String duplicateOfId,
     @JsonProperty("creatorName") String creatorName,
     @JsonProperty("creatorUsername") String creatorUsername,
     @JsonProperty("accountHandle") String accountHandle,
-    @JsonProperty("campaignName") String campaignName) {}
+    @JsonProperty("campaignName") String campaignName,
+    @JsonProperty("currency") String currency,
+    @JsonProperty("downloadUrl") String downloadUrl,
+    @JsonProperty("rights") PublicationWithCreator.Rights rights) {
+  /**
+   * @param until When the rights end; null: for as long as the clip is online Format: date-time. May be null.
+   * @param adCode Whether the creator has given the ad code (the code itself is `adCode`)
+   */
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public record Rights(
+      @JsonProperty("organicRepost") Boolean organicRepost,
+      @JsonProperty("paidAds") Boolean paidAds,
+      @JsonProperty("until") String until,
+      @JsonProperty("expired") Boolean expired,
+      @JsonProperty("adCode") Boolean adCode) {}
+}
