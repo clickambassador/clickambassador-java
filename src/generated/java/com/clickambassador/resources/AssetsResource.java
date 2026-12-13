@@ -10,6 +10,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import java.util.List;
 import java.util.Map;
 import com.clickambassador.models.Asset;
+import com.clickambassador.models.AssetUpload;
 import com.clickambassador.models.AssetsDeleteResult;
 
 /**
@@ -103,7 +104,7 @@ public final class AssetsResource {
   /**
    * Add an asset by its address.
    *
-   * <p>Adds a file or a piece of copy to the library, or to one campaign when `campaignId` is given; creators with access see it at once. The asset is linked by URL. Free.
+   * <p>Adds a file or a piece of copy to the library, or to one campaign when `campaignId` is given; creators with access see it at once. The asset is linked by URL; to store the file here first, see assets.upload_url. Free.
    *
    * <p>Operation {@code assets.create}; audience business; scopes content:write.
    * Flags: mutates.
@@ -115,13 +116,37 @@ public final class AssetsResource {
   /**
    * Add an asset by its address.
    *
-   * <p>Adds a file or a piece of copy to the library, or to one campaign when `campaignId` is given; creators with access see it at once. The asset is linked by URL. Free.
+   * <p>Adds a file or a piece of copy to the library, or to one campaign when `campaignId` is given; creators with access see it at once. The asset is linked by URL; to store the file here first, see assets.upload_url. Free.
    *
    * <p>Operation {@code assets.create}; audience business; scopes content:write.
    * Flags: mutates.
    */
   public Asset create(AssetsCreateParams params, RequestOptions options) {
     return transport.execute(Operations.ASSETS_CREATE, List.of(), params, options);
+  }
+
+  /**
+   * Get an address to upload a file to.
+   *
+   * <p>To store a file (a raw video, an image, a logo) with Click Ambassador: call this, send the file with `PUT uploadUrl` and exactly the returned `headers` within the hour, then call assets.create with the returned `url`. Nothing is listed for creators until assets.create. Answers `unsupported` on a server without file storage. Free.
+   *
+   * <p>Operation {@code assets.upload_url}; audience business; scopes content:write.
+   * Flags: mutates.
+   */
+  public AssetUpload uploadUrl(AssetsUploadUrlParams params) {
+    return uploadUrl(params, null);
+  }
+
+  /**
+   * Get an address to upload a file to.
+   *
+   * <p>To store a file (a raw video, an image, a logo) with Click Ambassador: call this, send the file with `PUT uploadUrl` and exactly the returned `headers` within the hour, then call assets.create with the returned `url`. Nothing is listed for creators until assets.create. Answers `unsupported` on a server without file storage. Free.
+   *
+   * <p>Operation {@code assets.upload_url}; audience business; scopes content:write.
+   * Flags: mutates.
+   */
+  public AssetUpload uploadUrl(AssetsUploadUrlParams params, RequestOptions options) {
+    return transport.execute(Operations.ASSETS_UPLOAD_URL, List.of(), params, options);
   }
 
   /**

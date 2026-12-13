@@ -57,6 +57,13 @@ public final class CreatorPublicationsSubmitParams extends Params {
       return putBody("evidenceUrl", evidenceUrl);
     }
 
+    /**
+     * The approved draft this clip was made from. Required when the campaign approves every publication first, or the creator's first one (422 says so) Format: uuid.
+     */
+    public Builder draftId(String draftId) {
+      return putBody("draftId", draftId);
+    }
+
     public CreatorPublicationsSubmitParams build() {
       return new CreatorPublicationsSubmitParams(this);
     }

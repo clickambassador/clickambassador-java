@@ -19,6 +19,8 @@ public final class CreatorResource {
   private final CreatorCampaignsResource campaigns;
   private final CreatorParticipationsResource participations;
   private final CreatorInvitationsResource invitations;
+  private final CreatorDraftsResource drafts;
+  private final CreatorUploadsResource uploads;
   private final CreatorPublicationsResource publications;
   private final CreatorAnalyticsResource analytics;
   private final CreatorBalanceResource balance;
@@ -38,6 +40,8 @@ public final class CreatorResource {
     this.campaigns = new CreatorCampaignsResource(transport);
     this.participations = new CreatorParticipationsResource(transport);
     this.invitations = new CreatorInvitationsResource(transport);
+    this.drafts = new CreatorDraftsResource(transport);
+    this.uploads = new CreatorUploadsResource(transport);
     this.publications = new CreatorPublicationsResource(transport);
     this.analytics = new CreatorAnalyticsResource(transport);
     this.balance = new CreatorBalanceResource(transport);
@@ -78,6 +82,20 @@ public final class CreatorResource {
    */
   public CreatorInvitationsResource invitations() {
     return invitations;
+  }
+
+  /**
+   * Operations under {@code creator.drafts}.
+   */
+  public CreatorDraftsResource drafts() {
+    return drafts;
+  }
+
+  /**
+   * Operations under {@code creator.uploads}.
+   */
+  public CreatorUploadsResource uploads() {
+    return uploads;
   }
 
   /**

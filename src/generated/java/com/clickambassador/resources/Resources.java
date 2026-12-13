@@ -21,6 +21,7 @@ public abstract class Resources {
   private final CampaignsResource campaigns;
   private final ParticipationsResource participations;
   private final InvitationsResource invitations;
+  private final DraftsResource drafts;
   private final PublicationsResource publications;
   private final ConversionsResource conversions;
   private final EarningsResource earnings;
@@ -32,6 +33,7 @@ public abstract class Resources {
   private final CreatorListsResource creatorLists;
   private final SavedSearchesResource savedSearches;
   private final RulesResource rules;
+  private final WebhooksResource webhooks;
   private final AssetsResource assets;
   private final ConversationsResource conversations;
   private final MessagesResource messages;
@@ -65,6 +67,7 @@ public abstract class Resources {
     this.campaigns = new CampaignsResource(transport);
     this.participations = new ParticipationsResource(transport);
     this.invitations = new InvitationsResource(transport);
+    this.drafts = new DraftsResource(transport);
     this.publications = new PublicationsResource(transport);
     this.conversions = new ConversionsResource(transport);
     this.earnings = new EarningsResource(transport);
@@ -76,6 +79,7 @@ public abstract class Resources {
     this.creatorLists = new CreatorListsResource(transport);
     this.savedSearches = new SavedSearchesResource(transport);
     this.rules = new RulesResource(transport);
+    this.webhooks = new WebhooksResource(transport);
     this.assets = new AssetsResource(transport);
     this.conversations = new ConversationsResource(transport);
     this.messages = new MessagesResource(transport);
@@ -149,6 +153,13 @@ public abstract class Resources {
    */
   public InvitationsResource invitations() {
     return invitations;
+  }
+
+  /**
+   * Operations under {@code drafts}.
+   */
+  public DraftsResource drafts() {
+    return drafts;
   }
 
   /**
@@ -226,6 +237,13 @@ public abstract class Resources {
    */
   public RulesResource rules() {
     return rules;
+  }
+
+  /**
+   * Operations under {@code webhooks}.
+   */
+  public WebhooksResource webhooks() {
+    return webhooks;
   }
 
   /**

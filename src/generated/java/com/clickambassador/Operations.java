@@ -12,6 +12,7 @@ import com.clickambassador.models.AccountOrganization;
 import com.clickambassador.models.AnalyticsOrganizationGetResult;
 import com.clickambassador.models.ApiToken;
 import com.clickambassador.models.Asset;
+import com.clickambassador.models.AssetUpload;
 import com.clickambassador.models.AssetsDeleteResult;
 import com.clickambassador.models.AutomationRule;
 import com.clickambassador.models.Brand;
@@ -28,6 +29,7 @@ import com.clickambassador.models.CampaignsGetResult;
 import com.clickambassador.models.CampaignsProgramImportPartnersResponse;
 import com.clickambassador.models.CampaignsProgramReconcileResult;
 import com.clickambassador.models.CampaignsRefundResult;
+import com.clickambassador.models.ContentDraft;
 import com.clickambassador.models.Conversation;
 import com.clickambassador.models.ConversationsBlockResult;
 import com.clickambassador.models.ConversationsListResponse;
@@ -49,6 +51,7 @@ import com.clickambassador.models.CreatorConversationsMarkReadResult;
 import com.clickambassador.models.CreatorConversationsReportResult;
 import com.clickambassador.models.CreatorCreatedReview;
 import com.clickambassador.models.CreatorDispute;
+import com.clickambassador.models.CreatorDraft;
 import com.clickambassador.models.CreatorInvitationPreview;
 import com.clickambassador.models.CreatorLedgerEntry;
 import com.clickambassador.models.CreatorList;
@@ -87,6 +90,7 @@ import com.clickambassador.models.CreatorSearchResult;
 import com.clickambassador.models.CreatorSentMessage;
 import com.clickambassador.models.CreatorSocialAccount;
 import com.clickambassador.models.CreatorTrustProfile;
+import com.clickambassador.models.CreatorUpload;
 import com.clickambassador.models.CreatorsSaveResult;
 import com.clickambassador.models.CreatorsSavedListResult;
 import com.clickambassador.models.Dispute;
@@ -145,6 +149,9 @@ import com.clickambassador.models.SocialAccountsVerificationStartResult;
 import com.clickambassador.models.TaxFormSubmitResult;
 import com.clickambassador.models.Thread;
 import com.clickambassador.models.TokensCreateResult;
+import com.clickambassador.models.WebhookWithSecret;
+import com.clickambassador.models.WebhooksDeleteResult;
+import com.clickambassador.models.WebhooksListResult;
 
 /**
  * Every operation of the API, generated from the OpenAPI document.
@@ -188,7 +195,7 @@ public final class Operations {
 
   /** Create a draft campaign. */
   public static final Operation<Campaign> CAMPAIGNS_CREATE =
-      new Operation<>("campaigns.create", "POST", "/api/v1/campaigns", new TypeReference<Campaign>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("campaigns:write"), List.of(), List.of(), null);
+      new Operation<>("campaigns.create", "POST", "/api/v1/campaigns", new TypeReference<Campaign>() {}, true, true, false, false, false, true, false, true, false, "business", List.of("campaigns:write"), List.of(), List.of(), null);
 
   /** Get a campaign with its budget and participant counts. */
   public static final Operation<CampaignsGetResult> CAMPAIGNS_GET =
@@ -309,6 +316,26 @@ public final class Operations {
   /** Send an invitation again. */
   public static final Operation<Invitation> INVITATIONS_RESEND =
       new Operation<>("invitations.resend", "POST", "/api/v1/invitations/{id}/resend", new TypeReference<Invitation>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("invitations:write"), List.of("id"), List.of(), null);
+
+  /** The drafts creators sent for review before posting. */
+  public static final Operation<Page<ContentDraft>> DRAFTS_LIST =
+      new Operation<>("drafts.list", "GET", "/api/v1/drafts", new TypeReference<Page<ContentDraft>>() {}, false, false, true, false, false, false, false, false, false, "business", List.of("publications:read"), List.of(), List.of("limit", "offset", "campaignId", "status"), "offset");
+
+  /** One draft with every version and answer. */
+  public static final Operation<ContentDraft> DRAFTS_GET =
+      new Operation<>("drafts.get", "GET", "/api/v1/drafts/{id}", new TypeReference<ContentDraft>() {}, true, false, true, false, false, false, false, false, false, "business", List.of("publications:read"), List.of("id"), List.of(), null);
+
+  /** Approve a draft for posting. */
+  public static final Operation<ContentDraft> DRAFTS_APPROVE =
+      new Operation<>("drafts.approve", "POST", "/api/v1/drafts/{id}/approve", new TypeReference<ContentDraft>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("publications:write"), List.of("id"), List.of(), null);
+
+  /** Ask the creator to change a draft. */
+  public static final Operation<ContentDraft> DRAFTS_REQUEST_CHANGES =
+      new Operation<>("drafts.request_changes", "POST", "/api/v1/drafts/{id}/request-changes", new TypeReference<ContentDraft>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("publications:write"), List.of("id"), List.of(), null);
+
+  /** Reject a draft. */
+  public static final Operation<ContentDraft> DRAFTS_REJECT =
+      new Operation<>("drafts.reject", "POST", "/api/v1/drafts/{id}/reject", new TypeReference<ContentDraft>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("publications:write"), List.of("id"), List.of(), null);
 
   /** List the publications submitted to a clipping campaign. */
   public static final Operation<Page<PublicationWithCreator>> PUBLICATIONS_LIST =
@@ -466,6 +493,18 @@ public final class Operations {
   public static final Operation<RulesDeleteResult> RULES_DELETE =
       new Operation<>("rules.delete", "DELETE", "/api/v1/rules/{id}", new TypeReference<RulesDeleteResult>() {}, true, true, true, true, false, false, false, false, false, "business", List.of("campaigns:write"), List.of("id"), List.of(), null);
 
+  /** The addresses the organization's events are sent to. */
+  public static final Operation<List<WebhooksListResult>> WEBHOOKS_LIST =
+      new Operation<>("webhooks.list", "GET", "/api/v1/webhooks", new TypeReference<List<WebhooksListResult>>() {}, true, false, true, false, false, false, false, false, false, "business", List.of("organization:read"), List.of(), List.of(), null);
+
+  /** Send the organization's events to an address. */
+  public static final Operation<WebhookWithSecret> WEBHOOKS_CREATE =
+      new Operation<>("webhooks.create", "POST", "/api/v1/webhooks", new TypeReference<WebhookWithSecret>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("organization:write"), List.of(), List.of(), null);
+
+  /** Stop sending events to an address. */
+  public static final Operation<WebhooksDeleteResult> WEBHOOKS_DELETE =
+      new Operation<>("webhooks.delete", "DELETE", "/api/v1/webhooks/{id}", new TypeReference<WebhooksDeleteResult>() {}, true, true, true, true, false, false, false, false, false, "business", List.of("organization:write"), List.of("id"), List.of(), null);
+
   /** The content library and campaign assets. */
   public static final Operation<Page<Asset>> ASSETS_LIST =
       new Operation<>("assets.list", "GET", "/api/v1/assets", new TypeReference<Page<Asset>>() {}, false, false, true, false, false, false, false, false, false, "business", List.of("content:read"), List.of(), List.of("limit", "offset", "campaignId", "library"), "offset");
@@ -473,6 +512,10 @@ public final class Operations {
   /** Add an asset by its address. */
   public static final Operation<Asset> ASSETS_CREATE =
       new Operation<>("assets.create", "POST", "/api/v1/assets", new TypeReference<Asset>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("content:write"), List.of(), List.of(), null);
+
+  /** Get an address to upload a file to. */
+  public static final Operation<AssetUpload> ASSETS_UPLOAD_URL =
+      new Operation<>("assets.upload_url", "POST", "/api/v1/assets/upload-url", new TypeReference<AssetUpload>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("content:write"), List.of(), List.of(), null);
 
   /** Edit an asset. */
   public static final Operation<Asset> ASSETS_UPDATE =
@@ -770,6 +813,26 @@ public final class Operations {
   public static final Operation<CreatorReferralLinkDetail> REFERRAL_LINKS_GET =
       new Operation<>("referral_links.get", "GET", "/api/v1/creator/referral-links/{participationId}", new TypeReference<CreatorReferralLinkDetail>() {}, true, false, true, false, false, false, false, false, false, "creator", List.of("applications:read"), List.of("participationId"), List.of(), null);
 
+  /** The creator's drafts and what the business answered. */
+  public static final Operation<Page<CreatorDraft>> CREATOR_DRAFTS_LIST =
+      new Operation<>("creator.drafts.list", "GET", "/api/v1/creator/drafts", new TypeReference<Page<CreatorDraft>>() {}, false, false, true, false, false, false, false, false, false, "creator", List.of("content:read"), List.of(), List.of("limit", "offset", "campaignId"), "offset");
+
+  /** Send a draft for approval before posting. */
+  public static final Operation<CreatorDraft> CREATOR_DRAFTS_SUBMIT =
+      new Operation<>("creator.drafts.submit", "POST", "/api/v1/creator/drafts", new TypeReference<CreatorDraft>() {}, true, true, false, false, false, false, false, true, false, "creator", List.of("content:write"), List.of(), List.of(), null);
+
+  /** One draft with every version and answer. */
+  public static final Operation<CreatorDraft> CREATOR_DRAFTS_GET =
+      new Operation<>("creator.drafts.get", "GET", "/api/v1/creator/drafts/{id}", new TypeReference<CreatorDraft>() {}, true, false, true, false, false, false, false, false, false, "creator", List.of("content:read"), List.of("id"), List.of(), null);
+
+  /** Answer a change request with a new version. */
+  public static final Operation<CreatorDraft> CREATOR_DRAFTS_REVISE =
+      new Operation<>("creator.drafts.revise", "POST", "/api/v1/creator/drafts/{id}/revise", new TypeReference<CreatorDraft>() {}, true, true, false, false, false, false, false, true, false, "creator", List.of("content:write"), List.of("id"), List.of(), null);
+
+  /** Get an address to upload a file to. */
+  public static final Operation<CreatorUpload> CREATOR_UPLOADS_CREATE =
+      new Operation<>("creator.uploads.create", "POST", "/api/v1/creator/uploads", new TypeReference<CreatorUpload>() {}, true, true, false, false, false, false, false, true, false, "creator", List.of("content:write"), List.of(), List.of(), null);
+
   /** The creator's submitted publications with their views. */
   public static final Operation<Page<CreatorPublication>> CREATOR_PUBLICATIONS_LIST =
       new Operation<>("creator.publications.list", "GET", "/api/v1/creator/publications", new TypeReference<Page<CreatorPublication>>() {}, false, false, true, false, false, false, false, false, false, "creator", List.of("content:read"), List.of(), List.of("limit", "offset", "campaignId", "status"), "offset");
@@ -1028,6 +1091,11 @@ public final class Operations {
     BY_ID.put(INVITATIONS_CREATE.id(), INVITATIONS_CREATE);
     BY_ID.put(INVITATIONS_REVOKE.id(), INVITATIONS_REVOKE);
     BY_ID.put(INVITATIONS_RESEND.id(), INVITATIONS_RESEND);
+    BY_ID.put(DRAFTS_LIST.id(), DRAFTS_LIST);
+    BY_ID.put(DRAFTS_GET.id(), DRAFTS_GET);
+    BY_ID.put(DRAFTS_APPROVE.id(), DRAFTS_APPROVE);
+    BY_ID.put(DRAFTS_REQUEST_CHANGES.id(), DRAFTS_REQUEST_CHANGES);
+    BY_ID.put(DRAFTS_REJECT.id(), DRAFTS_REJECT);
     BY_ID.put(PUBLICATIONS_LIST.id(), PUBLICATIONS_LIST);
     BY_ID.put(PUBLICATIONS_REVIEW.id(), PUBLICATIONS_REVIEW);
     BY_ID.put(PUBLICATIONS_GET.id(), PUBLICATIONS_GET);
@@ -1067,8 +1135,12 @@ public final class Operations {
     BY_ID.put(RULES_CREATE.id(), RULES_CREATE);
     BY_ID.put(RULES_UPDATE.id(), RULES_UPDATE);
     BY_ID.put(RULES_DELETE.id(), RULES_DELETE);
+    BY_ID.put(WEBHOOKS_LIST.id(), WEBHOOKS_LIST);
+    BY_ID.put(WEBHOOKS_CREATE.id(), WEBHOOKS_CREATE);
+    BY_ID.put(WEBHOOKS_DELETE.id(), WEBHOOKS_DELETE);
     BY_ID.put(ASSETS_LIST.id(), ASSETS_LIST);
     BY_ID.put(ASSETS_CREATE.id(), ASSETS_CREATE);
+    BY_ID.put(ASSETS_UPLOAD_URL.id(), ASSETS_UPLOAD_URL);
     BY_ID.put(ASSETS_UPDATE.id(), ASSETS_UPDATE);
     BY_ID.put(ASSETS_DELETE.id(), ASSETS_DELETE);
     BY_ID.put(CONVERSATIONS_LIST.id(), CONVERSATIONS_LIST);
@@ -1143,6 +1215,11 @@ public final class Operations {
     BY_ID.put(CREATOR_INVITATIONS_ACCEPT.id(), CREATOR_INVITATIONS_ACCEPT);
     BY_ID.put(REFERRAL_LINKS_LIST.id(), REFERRAL_LINKS_LIST);
     BY_ID.put(REFERRAL_LINKS_GET.id(), REFERRAL_LINKS_GET);
+    BY_ID.put(CREATOR_DRAFTS_LIST.id(), CREATOR_DRAFTS_LIST);
+    BY_ID.put(CREATOR_DRAFTS_SUBMIT.id(), CREATOR_DRAFTS_SUBMIT);
+    BY_ID.put(CREATOR_DRAFTS_GET.id(), CREATOR_DRAFTS_GET);
+    BY_ID.put(CREATOR_DRAFTS_REVISE.id(), CREATOR_DRAFTS_REVISE);
+    BY_ID.put(CREATOR_UPLOADS_CREATE.id(), CREATOR_UPLOADS_CREATE);
     BY_ID.put(CREATOR_PUBLICATIONS_LIST.id(), CREATOR_PUBLICATIONS_LIST);
     BY_ID.put(CREATOR_PUBLICATIONS_SUBMIT.id(), CREATOR_PUBLICATIONS_SUBMIT);
     BY_ID.put(CREATOR_PUBLICATIONS_GET.id(), CREATOR_PUBLICATIONS_GET);
