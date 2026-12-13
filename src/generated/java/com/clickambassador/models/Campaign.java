@@ -35,6 +35,7 @@ public record Campaign(
     @JsonProperty("name") String name,
     @JsonProperty("description") String description,
     @JsonProperty("status") String status,
+    @JsonProperty("sandbox") Boolean sandbox,
     @JsonProperty("accessMode") String accessMode,
     @JsonProperty("startsAt") String startsAt,
     @JsonProperty("endsAt") String endsAt,

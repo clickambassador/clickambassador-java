@@ -12,15 +12,26 @@ import java.util.Map;
 import com.clickambassador.models.WebhookWithSecret;
 import com.clickambassador.models.WebhooksDeleteResult;
 import com.clickambassador.models.WebhooksListResult;
+import com.clickambassador.models.WebhooksTestResult;
+import com.clickambassador.models.WebhooksUpdateResult;
 
 /**
  * Operations under {@code webhooks}.
  */
 public final class WebhooksResource {
   private final Transport transport;
+  private final WebhooksDeliveriesResource deliveries;
 
   public WebhooksResource(Transport transport) {
     this.transport = transport;
+    this.deliveries = new WebhooksDeliveriesResource(transport);
+  }
+
+  /**
+   * Operations under {@code webhooks.deliveries}.
+   */
+  public WebhooksDeliveriesResource deliveries() {
+    return deliveries;
   }
 
   /**
@@ -72,6 +83,42 @@ public final class WebhooksResource {
   }
 
   /**
+   * Change, pause or resume a webhook address.
+   *
+   * <p>Another https address, other event types (an empty list means all), or `enabled`: false pauses the address, true resumes it and starts its failure count again. An address is paused by itself after 25 failed attempts in a row (`disabledAt`, `disabledReason`); events that happened while it was paused are not sent later.
+   *
+   * <p>Operation {@code webhooks.update}; audience business; scopes organization:write.
+   * Flags: mutates.
+   */
+  public WebhooksUpdateResult update(String id) {
+    return update(id, null, null);
+  }
+
+  /**
+   * Change, pause or resume a webhook address.
+   *
+   * <p>Another https address, other event types (an empty list means all), or `enabled`: false pauses the address, true resumes it and starts its failure count again. An address is paused by itself after 25 failed attempts in a row (`disabledAt`, `disabledReason`); events that happened while it was paused are not sent later.
+   *
+   * <p>Operation {@code webhooks.update}; audience business; scopes organization:write.
+   * Flags: mutates.
+   */
+  public WebhooksUpdateResult update(String id, WebhooksUpdateParams params) {
+    return update(id, params, null);
+  }
+
+  /**
+   * Change, pause or resume a webhook address.
+   *
+   * <p>Another https address, other event types (an empty list means all), or `enabled`: false pauses the address, true resumes it and starts its failure count again. An address is paused by itself after 25 failed attempts in a row (`disabledAt`, `disabledReason`); events that happened while it was paused are not sent later.
+   *
+   * <p>Operation {@code webhooks.update}; audience business; scopes organization:write.
+   * Flags: mutates.
+   */
+  public WebhooksUpdateResult update(String id, WebhooksUpdateParams params, RequestOptions options) {
+    return transport.execute(Operations.WEBHOOKS_UPDATE, List.of(id), params, options);
+  }
+
+  /**
    * Stop sending events to an address.
    *
    * <p>Removes the address; events already queued for it are dropped. 404 when it is not the organization's.
@@ -93,5 +140,53 @@ public final class WebhooksResource {
    */
   public WebhooksDeleteResult delete(String id, RequestOptions options) {
     return transport.execute(Operations.WEBHOOKS_DELETE, List.of(id), null, options);
+  }
+
+  /**
+   * Replace a webhook address's signing secret.
+   *
+   * <p>The answer carries the new secret, once. The old one stops verifying immediately, so update the receiver straight away.
+   *
+   * <p>Operation {@code webhooks.rotate_secret}; audience business; scopes organization:write.
+   * Flags: mutates.
+   */
+  public WebhookWithSecret rotateSecret(String id) {
+    return rotateSecret(id, null);
+  }
+
+  /**
+   * Replace a webhook address's signing secret.
+   *
+   * <p>The answer carries the new secret, once. The old one stops verifying immediately, so update the receiver straight away.
+   *
+   * <p>Operation {@code webhooks.rotate_secret}; audience business; scopes organization:write.
+   * Flags: mutates.
+   */
+  public WebhookWithSecret rotateSecret(String id, RequestOptions options) {
+    return transport.execute(Operations.WEBHOOKS_ROTATE_SECRET, List.of(id), null, options);
+  }
+
+  /**
+   * Send a test event to a webhook address.
+   *
+   * <p>Posts `{id, type: "webhook.test", data}` to the address now, signed like every delivery, and answers with what came back: `ok` (a 2xx status), `status`, or `error` when the address did not answer. Works on a paused address too; it is not counted as a delivery or a failure.
+   *
+   * <p>Operation {@code webhooks.test}; audience business; scopes organization:write.
+   * Flags: mutates.
+   */
+  public WebhooksTestResult test(String id) {
+    return test(id, null);
+  }
+
+  /**
+   * Send a test event to a webhook address.
+   *
+   * <p>Posts `{id, type: "webhook.test", data}` to the address now, signed like every delivery, and answers with what came back: `ok` (a 2xx status), `status`, or `error` when the address did not answer. Works on a paused address too; it is not counted as a delivery or a failure.
+   *
+   * <p>Operation {@code webhooks.test}; audience business; scopes organization:write.
+   * Flags: mutates.
+   */
+  public WebhooksTestResult test(String id, RequestOptions options) {
+    return transport.execute(Operations.WEBHOOKS_TEST, List.of(id), null, options);
   }
 }

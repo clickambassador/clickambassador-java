@@ -13,6 +13,7 @@ import java.util.Map;
  * @param creatorId Format: uuid.
  * @param avatarUrl May be null.
  * @param country May be null.
+ * @param audience Who watches, as the creator states it from their own platform analytics. Self-reported: Click Ambassador has not checked it May be null.
  * @param pipelineStatus One of: prospect, contacted, interested, invitation_sent, registered, application_received, approved, active, inactive. May be null.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -25,6 +26,18 @@ public record CreatorSearchResult(
     @JsonProperty("languages") List<String> languages,
     @JsonProperty("categories") List<String> categories,
     @JsonProperty("creatorTypes") List<String> creatorTypes,
+    @JsonProperty("audience") CreatorSearchResult.Audience audience,
     @JsonProperty("socialAccounts") List<SocialAccount> socialAccounts,
     @JsonProperty("verifiedViews") Long verifiedViews,
-    @JsonProperty("pipelineStatus") String pipelineStatus) {}
+    @JsonProperty("pipelineStatus") String pipelineStatus) {
+  /**
+   * @param countries Percent of the audience per country, five at most May be null.
+   * @param ageGroup The largest age group One of: 13-17, 18-24, 25-34, 35-44, 45+. May be null.
+   * @param femalePercent May be null.
+   */
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public record Audience(
+      @JsonProperty("countries") Map<String, Long> countries,
+      @JsonProperty("ageGroup") String ageGroup,
+      @JsonProperty("femalePercent") Long femalePercent) {}
+}

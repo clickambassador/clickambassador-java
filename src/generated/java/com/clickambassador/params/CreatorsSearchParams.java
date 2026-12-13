@@ -55,6 +55,20 @@ public final class CreatorsSearchParams extends Params {
       return putQuery("country", country);
     }
 
+    /**
+     * Creators who say part of their audience is in this country (self-reported)
+     */
+    public Builder audienceCountry(String audienceCountry) {
+      return putQuery("audienceCountry", audienceCountry);
+    }
+
+    /**
+     * With audienceCountry: at least this percent there; 1 when absent
+     */
+    public Builder minAudiencePercent(long minAudiencePercent) {
+      return putQuery("minAudiencePercent", minAudiencePercent);
+    }
+
     public Builder language(String language) {
       return putQuery("language", language);
     }

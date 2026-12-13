@@ -28,6 +28,8 @@ public record Invitation(
     @JsonProperty("creatorId") String creatorId,
     @JsonProperty("email") String email,
     @JsonProperty("message") String message,
+    @JsonProperty("followUpDays") List<Long> followUpDays,
+    @JsonProperty("followUpsSent") Long followUpsSent,
     @JsonProperty("status") String status,
     @JsonProperty("expiresAt") String expiresAt,
     @JsonProperty("createdBy") String createdBy,

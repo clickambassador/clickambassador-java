@@ -17,8 +17,9 @@ import java.util.Map;
  * @param platform One of: tiktok, instagram, youtube, facebook, x.
  * @param status One of: pending, changes_requested, approved, rejected.
  * @param rounds Every version sent with the answer it got, oldest first; the last is the current one
- * @param checks The current caption and hashtags against the brief; fix what is not ok before the reviewer has to ask
+ * @param checks The current version against the brief; fix what is not ok before the reviewer has to ask
  * @param publicationId Format: uuid. May be null.
+ * @param postMatch The published post compared with this draft (hashtags, length), where the platform lets the post be read; null until then. Not ok: the publication waits for a reviewer and earns nothing meanwhile May be null.
  * @param submittedAt Format: date-time.
  * @param decidedAt Format: date-time. May be null.
  * @param createdAt Format: date-time.
@@ -34,6 +35,7 @@ public record CreatorDraft(
     @JsonProperty("rounds") List<CreatorDraft.Round> rounds,
     @JsonProperty("checks") List<CreatorDraft.Check> checks,
     @JsonProperty("publicationId") String publicationId,
+    @JsonProperty("postMatch") CreatorDraft.PostMatch postMatch,
     @JsonProperty("submittedAt") String submittedAt,
     @JsonProperty("decidedAt") String decidedAt,
     @JsonProperty("createdAt") String createdAt,
@@ -44,6 +46,9 @@ public record CreatorDraft(
    * @param caption May be null.
    * @param note May be null.
    * @param submittedAt Format: date-time.
+   * @param durationSeconds Length of the video, as the upload stated it May be null.
+   * @param width May be null.
+   * @param height May be null.
    * @param decision One of: approve, request_changes, reject. May be null.
    * @param feedback The reviewer's note May be null.
    * @param comments May be null.
@@ -58,6 +63,9 @@ public record CreatorDraft(
       @JsonProperty("hashtags") List<String> hashtags,
       @JsonProperty("note") String note,
       @JsonProperty("submittedAt") String submittedAt,
+      @JsonProperty("durationSeconds") Double durationSeconds,
+      @JsonProperty("width") Long width,
+      @JsonProperty("height") Long height,
       @JsonProperty("decision") String decision,
       @JsonProperty("feedback") String feedback,
       @JsonProperty("comments") List<CreatorDraft.Round.Comment> comments,
@@ -76,4 +84,13 @@ public record CreatorDraft(
   public record Check(
       @JsonProperty("rule") String rule,
       @JsonProperty("ok") Boolean ok) {}
+
+  /**
+   * @param checkedAt Format: date-time.
+   */
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public record PostMatch(
+      @JsonProperty("checkedAt") String checkedAt,
+      @JsonProperty("ok") Boolean ok,
+      @JsonProperty("problems") List<String> problems) {}
 }

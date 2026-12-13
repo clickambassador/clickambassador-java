@@ -24,6 +24,10 @@ public record ConversionsListResponse(
    * @param commissionCents Integer cents
    * @param costPerAcquisitionCents Integer cents May be null.
    * @param revenuePerAmbassadorCents Integer cents May be null.
+   * @param signups Conversions that are a lead or a sign-up
+   * @param purchases Conversions that are a first payment; renewals are not counted
+   * @param costPerSignupCents All commissions of the campaign divided by its sign-ups; null without one May be null.
+   * @param costPerCustomerCents All commissions of the campaign divided by its purchases; null without one May be null.
    */
   @JsonInclude(JsonInclude.Include.NON_NULL)
   public record Totals(
@@ -37,5 +41,9 @@ public record ConversionsListResponse(
       @JsonProperty("revenueCents") Long revenueCents,
       @JsonProperty("commissionCents") Long commissionCents,
       @JsonProperty("costPerAcquisitionCents") Long costPerAcquisitionCents,
-      @JsonProperty("revenuePerAmbassadorCents") Long revenuePerAmbassadorCents) {}
+      @JsonProperty("revenuePerAmbassadorCents") Long revenuePerAmbassadorCents,
+      @JsonProperty("signups") Long signups,
+      @JsonProperty("purchases") Long purchases,
+      @JsonProperty("costPerSignupCents") Long costPerSignupCents,
+      @JsonProperty("costPerCustomerCents") Long costPerCustomerCents) {}
 }

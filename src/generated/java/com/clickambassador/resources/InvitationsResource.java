@@ -77,7 +77,7 @@ public final class InvitationsResource {
   /**
    * Invite creators, an email address, or create an open link.
    *
-   * <p>Invites up to 500 creators by id (each is notified), one email address (an email is sent), or makes an open link anyone can accept. Creators already invited or participating are skipped and listed in skippedCreatorIds. Free; nothing is owed until an invited creator earns.
+   * <p>Also in bulk: a list of email addresses, one of the organization's creator lists, or the creators of another of its campaigns (`target.kind` emails, list, campaign). With `followUpDays` an unanswered invitation is sent again by itself. Invites up to 500 creators by id (each is notified), one email address (an email is sent), or makes an open link anyone can accept. Creators already invited or participating are skipped and listed in skippedCreatorIds. Free; nothing is owed until an invited creator earns.
    *
    * <p>Operation {@code invitations.create}; audience business; scopes invitations:write.
    * Flags: mutates.
@@ -89,7 +89,7 @@ public final class InvitationsResource {
   /**
    * Invite creators, an email address, or create an open link.
    *
-   * <p>Invites up to 500 creators by id (each is notified), one email address (an email is sent), or makes an open link anyone can accept. Creators already invited or participating are skipped and listed in skippedCreatorIds. Free; nothing is owed until an invited creator earns.
+   * <p>Also in bulk: a list of email addresses, one of the organization's creator lists, or the creators of another of its campaigns (`target.kind` emails, list, campaign). With `followUpDays` an unanswered invitation is sent again by itself. Invites up to 500 creators by id (each is notified), one email address (an email is sent), or makes an open link anyone can accept. Creators already invited or participating are skipped and listed in skippedCreatorIds. Free; nothing is owed until an invited creator earns.
    *
    * <p>Operation {@code invitations.create}; audience business; scopes invitations:write.
    * Flags: mutates.

@@ -10,6 +10,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import java.util.List;
 import java.util.Map;
 import com.clickambassador.models.ContentDraft;
+import com.clickambassador.models.DraftsBulkReviewResult;
 
 /**
  * Operations under {@code drafts}.
@@ -203,5 +204,29 @@ public final class DraftsResource {
    */
   public ContentDraft reject(String id, DraftsRejectParams params, RequestOptions options) {
     return transport.execute(Operations.DRAFTS_REJECT, List.of(id), params, options);
+  }
+
+  /**
+   * Give several drafts the same answer.
+   *
+   * <p>Approves, sends back or rejects up to 100 pending drafts of the organization in one call, with one note for all (required unless approving). Each draft is answered by itself: `results` says which went through and why another did not (already answered, the revision limit); an id that is not one of the organization's drafts fails the whole call with 404. Approving pays a campaign's sample fee where one is set.
+   *
+   * <p>Operation {@code drafts.bulk_review}; audience business; scopes publications:write.
+   * Flags: mutates.
+   */
+  public DraftsBulkReviewResult bulkReview(DraftsBulkReviewParams params) {
+    return bulkReview(params, null);
+  }
+
+  /**
+   * Give several drafts the same answer.
+   *
+   * <p>Approves, sends back or rejects up to 100 pending drafts of the organization in one call, with one note for all (required unless approving). Each draft is answered by itself: `results` says which went through and why another did not (already answered, the revision limit); an id that is not one of the organization's drafts fails the whole call with 404. Approving pays a campaign's sample fee where one is set.
+   *
+   * <p>Operation {@code drafts.bulk_review}; audience business; scopes publications:write.
+   * Flags: mutates.
+   */
+  public DraftsBulkReviewResult bulkReview(DraftsBulkReviewParams params, RequestOptions options) {
+    return transport.execute(Operations.DRAFTS_BULK_REVIEW, List.of(), params, options);
   }
 }

@@ -21,6 +21,7 @@ import java.util.Map;
  * @param rating May be null.
  * @param sections The sections the creator shows, in their order; a hidden section's data is empty
  * @param audienceNotes May be null.
+ * @param audience Who watches, as the creator states it from their own platform analytics. Self-reported: Click Ambassador has not checked it May be null.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record PublicCreator(
@@ -43,6 +44,7 @@ public record PublicCreator(
     @JsonProperty("rating") CreatorRating rating,
     @JsonProperty("sections") List<String> sections,
     @JsonProperty("audienceNotes") String audienceNotes,
+    @JsonProperty("audience") PublicCreator.Audience audience,
     @JsonProperty("links") List<PublicCreator.Link> links,
     @JsonProperty("portfolio") List<PublicCreator.Portfolio> portfolio,
     @JsonProperty("packages") List<PublicPackageSummary> packages,
@@ -71,6 +73,17 @@ public record PublicCreator(
       @JsonProperty("verifiedPublications") Long verifiedPublications,
       @JsonProperty("verifiedViews") Long verifiedViews,
       @JsonProperty("approvalRate") Double approvalRate) {}
+
+  /**
+   * @param countries Percent of the audience per country, five at most May be null.
+   * @param ageGroup The largest age group One of: 13-17, 18-24, 25-34, 35-44, 45+. May be null.
+   * @param femalePercent May be null.
+   */
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public record Audience(
+      @JsonProperty("countries") Map<String, Long> countries,
+      @JsonProperty("ageGroup") String ageGroup,
+      @JsonProperty("femalePercent") Long femalePercent) {}
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
   public record Link(

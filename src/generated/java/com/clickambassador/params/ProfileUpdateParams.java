@@ -66,6 +66,13 @@ public final class ProfileUpdateParams extends Params {
     }
 
     /**
+     * Figures from your own platform analytics. Shown as self-reported, in the Audience section of your profile, and businesses can search by audience country
+     */
+    public Builder audience(ProfileUpdateParams.Audience audience) {
+      return putBody("audience", audience);
+    }
+
+    /**
      * One of: open, limited, unavailable.
      */
     public Builder availability(String availability) {
@@ -118,6 +125,17 @@ public final class ProfileUpdateParams extends Params {
       return new ProfileUpdateParams(this);
     }
   }
+
+  /**
+   * @param countries Percent of your audience per country, like {"US": 60, "GB": 20}; five countries at most, 100 in total at most May be null.
+   * @param ageGroup Your largest age group One of: 13-17, 18-24, 25-34, 35-44, 45+. May be null.
+   * @param femalePercent May be null.
+   */
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public record Audience(
+      @JsonProperty("countries") Map<String, Long> countries,
+      @JsonProperty("ageGroup") String ageGroup,
+      @JsonProperty("femalePercent") Long femalePercent) {}
 
   /**
    * @param url Format: uri.

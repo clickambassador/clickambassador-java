@@ -35,7 +35,7 @@ public final class ConversionsResource {
   /**
    * Referral results of an ambassador campaign, per ambassador.
    *
-   * <p>Clicks, conversions, revenue and commission for one ambassador campaign: campaign totals plus one row per ambassador with their referral link and code. A null count means the program's platform does not report it. Reads only.
+   * <p>Clicks, conversions, revenue and commission for one ambassador campaign: campaign totals (with what a sign-up and a paying customer cost in commission) plus one row per ambassador with their referral link and code. A null count means the program's platform does not report it. Reads only.
    *
    * <p>Operation {@code conversions.list}; audience business; scopes conversions:read.
    * Flags: idempotent.
@@ -47,7 +47,7 @@ public final class ConversionsResource {
   /**
    * Referral results of an ambassador campaign, per ambassador.
    *
-   * <p>Clicks, conversions, revenue and commission for one ambassador campaign: campaign totals plus one row per ambassador with their referral link and code. A null count means the program's platform does not report it. Reads only.
+   * <p>Clicks, conversions, revenue and commission for one ambassador campaign: campaign totals (with what a sign-up and a paying customer cost in commission) plus one row per ambassador with their referral link and code. A null count means the program's platform does not report it. Reads only.
    *
    * <p>Operation {@code conversions.list}; audience business; scopes conversions:read.
    * Flags: idempotent.
@@ -59,7 +59,7 @@ public final class ConversionsResource {
   /**
    * Referral results of an ambassador campaign, per ambassador.
    *
-   * <p>Clicks, conversions, revenue and commission for one ambassador campaign: campaign totals plus one row per ambassador with their referral link and code. A null count means the program's platform does not report it. Reads only.
+   * <p>Clicks, conversions, revenue and commission for one ambassador campaign: campaign totals (with what a sign-up and a paying customer cost in commission) plus one row per ambassador with their referral link and code. A null count means the program's platform does not report it. Reads only.
    *
    * <p>Operation {@code conversions.list}; audience business; scopes conversions:read.
    * Flags: idempotent.
@@ -73,7 +73,7 @@ public final class ConversionsResource {
   /**
    * Referral results of an ambassador campaign, per ambassador.
    *
-   * <p>Clicks, conversions, revenue and commission for one ambassador campaign: campaign totals plus one row per ambassador with their referral link and code. A null count means the program's platform does not report it. Reads only.
+   * <p>Clicks, conversions, revenue and commission for one ambassador campaign: campaign totals (with what a sign-up and a paying customer cost in commission) plus one row per ambassador with their referral link and code. A null count means the program's platform does not report it. Reads only.
    *
    * <p>Operation {@code conversions.list}; audience business; scopes conversions:read.
    * Flags: idempotent.
