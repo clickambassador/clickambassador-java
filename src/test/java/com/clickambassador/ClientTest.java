@@ -211,7 +211,7 @@ class ClientTest {
     try (MockApi api = new MockApi(call -> MockApi.Answer.json(200, "{\"data\":" + BRAND + "}"))) {
       ClickAmbassador client = api.client("ca_org_x");
       assertThrows(IllegalArgumentException.class,
-          () -> client.brands().create(BrandsCreateParams.builder().name("Acme").build(), RequestOptions.dryRun()));
+          () -> client.campaigns().refund("c1", RequestOptions.dryRun()));
       assertEquals(0, api.calls.size());
       assertTrue(Operations.CAMPAIGNS_PUBLISH.dryRun());
       client.request("campaigns.publish", Map.of("id", "c 1"), RequestOptions.dryRun());

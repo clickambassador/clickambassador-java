@@ -10,6 +10,8 @@ import com.fasterxml.jackson.databind.JsonNode;
 import java.util.List;
 import java.util.Map;
 import com.clickambassador.models.Organization;
+import com.clickambassador.models.PageAnalytics;
+import com.clickambassador.models.PageSource;
 
 /**
  * Operations under {@code organization.page}.
@@ -24,10 +26,10 @@ public final class OrganizationPageResource {
   /**
    * Edit the public company page.
    *
-   * <p>Changes what creators see on the organization's public page: tagline, description, industry, website, logo and cover (as addresses), accent colour (#rrggbb), up to 8 links and the featured campaign (one of this organization's). Only the fields sent change; send null to clear one. Public at once.
+   * <p>Changes what creators see on the organization's public page, which is at /companies/&lt;slug&gt; and at the short /&lt;slug&gt;; `slug` changes that address. The header: tagline, description, industry, website, logo and cover (as addresses), accent colour (#rrggbb), up to 8 links. The page itself: `sections` (their order, and which are hidden), `about`, `values` (3 to 6 cards), `faq`, `gallery` (images and videos), `press`, `contact`, `guidelines` (do's, don'ts, approved and banned claims), `featuredCampaignIds` (pinned, in order; `featuredCampaignId` is the single form of the same thing), `stats` (which figures computed by Click Ambassador the page shows), `videoUrl`, `secondaryColor`, `logoDarkUrl`, `coverFocus`, `coverMobileUrl` (a crop for phones), `theme` (button corners and heading style, from fixed lists) and `seo` (title, description and image of a shared link; `noindex`). An address is one you host or the `url` assets.upload_url returned. Only the fields sent change, each as a whole; send null to clear one. Public at once.
    *
    * <p>Operation {@code organization.page.update}; audience business; scopes organization:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public Organization update() {
     return update(null, null);
@@ -36,10 +38,10 @@ public final class OrganizationPageResource {
   /**
    * Edit the public company page.
    *
-   * <p>Changes what creators see on the organization's public page: tagline, description, industry, website, logo and cover (as addresses), accent colour (#rrggbb), up to 8 links and the featured campaign (one of this organization's). Only the fields sent change; send null to clear one. Public at once.
+   * <p>Changes what creators see on the organization's public page, which is at /companies/&lt;slug&gt; and at the short /&lt;slug&gt;; `slug` changes that address. The header: tagline, description, industry, website, logo and cover (as addresses), accent colour (#rrggbb), up to 8 links. The page itself: `sections` (their order, and which are hidden), `about`, `values` (3 to 6 cards), `faq`, `gallery` (images and videos), `press`, `contact`, `guidelines` (do's, don'ts, approved and banned claims), `featuredCampaignIds` (pinned, in order; `featuredCampaignId` is the single form of the same thing), `stats` (which figures computed by Click Ambassador the page shows), `videoUrl`, `secondaryColor`, `logoDarkUrl`, `coverFocus`, `coverMobileUrl` (a crop for phones), `theme` (button corners and heading style, from fixed lists) and `seo` (title, description and image of a shared link; `noindex`). An address is one you host or the `url` assets.upload_url returned. Only the fields sent change, each as a whole; send null to clear one. Public at once.
    *
    * <p>Operation {@code organization.page.update}; audience business; scopes organization:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public Organization update(OrganizationPageUpdateParams params) {
     return update(params, null);
@@ -48,12 +50,60 @@ public final class OrganizationPageResource {
   /**
    * Edit the public company page.
    *
-   * <p>Changes what creators see on the organization's public page: tagline, description, industry, website, logo and cover (as addresses), accent colour (#rrggbb), up to 8 links and the featured campaign (one of this organization's). Only the fields sent change; send null to clear one. Public at once.
+   * <p>Changes what creators see on the organization's public page, which is at /companies/&lt;slug&gt; and at the short /&lt;slug&gt;; `slug` changes that address. The header: tagline, description, industry, website, logo and cover (as addresses), accent colour (#rrggbb), up to 8 links. The page itself: `sections` (their order, and which are hidden), `about`, `values` (3 to 6 cards), `faq`, `gallery` (images and videos), `press`, `contact`, `guidelines` (do's, don'ts, approved and banned claims), `featuredCampaignIds` (pinned, in order; `featuredCampaignId` is the single form of the same thing), `stats` (which figures computed by Click Ambassador the page shows), `videoUrl`, `secondaryColor`, `logoDarkUrl`, `coverFocus`, `coverMobileUrl` (a crop for phones), `theme` (button corners and heading style, from fixed lists) and `seo` (title, description and image of a shared link; `noindex`). An address is one you host or the `url` assets.upload_url returned. Only the fields sent change, each as a whole; send null to clear one. Public at once.
    *
    * <p>Operation {@code organization.page.update}; audience business; scopes organization:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public Organization update(OrganizationPageUpdateParams params, RequestOptions options) {
     return transport.execute(Operations.ORGANIZATION_PAGE_UPDATE, List.of(), params, options);
+  }
+
+  /**
+   * Recruiting links: visits and applications per source.
+   *
+   * <p>A link to the company page or to a campaign listing with `?ref=&lt;source&gt;` (letters, digits, - and _, like `?ref=tiktok-bio`) is counted under that source, and a creator who arrives by it and applies or joins keeps it on the application. Per source: `visits` (openings of the company page and of listings, one per visitor, page and day; bots are left out), `uniqueVisitors` (different visitors among them, told apart per day by a hash of address and browser that is not kept beyond it), `applicationsStarted` (join forms opened) and `applications` (creators who applied or joined). The row with `source` null counts openings without a ref. Most visited first. Reads only.
+   *
+   * <p>Operation {@code organization.page.sources}; audience business; scopes analytics:read.
+   * Flags: idempotent.
+   */
+  public List<PageSource> sources() {
+    return sources(null);
+  }
+
+  /**
+   * Recruiting links: visits and applications per source.
+   *
+   * <p>A link to the company page or to a campaign listing with `?ref=&lt;source&gt;` (letters, digits, - and _, like `?ref=tiktok-bio`) is counted under that source, and a creator who arrives by it and applies or joins keeps it on the application. Per source: `visits` (openings of the company page and of listings, one per visitor, page and day; bots are left out), `uniqueVisitors` (different visitors among them, told apart per day by a hash of address and browser that is not kept beyond it), `applicationsStarted` (join forms opened) and `applications` (creators who applied or joined). The row with `source` null counts openings without a ref. Most visited first. Reads only.
+   *
+   * <p>Operation {@code organization.page.sources}; audience business; scopes analytics:read.
+   * Flags: idempotent.
+   */
+  public List<PageSource> sources(RequestOptions options) {
+    return transport.execute(Operations.ORGANIZATION_PAGE_SOURCES, List.of(), null, options);
+  }
+
+  /**
+   * Company page and listings in figures.
+   *
+   * <p>Over the company page and the organization's campaign listings together: `views` and `uniqueVisitors` (counted as in organization.page.sources), `applicationsStarted` (join forms opened by signed-in creators) and `applicationsFinished` (creators who applied or joined, by any way in), `sections` (for each part of the company page, in how many visits it scrolled into view) and `sources` (the rows of organization.page.sources). Counted from the day visitors were first told apart; earlier openings are in `views` only. Reads only.
+   *
+   * <p>Operation {@code organization.page.analytics}; audience business; scopes analytics:read.
+   * Flags: idempotent.
+   */
+  public PageAnalytics analytics() {
+    return analytics(null);
+  }
+
+  /**
+   * Company page and listings in figures.
+   *
+   * <p>Over the company page and the organization's campaign listings together: `views` and `uniqueVisitors` (counted as in organization.page.sources), `applicationsStarted` (join forms opened by signed-in creators) and `applicationsFinished` (creators who applied or joined, by any way in), `sections` (for each part of the company page, in how many visits it scrolled into view) and `sources` (the rows of organization.page.sources). Counted from the day visitors were first told apart; earlier openings are in `views` only. Reads only.
+   *
+   * <p>Operation {@code organization.page.analytics}; audience business; scopes analytics:read.
+   * Flags: idempotent.
+   */
+  public PageAnalytics analytics(RequestOptions options) {
+    return transport.execute(Operations.ORGANIZATION_PAGE_ANALYTICS, List.of(), null, options);
   }
 }

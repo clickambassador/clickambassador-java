@@ -11,7 +11,10 @@ import java.util.List;
 import java.util.Map;
 import com.clickambassador.models.CreatorRecord;
 import com.clickambassador.models.CreatorSearchResult;
+import com.clickambassador.models.CreatorsExportResult;
+import com.clickambassador.models.CreatorsImportResult;
 import com.clickambassador.models.CreatorsSaveResult;
+import com.clickambassador.models.CreatorsSimilarResult;
 
 /**
  * Operations under {@code creators}.
@@ -158,7 +161,7 @@ public final class CreatorsResource {
    * <p>Puts the creator on the organization's Saved list (created on first use) or takes them off it. Saving also starts the organization's record of the creator as a prospect. Free.
    *
    * <p>Operation {@code creators.save}; audience business; scopes creators:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public CreatorsSaveResult save(String creatorId, CreatorsSaveParams params) {
     return save(creatorId, params, null);
@@ -170,9 +173,93 @@ public final class CreatorsResource {
    * <p>Puts the creator on the organization's Saved list (created on first use) or takes them off it. Saving also starts the organization's record of the creator as a prospect. Free.
    *
    * <p>Operation {@code creators.save}; audience business; scopes creators:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public CreatorsSaveResult save(String creatorId, CreatorsSaveParams params, RequestOptions options) {
     return transport.execute(Operations.CREATORS_SAVE, List.of(creatorId), params, options);
+  }
+
+  /**
+   * Creators like &#64;x.
+   *
+   * <p>Ranks the directory by likeness to one creator, named by `creatorId` or by `handle` (their username here or a social handle). `similarity` is 0 to 100, the points earned as a percent of the points possible, from what Click Ambassador holds: shared categories (30), shared platforms (15), the same follower band by their largest known count (20), the same level (10), and, only when both creators' audience figures were read from the platform's own analytics, the overlap of their audience countries (15), the same largest age group (5) and the share of women (5). A part that cannot be compared has max 0. It does not look at the content of their videos or at engagement: we hold neither. Creators with nothing in common are left out. Reads only.
+   *
+   * <p>Operation {@code creators.similar}; audience business; scopes creators:read.
+   * Flags: idempotent.
+   */
+  public CreatorsSimilarResult similar() {
+    return similar(null, null);
+  }
+
+  /**
+   * Creators like &#64;x.
+   *
+   * <p>Ranks the directory by likeness to one creator, named by `creatorId` or by `handle` (their username here or a social handle). `similarity` is 0 to 100, the points earned as a percent of the points possible, from what Click Ambassador holds: shared categories (30), shared platforms (15), the same follower band by their largest known count (20), the same level (10), and, only when both creators' audience figures were read from the platform's own analytics, the overlap of their audience countries (15), the same largest age group (5) and the share of women (5). A part that cannot be compared has max 0. It does not look at the content of their videos or at engagement: we hold neither. Creators with nothing in common are left out. Reads only.
+   *
+   * <p>Operation {@code creators.similar}; audience business; scopes creators:read.
+   * Flags: idempotent.
+   */
+  public CreatorsSimilarResult similar(CreatorsSimilarParams params) {
+    return similar(params, null);
+  }
+
+  /**
+   * Creators like &#64;x.
+   *
+   * <p>Ranks the directory by likeness to one creator, named by `creatorId` or by `handle` (their username here or a social handle). `similarity` is 0 to 100, the points earned as a percent of the points possible, from what Click Ambassador holds: shared categories (30), shared platforms (15), the same follower band by their largest known count (20), the same level (10), and, only when both creators' audience figures were read from the platform's own analytics, the overlap of their audience countries (15), the same largest age group (5) and the share of women (5). A part that cannot be compared has max 0. It does not look at the content of their videos or at engagement: we hold neither. Creators with nothing in common are left out. Reads only.
+   *
+   * <p>Operation {@code creators.similar}; audience business; scopes creators:read.
+   * Flags: idempotent.
+   */
+  public CreatorsSimilarResult similar(CreatorsSimilarParams params, RequestOptions options) {
+    return transport.execute(Operations.CREATORS_SIMILAR, List.of(), params, options);
+  }
+
+  /**
+   * Export the organization's creator records as CSV.
+   *
+   * <p>Every creator the organization tracks, one row each: username, displayName, platform and handle of their largest account, pipelineStatus, tags (separated by semicolons), notes, source, preferredCompensation, owner (the member's email) and one column per custom field. The `email` column is for importing and is always empty: a creator's address is not given out. Send `Accept: text/csv` for the file itself; otherwise the text comes in `data.csv`. Reads only.
+   *
+   * <p>Operation {@code creators.export}; audience business; scopes creators:read.
+   * Flags: idempotent.
+   */
+  public CreatorsExportResult export() {
+    return export(null);
+  }
+
+  /**
+   * Export the organization's creator records as CSV.
+   *
+   * <p>Every creator the organization tracks, one row each: username, displayName, platform and handle of their largest account, pipelineStatus, tags (separated by semicolons), notes, source, preferredCompensation, owner (the member's email) and one column per custom field. The `email` column is for importing and is always empty: a creator's address is not given out. Send `Accept: text/csv` for the file itself; otherwise the text comes in `data.csv`. Reads only.
+   *
+   * <p>Operation {@code creators.export}; audience business; scopes creators:read.
+   * Flags: idempotent.
+   */
+  public CreatorsExportResult export(RequestOptions options) {
+    return transport.execute(Operations.CREATORS_EXPORT, List.of(), null, options);
+  }
+
+  /**
+   * Update the organization's creator records from CSV.
+   *
+   * <p>Takes CSV text with a header row: the columns of creators.export, any subset in any order. Each row is matched to a creator already on Click Ambassador by `platform` and `handle`, else by `username`, else by `email`; a row that matches nobody is listed in `unmatched` and nothing is created for it (no accounts, no invitations: use invitations.create with emails or handles for people who are not here yet). Empty cells change nothing; `tags` replace the creator's tags; `owner` is a member's email. Up to 2,000 rows and 900 KB per call. Private to the organization. Free.
+   *
+   * <p>Operation {@code creators.import}; audience business; scopes creators:write.
+   * Flags: mutates, idempotent, dryRun.
+   */
+  public CreatorsImportResult import_(CreatorsImportParams params) {
+    return import_(params, null);
+  }
+
+  /**
+   * Update the organization's creator records from CSV.
+   *
+   * <p>Takes CSV text with a header row: the columns of creators.export, any subset in any order. Each row is matched to a creator already on Click Ambassador by `platform` and `handle`, else by `username`, else by `email`; a row that matches nobody is listed in `unmatched` and nothing is created for it (no accounts, no invitations: use invitations.create with emails or handles for people who are not here yet). Empty cells change nothing; `tags` replace the creator's tags; `owner` is a member's email. Up to 2,000 rows and 900 KB per call. Private to the organization. Free.
+   *
+   * <p>Operation {@code creators.import}; audience business; scopes creators:write.
+   * Flags: mutates, idempotent, dryRun.
+   */
+  public CreatorsImportResult import_(CreatorsImportParams params, RequestOptions options) {
+    return transport.execute(Operations.CREATORS_IMPORT, List.of(), params, options);
   }
 }

@@ -82,6 +82,20 @@ public final class CreatorDraftsSubmitParams extends Params {
       return putBody("platform", platform);
     }
 
+    /**
+     * Which of the brief's `angles` the clip will take, by id or name; the clip made from the draft takes it too, and earns at the angle's `cpmPercent` when it has one
+     */
+    public Builder angle(String angle) {
+      return putBody("angle", angle);
+    }
+
+    /**
+     * The hook of the angle's library (`brief.angles[].hooks`) the clip opens with, as written there. Named without `angle`, it brings the one angle that has it. The business compares hooks in publications.by_angle
+     */
+    public Builder hook(String hook) {
+      return putBody("hook", hook);
+    }
+
     public CreatorDraftsSubmitParams build() {
       return new CreatorDraftsSubmitParams(this);
     }

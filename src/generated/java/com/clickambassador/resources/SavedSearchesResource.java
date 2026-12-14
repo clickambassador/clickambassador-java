@@ -52,7 +52,7 @@ public final class SavedSearchesResource {
    * <p>Stores a set of creator-search filters under a name, optionally with notifications when new creators match (checked about hourly). A member keeps at most 20 saved searches. Free.
    *
    * <p>Operation {@code saved_searches.create}; audience business; scopes creators:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public SavedSearch create(SavedSearchesCreateParams params) {
     return create(params, null);
@@ -64,7 +64,7 @@ public final class SavedSearchesResource {
    * <p>Stores a set of creator-search filters under a name, optionally with notifications when new creators match (checked about hourly). A member keeps at most 20 saved searches. Free.
    *
    * <p>Operation {@code saved_searches.create}; audience business; scopes creators:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public SavedSearch create(SavedSearchesCreateParams params, RequestOptions options) {
     return transport.execute(Operations.SAVED_SEARCHES_CREATE, List.of(), params, options);
@@ -76,7 +76,7 @@ public final class SavedSearchesResource {
    * <p>Switches whether the member is told about new matches. Turning it on starts from now: nothing published before is announced.
    *
    * <p>Operation {@code saved_searches.update}; audience business; scopes creators:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public SavedSearch update(String id, SavedSearchesUpdateParams params) {
     return update(id, params, null);
@@ -88,7 +88,7 @@ public final class SavedSearchesResource {
    * <p>Switches whether the member is told about new matches. Turning it on starts from now: nothing published before is announced.
    *
    * <p>Operation {@code saved_searches.update}; audience business; scopes creators:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public SavedSearch update(String id, SavedSearchesUpdateParams params, RequestOptions options) {
     return transport.execute(Operations.SAVED_SEARCHES_UPDATE, List.of(id), params, options);
@@ -100,7 +100,7 @@ public final class SavedSearchesResource {
    * <p>Removes the stored search and its notifications for good.
    *
    * <p>Operation {@code saved_searches.delete}; audience business; scopes creators:write.
-   * Flags: mutates, idempotent, destructive.
+   * Flags: mutates, idempotent, destructive, dryRun.
    */
   public SavedSearchesDeleteResult delete(String id) {
     return delete(id, null);
@@ -112,7 +112,7 @@ public final class SavedSearchesResource {
    * <p>Removes the stored search and its notifications for good.
    *
    * <p>Operation {@code saved_searches.delete}; audience business; scopes creators:write.
-   * Flags: mutates, idempotent, destructive.
+   * Flags: mutates, idempotent, destructive, dryRun.
    */
   public SavedSearchesDeleteResult delete(String id, RequestOptions options) {
     return transport.execute(Operations.SAVED_SEARCHES_DELETE, List.of(id), null, options);

@@ -17,12 +17,14 @@ import com.clickambassador.models.Organization;
 public final class OrganizationResource {
   private final Transport transport;
   private final OrganizationPageResource page;
+  private final OrganizationVerificationResource verification;
   private final OrganizationCampaignDefaultsResource campaignDefaults;
   private final OrganizationAiKeyResource aiKey;
 
   public OrganizationResource(Transport transport) {
     this.transport = transport;
     this.page = new OrganizationPageResource(transport);
+    this.verification = new OrganizationVerificationResource(transport);
     this.campaignDefaults = new OrganizationCampaignDefaultsResource(transport);
     this.aiKey = new OrganizationAiKeyResource(transport);
   }
@@ -32,6 +34,13 @@ public final class OrganizationResource {
    */
   public OrganizationPageResource page() {
     return page;
+  }
+
+  /**
+   * Operations under {@code organization.verification}.
+   */
+  public OrganizationVerificationResource verification() {
+    return verification;
   }
 
   /**
@@ -51,7 +60,7 @@ public final class OrganizationResource {
   /**
    * The token's organization.
    *
-   * <p>The organization's profile and public company page (tagline, cover, accent colour, links, featured campaign), its platform fee in basis points when it has its own, whether it is verified or suspended, the token holder's role and its public rating. Reads only.
+   * <p>The organization's profile and public company page (tagline, cover, accent colour, links, featured campaigns, and `page`: its sections, media, theme, sharing and brand guidelines), its `verification` (status, method and when), its platform fee in basis points when it has its own, whether it is verified or suspended, the token holder's role and its public rating. Reads only.
    *
    * <p>Operation {@code organization.get}; audience business; scopes organization:read.
    * Flags: idempotent.
@@ -63,7 +72,7 @@ public final class OrganizationResource {
   /**
    * The token's organization.
    *
-   * <p>The organization's profile and public company page (tagline, cover, accent colour, links, featured campaign), its platform fee in basis points when it has its own, whether it is verified or suspended, the token holder's role and its public rating. Reads only.
+   * <p>The organization's profile and public company page (tagline, cover, accent colour, links, featured campaigns, and `page`: its sections, media, theme, sharing and brand guidelines), its `verification` (status, method and when), its platform fee in basis points when it has its own, whether it is verified or suspended, the token holder's role and its public rating. Reads only.
    *
    * <p>Operation {@code organization.get}; audience business; scopes organization:read.
    * Flags: idempotent.
@@ -78,7 +87,7 @@ public final class OrganizationResource {
    * <p>Changes the fields sent (website, industry, description, logo address, country, contact email) and leaves the rest; send null to clear one. The name cannot be changed here: it mirrors the sign-in platform. Needs a member who manages the organization.
    *
    * <p>Operation {@code organization.update}; audience business; scopes organization:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public Organization update() {
     return update(null, null);
@@ -90,7 +99,7 @@ public final class OrganizationResource {
    * <p>Changes the fields sent (website, industry, description, logo address, country, contact email) and leaves the rest; send null to clear one. The name cannot be changed here: it mirrors the sign-in platform. Needs a member who manages the organization.
    *
    * <p>Operation {@code organization.update}; audience business; scopes organization:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public Organization update(OrganizationUpdateParams params) {
     return update(params, null);
@@ -102,7 +111,7 @@ public final class OrganizationResource {
    * <p>Changes the fields sent (website, industry, description, logo address, country, contact email) and leaves the rest; send null to clear one. The name cannot be changed here: it mirrors the sign-in platform. Needs a member who manages the organization.
    *
    * <p>Operation {@code organization.update}; audience business; scopes organization:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public Organization update(OrganizationUpdateParams params, RequestOptions options) {
     return transport.execute(Operations.ORGANIZATION_UPDATE, List.of(), params, options);

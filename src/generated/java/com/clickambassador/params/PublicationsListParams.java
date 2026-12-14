@@ -61,7 +61,7 @@ public final class PublicationsListParams extends Params {
     }
 
     /**
-     * Library only: clips that take this one of the brief's angles
+     * Clips that take this one of the brief's angles, by its id
      */
     public Builder angle(String angle) {
       return putQuery("angle", angle);

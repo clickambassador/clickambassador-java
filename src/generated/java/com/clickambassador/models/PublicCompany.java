@@ -20,7 +20,11 @@ import java.util.Map;
  * @param description May be null.
  * @param website May be null.
  * @param accentColor May be null.
- * @param featuredCampaign May be null.
+ * @param featuredCampaign The first of featuredCampaigns May be null.
+ * @param featuredCampaigns Campaigns the company pins to the top, in its order, while they are listed
+ * @param sections The page's sections in the company's order, hidden ones left out
+ * @param page The company's own words and media; a hidden section's content is empty
+ * @param topCreators Creators with the most verified views in the company's campaigns who agreed to have their work shown (`showcaseClips` on their profile). Empty when the page hides the section
  * @param campaigns The company's open campaigns, one page of them
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -40,6 +44,11 @@ public record PublicCompany(
     @JsonProperty("accentColor") String accentColor,
     @JsonProperty("socialLinks") List<PublicCompany.SocialLink> socialLinks,
     @JsonProperty("featuredCampaign") PublicCampaignCard featuredCampaign,
+    @JsonProperty("featuredCampaigns") List<PublicCampaignCard> featuredCampaigns,
+    @JsonProperty("sections") List<String> sections,
+    @JsonProperty("page") PublicCompany.PageItem page,
+    @JsonProperty("topCreators") List<PublicCompany.TopCreator> topCreators,
+    @JsonProperty("trust") CompanyTrust trust,
     @JsonProperty("reviews") List<PublicReview> reviews,
     @JsonProperty("brands") List<PublicCompany.Brand> brands,
     @JsonProperty("campaigns") PublicCompany.Campaigns campaigns) {
@@ -47,6 +56,151 @@ public record PublicCompany(
   public record SocialLink(
       @JsonProperty("label") String label,
       @JsonProperty("url") String url) {}
+
+  /**
+   * The company's own words and media; a hidden section's content is empty
+   *
+   * @param about Plain text. A blank line starts a paragraph; a line starting with `## ` is a heading May be null.
+   * @param values Why creators work with the company: none, or 3 to 6 cards
+   * @param press "As seen on": where the company was written about
+   * @param guidelines Brand guidelines, shown on the company page and linked from every campaign's brief
+   * @param videoUrl A video in place of the cover: an uploaded MP4 (assets.upload_url), or a YouTube or TikTok link Format: uri. May be null.
+   * @param secondaryColor With the accent colour, shades the band behind the page header May be null.
+   * @param logoDarkUrl The logo shown to visitors whose device uses a dark theme Format: uri. May be null.
+   * @param coverFocus The point of the cover image that stays in view when it is cropped, in percent from the left and from the top May be null.
+   * @param coverMobileUrl A cover cropped for phones, shown in place of the cover on screens narrower than 640 px Format: uri. May be null.
+   */
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public record PageItem(
+      @JsonProperty("about") String about,
+      @JsonProperty("values") List<PublicCompany.PageItem.Value> values,
+      @JsonProperty("faq") List<PublicCompany.PageItem.Faq> faq,
+      @JsonProperty("gallery") List<PublicCompany.PageItem.Gallery> gallery,
+      @JsonProperty("press") List<PublicCompany.PageItem.Press> press,
+      @JsonProperty("contact") List<PublicCompany.PageItem.Contact> contact,
+      @JsonProperty("guidelines") PublicCompany.PageItem.Guidelines guidelines,
+      @JsonProperty("videoUrl") String videoUrl,
+      @JsonProperty("secondaryColor") String secondaryColor,
+      @JsonProperty("logoDarkUrl") String logoDarkUrl,
+      @JsonProperty("coverFocus") PublicCompany.PageItem.CoverFocus coverFocus,
+      @JsonProperty("coverMobileUrl") String coverMobileUrl,
+      @JsonProperty("theme") PublicCompany.PageItem.Theme theme,
+      @JsonProperty("seo") PublicCompany.PageItem.Seo seo) {
+    /**
+     * @param icon One of: dollar, bolt, clock, shield, heart, star, users, chart, message, globe.
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record Value(
+        @JsonProperty("icon") String icon,
+        @JsonProperty("title") String title,
+        @JsonProperty("text") String text) {}
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record Faq(
+        @JsonProperty("question") String question,
+        @JsonProperty("answer") String answer) {}
+
+    /**
+     * @param type One of: image, video.
+     * @param url An address you host, or the `url` assets.upload_url returned. A video: an uploaded file, or a YouTube or TikTok link Format: uri.
+     * @param caption May be null.
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record Gallery(
+        @JsonProperty("type") String type,
+        @JsonProperty("url") String url,
+        @JsonProperty("caption") String caption) {}
+
+    /**
+     * @param url Format: uri.
+     * @param logoUrl Format: uri. May be null.
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record Press(
+        @JsonProperty("name") String name,
+        @JsonProperty("url") String url,
+        @JsonProperty("logoUrl") String logoUrl) {}
+
+    /**
+     * @param label Like Email or Discord
+     * @param value An email address or a link
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record Contact(
+        @JsonProperty("label") String label,
+        @JsonProperty("value") JsonNode value) {}
+
+    /**
+     * Brand guidelines, shown on the company page and linked from every campaign's brief
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record Guidelines(
+        @JsonProperty("dos") List<String> dos,
+        @JsonProperty("donts") List<String> donts,
+        @JsonProperty("approvedClaims") List<String> approvedClaims,
+        @JsonProperty("bannedClaims") List<String> bannedClaims) {}
+
+    /**
+     * The point of the cover image that stays in view when it is cropped, in percent from the left and from the top
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record CoverFocus(
+        @JsonProperty("x") Long x,
+        @JsonProperty("y") Long y) {}
+
+    /**
+     * @param buttons Corners of the page's buttons: rounded, pill or square One of: rounded, pill, square.
+     * @param headings How the page's headings are set in the one font the site ships: heavy (extra bold), medium (semibold) or caps (capitals) One of: heavy, medium, caps.
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record Theme(
+        @JsonProperty("buttons") String buttons,
+        @JsonProperty("headings") String headings) {}
+
+    /**
+     * @param title May be null.
+     * @param description May be null.
+     * @param imageUrl The picture a shared link shows; the cover otherwise Format: uri. May be null.
+     * @param noindex Asks search engines not to list the company page
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record Seo(
+        @JsonProperty("title") String title,
+        @JsonProperty("description") String description,
+        @JsonProperty("imageUrl") String imageUrl,
+        @JsonProperty("noindex") Boolean noindex) {}
+  }
+
+  /**
+   * @param username Null when the creator is not in the public directory May be null.
+   * @param avatarUrl May be null.
+   * @param earnings May be null.
+   * @param clips Their most viewed verified clips for this company
+   */
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public record TopCreator(
+      @JsonProperty("displayName") String displayName,
+      @JsonProperty("username") String username,
+      @JsonProperty("avatarUrl") String avatarUrl,
+      @JsonProperty("verifiedViews") Long verifiedViews,
+      @JsonProperty("earnings") PublicCompany.TopCreator.EarningsBand earnings,
+      @JsonProperty("currency") String currency,
+      @JsonProperty("clips") List<PublicCompany.TopCreator.Clip> clips) {
+    /**
+     * @param minCents Integer cents
+     * @param maxCents Null: no upper end May be null.
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record EarningsBand(
+        @JsonProperty("minCents") Long minCents,
+        @JsonProperty("maxCents") Long maxCents) {}
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record Clip(
+        @JsonProperty("url") String url,
+        @JsonProperty("platform") String platform,
+        @JsonProperty("views") Long views) {}
+  }
 
   /**
    * @param website May be null.

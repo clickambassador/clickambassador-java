@@ -63,7 +63,7 @@ public final class CreatorListsResource {
    * <p>Makes an empty named list to collect creators in, for example a shortlist to invite together (read its members and pass their ids to invitations.create). Free.
    *
    * <p>Operation {@code creator_lists.create}; audience business; scopes creators:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public CreatorList create(CreatorListsCreateParams params) {
     return create(params, null);
@@ -75,7 +75,7 @@ public final class CreatorListsResource {
    * <p>Makes an empty named list to collect creators in, for example a shortlist to invite together (read its members and pass their ids to invitations.create). Free.
    *
    * <p>Operation {@code creator_lists.create}; audience business; scopes creators:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public CreatorList create(CreatorListsCreateParams params, RequestOptions options) {
     return transport.execute(Operations.CREATOR_LISTS_CREATE, List.of(), params, options);
@@ -111,7 +111,7 @@ public final class CreatorListsResource {
    * <p>Changes the list's name; its members stay.
    *
    * <p>Operation {@code creator_lists.rename}; audience business; scopes creators:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public CreatorList rename(String id, CreatorListsRenameParams params) {
     return rename(id, params, null);
@@ -123,7 +123,7 @@ public final class CreatorListsResource {
    * <p>Changes the list's name; its members stay.
    *
    * <p>Operation {@code creator_lists.rename}; audience business; scopes creators:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public CreatorList rename(String id, CreatorListsRenameParams params, RequestOptions options) {
     return transport.execute(Operations.CREATOR_LISTS_RENAME, List.of(id), params, options);
@@ -135,7 +135,7 @@ public final class CreatorListsResource {
    * <p>Removes the list and its memberships for good. The creators themselves, and the organization's notes and pipeline status for them, stay.
    *
    * <p>Operation {@code creator_lists.delete}; audience business; scopes creators:write.
-   * Flags: mutates, idempotent, destructive.
+   * Flags: mutates, idempotent, destructive, dryRun.
    */
   public CreatorListsDeleteResult delete(String id) {
     return delete(id, null);
@@ -147,7 +147,7 @@ public final class CreatorListsResource {
    * <p>Removes the list and its memberships for good. The creators themselves, and the organization's notes and pipeline status for them, stay.
    *
    * <p>Operation {@code creator_lists.delete}; audience business; scopes creators:write.
-   * Flags: mutates, idempotent, destructive.
+   * Flags: mutates, idempotent, destructive, dryRun.
    */
   public CreatorListsDeleteResult delete(String id, RequestOptions options) {
     return transport.execute(Operations.CREATOR_LISTS_DELETE, List.of(id), null, options);

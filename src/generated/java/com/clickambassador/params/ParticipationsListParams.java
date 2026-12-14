@@ -41,10 +41,24 @@ public final class ParticipationsListParams extends Params {
     }
 
     /**
-     * One of: invited, applied, pending_approval, approved, active, suspended, rejected, completed, withdrawn.
+     * One of: invited, applied, pending_approval, waitlisted, approved, active, suspended, rejected, completed, withdrawn.
      */
     public Builder status(String status) {
       return putQuery("status", status);
+    }
+
+    /**
+     * Only applications your team shortlisted (true) or did not (false)
+     */
+    public Builder shortlisted(Boolean shortlisted) {
+      return putQuery("shortlisted", shortlisted);
+    }
+
+    /**
+     * One of: newest, score.
+     */
+    public Builder sort(String sort) {
+      return putQuery("sort", sort);
     }
 
     public ParticipationsListParams build() {

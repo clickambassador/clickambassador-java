@@ -51,7 +51,7 @@ public final class CampaignsListingResource {
    * <p>Replaces the whole listing with what is sent (read it first with campaigns.listing.get and send it back changed). Images are given as https addresses: cover and up to 8 gallery images. Allowed in every status except archived, also while the campaign runs; it never changes the terms creators agreed to. Free.
    *
    * <p>Operation {@code campaigns.listing.update}; audience business; scopes campaigns:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public CampaignListing update(String id) {
     return update(id, null, null);
@@ -63,7 +63,7 @@ public final class CampaignsListingResource {
    * <p>Replaces the whole listing with what is sent (read it first with campaigns.listing.get and send it back changed). Images are given as https addresses: cover and up to 8 gallery images. Allowed in every status except archived, also while the campaign runs; it never changes the terms creators agreed to. Free.
    *
    * <p>Operation {@code campaigns.listing.update}; audience business; scopes campaigns:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public CampaignListing update(String id, CampaignsListingUpdateParams params) {
     return update(id, params, null);
@@ -75,7 +75,7 @@ public final class CampaignsListingResource {
    * <p>Replaces the whole listing with what is sent (read it first with campaigns.listing.get and send it back changed). Images are given as https addresses: cover and up to 8 gallery images. Allowed in every status except archived, also while the campaign runs; it never changes the terms creators agreed to. Free.
    *
    * <p>Operation {@code campaigns.listing.update}; audience business; scopes campaigns:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public CampaignListing update(String id, CampaignsListingUpdateParams params, RequestOptions options) {
     return transport.execute(Operations.CAMPAIGNS_LISTING_UPDATE, List.of(id), params, options);

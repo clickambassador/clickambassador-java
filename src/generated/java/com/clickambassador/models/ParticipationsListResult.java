@@ -12,7 +12,24 @@ import java.util.Map;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record ParticipationsListResult(
     @JsonProperty("participation") Participation participation,
+    @JsonProperty("score") ParticipationsListResult.Score score,
     @JsonProperty("creator") ParticipationsListResult.Creator creator) {
+  /**
+   * @param score 0 to 100: the points earned as a percent of the points possible
+   */
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public record Score(
+      @JsonProperty("score") Long score,
+      @JsonProperty("parts") Map<String, ParticipationsListResult.Score.Part> parts) {
+    /**
+     * @param max 0 when the part does not apply: a campaign that names no category
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record Part(
+        @JsonProperty("points") Long points,
+        @JsonProperty("max") Long max) {}
+  }
+
   /**
    * @param id Format: uuid.
    * @param avatarUrl May be null.

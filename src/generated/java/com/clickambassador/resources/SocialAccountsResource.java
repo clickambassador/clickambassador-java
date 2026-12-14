@@ -18,11 +18,13 @@ import com.clickambassador.models.SocialAccountsRemoveResult;
 public final class SocialAccountsResource {
   private final Transport transport;
   private final SocialAccountsVerificationResource verification;
+  private final SocialAccountsMessageCodeResource messageCode;
   private final SocialAccountsConnectResource connect;
 
   public SocialAccountsResource(Transport transport) {
     this.transport = transport;
     this.verification = new SocialAccountsVerificationResource(transport);
+    this.messageCode = new SocialAccountsMessageCodeResource(transport);
     this.connect = new SocialAccountsConnectResource(transport);
   }
 
@@ -31,6 +33,13 @@ public final class SocialAccountsResource {
    */
   public SocialAccountsVerificationResource verification() {
     return verification;
+  }
+
+  /**
+   * Operations under {@code social_accounts.message_code}.
+   */
+  public SocialAccountsMessageCodeResource messageCode() {
+    return messageCode;
   }
 
   /**

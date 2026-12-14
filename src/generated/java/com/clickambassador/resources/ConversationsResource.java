@@ -68,7 +68,7 @@ public final class ConversationsResource {
    * <p>Returns the thread between the organization and one creator about `subject` (direct when absent), creating it when it does not exist. A subject must be between this organization and this creator: a campaign the creator takes part in, an invitation or application of theirs, or an order from them. Nothing is sent and the creator sees nothing until messages.send. Free.
    *
    * <p>Operation {@code conversations.start}; audience business; scopes messages:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public Conversation start(ConversationsStartParams params) {
     return start(params, null);
@@ -80,7 +80,7 @@ public final class ConversationsResource {
    * <p>Returns the thread between the organization and one creator about `subject` (direct when absent), creating it when it does not exist. A subject must be between this organization and this creator: a campaign the creator takes part in, an invitation or application of theirs, or an order from them. Nothing is sent and the creator sees nothing until messages.send. Free.
    *
    * <p>Operation {@code conversations.start}; audience business; scopes messages:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public Conversation start(ConversationsStartParams params, RequestOptions options) {
     return transport.execute(Operations.CONVERSATIONS_START, List.of(), params, options);
@@ -128,7 +128,7 @@ public final class ConversationsResource {
    * <p>Records that the token holder has read the thread up to now and clears its message notifications. Read state is per member: colleagues still see it unread. Free.
    *
    * <p>Operation {@code conversations.mark_read}; audience business; scopes messages:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public ConversationsMarkReadResult markRead(String id) {
     return markRead(id, null);
@@ -140,7 +140,7 @@ public final class ConversationsResource {
    * <p>Records that the token holder has read the thread up to now and clears its message notifications. Read state is per member: colleagues still see it unread. Free.
    *
    * <p>Operation {@code conversations.mark_read}; audience business; scopes messages:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public ConversationsMarkReadResult markRead(String id, RequestOptions options) {
     return transport.execute(Operations.CONVERSATIONS_MARK_READ, List.of(id), null, options);
@@ -152,7 +152,7 @@ public final class ConversationsResource {
    * <p>With `blocked` true the creator can no longer write to the organization in any thread (they can still read what was sent), and the organization cannot write to them until it unblocks. Reversible with `blocked` false.
    *
    * <p>Operation {@code conversations.block}; audience business; scopes messages:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public ConversationsBlockResult block(String id, ConversationsBlockParams params) {
     return block(id, params, null);
@@ -164,7 +164,7 @@ public final class ConversationsResource {
    * <p>With `blocked` true the creator can no longer write to the organization in any thread (they can still read what was sent), and the organization cannot write to them until it unblocks. Reversible with `blocked` false.
    *
    * <p>Operation {@code conversations.block}; audience business; scopes messages:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public ConversationsBlockResult block(String id, ConversationsBlockParams params, RequestOptions options) {
     return transport.execute(Operations.CONVERSATIONS_BLOCK, List.of(id), params, options);
@@ -176,7 +176,7 @@ public final class ConversationsResource {
    * <p>Flags the thread for the platform's team, who will read it. Use it for abuse, spam or attempts to move payment off the platform. The creator is not told. A new report reopens one that was resolved.
    *
    * <p>Operation {@code conversations.report}; audience business; scopes messages:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public ConversationsReportResult report(String id, ConversationsReportParams params) {
     return report(id, params, null);
@@ -188,7 +188,7 @@ public final class ConversationsResource {
    * <p>Flags the thread for the platform's team, who will read it. Use it for abuse, spam or attempts to move payment off the platform. The creator is not told. A new report reopens one that was resolved.
    *
    * <p>Operation {@code conversations.report}; audience business; scopes messages:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public ConversationsReportResult report(String id, ConversationsReportParams params, RequestOptions options) {
     return transport.execute(Operations.CONVERSATIONS_REPORT, List.of(id), params, options);

@@ -15,6 +15,8 @@ import java.util.Map;
  * @param notes May be null.
  * @param source May be null.
  * @param preferredCompensation May be null.
+ * @param ownerUserId The member who looks after this creator Format: uuid. May be null.
+ * @param customFields Values of the organization's custom fields (creator_fields.list), by field id
  * @param trackedSince Format: date-time. May be null.
  * @param earnings Net earnings from this organization's campaigns per currency, reversed entries excluded
  */
@@ -29,6 +31,8 @@ public record CreatorRecord(
     @JsonProperty("tags") List<String> tags,
     @JsonProperty("source") String source,
     @JsonProperty("preferredCompensation") String preferredCompensation,
+    @JsonProperty("ownerUserId") String ownerUserId,
+    @JsonProperty("customFields") Map<String, String> customFields,
     @JsonProperty("trackedSince") String trackedSince,
     @JsonProperty("lists") List<CreatorRecord.ListItem> lists,
     @JsonProperty("campaigns") List<CreatorRecord.Campaign> campaigns,
@@ -116,7 +120,7 @@ public record CreatorRecord(
    * @param campaignId Format: uuid.
    * @param type One of: clipping, ambassador.
    * @param campaignStatus One of: draft, pending_review, scheduled, active, paused, budget_exhausted, completed, cancelled, archived.
-   * @param participationStatus One of: invited, applied, pending_approval, approved, active, suspended, rejected, completed, withdrawn.
+   * @param participationStatus One of: invited, applied, pending_approval, waitlisted, approved, active, suspended, rejected, completed, withdrawn.
    * @param joinedAt Format: date-time.
    * @param acceptedAt Format: date-time. May be null.
    */

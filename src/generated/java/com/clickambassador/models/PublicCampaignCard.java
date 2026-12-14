@@ -18,6 +18,7 @@ import java.util.Map;
  * @param industry May be null.
  * @param startsAt Format: date-time. May be null.
  * @param endsAt Format: date-time. May be null.
+ * @param orgVerified Whether the organization behind the campaign is verified
  * @param brand May be null.
  * @param summary Clipping: the brief's length guidance. Ambassador: the product promoted May be null.
  * @param coverUrl May be null.
@@ -35,6 +36,7 @@ public record PublicCampaignCard(
     @JsonProperty("startsAt") String startsAt,
     @JsonProperty("endsAt") String endsAt,
     @JsonProperty("orgName") String orgName,
+    @JsonProperty("orgVerified") Boolean orgVerified,
     @JsonProperty("brand") PublicCampaignCard.Brand brand,
     @JsonProperty("headline") JsonNode headline,
     @JsonProperty("summary") String summary,

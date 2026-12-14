@@ -47,7 +47,7 @@ public final class SandboxDraftsSubmitParams extends Params {
     }
 
     /**
-     * Any address: nothing is fetched Format: uri.
+     * Any address. Where it is a video file at a public https address, it is fetched once: its frames are kept to compare the post with, and what is said in it is checked against the brief Format: uri.
      */
     public Builder url(String url) {
       return putBody("url", url);

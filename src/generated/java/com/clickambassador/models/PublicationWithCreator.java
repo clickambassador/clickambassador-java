@@ -24,10 +24,17 @@ import java.util.Map;
  * @param verifiedAt Format: date-time. May be null.
  * @param lastSyncedAt Format: date-time. May be null.
  * @param syncError May be null.
- * @param angle Which of the brief's angles the clip takes, when the creator said May be null.
+ * @param angle The id of the brief's angle the clip takes (`brief.angles[].id`), when the creator said, at submission or on the draft it was made from May be null.
  * @param adCode The creator's authorization to run the clip as a paid ad (a TikTok Spark Ads code, a Meta partnership ad code), in a campaign whose `config.rights.paidAds` is on May be null.
  * @param adCodeAt Format: date-time. May be null.
+ * @param adCodeExpiresAt When the platform stops honouring the ad code, where the creator said Format: date-time. May be null.
+ * @param adCodeUsedAt When a member marked the ad code as put into an ad (publications.ad_code.mark_used) Format: date-time. May be null.
+ * @param adCodeRemindedAt When the creator was reminded that the clip has no ad code yet; sent once Format: date-time. May be null.
+ * @param hook The hook of that angle's library the clip opens with, when the creator said May be null.
+ * @param approvedViews May be null.
+ * @param termsVersion May be null.
  * @param duplicateOfId The earlier publication this is the same video as (by the same creator on another account, or by another creator in the campaign). The first post of a video counts; a later one waits in `pending_verification` with a `duplicate_clip` fraud alert until a reviewer decides. Detected where the platform publishes pictures of the video (YouTube) Format: uuid. May be null.
+ * @param topPerformerAt Format: date-time. May be null.
  * @param accountHandle May be null.
  * @param campaignName In the library listing May be null.
  * @param currency In the library listing: the currency of `settledCents` May be null.
@@ -57,7 +64,14 @@ public record PublicationWithCreator(
     @JsonProperty("angle") String angle,
     @JsonProperty("adCode") String adCode,
     @JsonProperty("adCodeAt") String adCodeAt,
+    @JsonProperty("adCodeExpiresAt") String adCodeExpiresAt,
+    @JsonProperty("adCodeUsedAt") String adCodeUsedAt,
+    @JsonProperty("adCodeRemindedAt") String adCodeRemindedAt,
+    @JsonProperty("hook") String hook,
+    @JsonProperty("approvedViews") Long approvedViews,
+    @JsonProperty("termsVersion") Long termsVersion,
     @JsonProperty("duplicateOfId") String duplicateOfId,
+    @JsonProperty("topPerformerAt") String topPerformerAt,
     @JsonProperty("creatorName") String creatorName,
     @JsonProperty("creatorUsername") String creatorUsername,
     @JsonProperty("accountHandle") String accountHandle,

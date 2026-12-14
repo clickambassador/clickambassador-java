@@ -24,6 +24,13 @@ public final class OrganizationPageUpdateParams extends Params {
       super(List.of());
     }
 
+    /**
+     * The company's address: the page is at /companies/&lt;slug&gt; and at the short /&lt;slug&gt;. Lowercase letters, digits and hyphens, 2 to 48 characters, not a name Click Ambassador uses itself (`invalid`) or another company has (`conflict`). The old address redirects to the new one for good and stays reserved for this organization (`previousSlugs`)
+     */
+    public Builder slug(String slug) {
+      return putBody("slug", slug);
+    }
+
     public Builder tagline(String tagline) {
       return putBody("tagline", tagline);
     }
@@ -72,6 +79,107 @@ public final class OrganizationPageUpdateParams extends Params {
       return putBody("featuredCampaignId", featuredCampaignId);
     }
 
+    public Builder sections(OrganizationPageUpdateParams.Sections sections) {
+      return putBody("sections", sections);
+    }
+
+    /**
+     * Plain text. A blank line starts a paragraph; a line starting with `## ` is a heading
+     */
+    public Builder about(String about) {
+      return putBody("about", about);
+    }
+
+    /**
+     * Why creators work with the company: none, or 3 to 6 cards
+     */
+    public Builder values(List<OrganizationPageUpdateParams.Value> values) {
+      return putBody("values", values);
+    }
+
+    public Builder faq(List<OrganizationPageUpdateParams.Faq> faq) {
+      return putBody("faq", faq);
+    }
+
+    public Builder gallery(List<OrganizationPageUpdateParams.Gallery> gallery) {
+      return putBody("gallery", gallery);
+    }
+
+    /**
+     * "As seen on": where the company was written about
+     */
+    public Builder press(List<OrganizationPageUpdateParams.Press> press) {
+      return putBody("press", press);
+    }
+
+    public Builder contact(List<OrganizationPageUpdateParams.Contact> contact) {
+      return putBody("contact", contact);
+    }
+
+    /**
+     * Campaigns of this organization pinned to the top of the page, in this order, while they are listed
+     */
+    public Builder featuredCampaignIds(List<String> featuredCampaignIds) {
+      return putBody("featuredCampaignIds", featuredCampaignIds);
+    }
+
+    /**
+     * Which computed figures the page shows. Each appears only once there are enough records behind it
+     */
+    public Builder stats(List<String> stats) {
+      return putBody("stats", stats);
+    }
+
+    /**
+     * A video in place of the cover: an uploaded MP4 (assets.upload_url), or a YouTube or TikTok link Format: uri.
+     */
+    public Builder videoUrl(String videoUrl) {
+      return putBody("videoUrl", videoUrl);
+    }
+
+    /**
+     * With the accent colour, shades the band behind the page header
+     */
+    public Builder secondaryColor(String secondaryColor) {
+      return putBody("secondaryColor", secondaryColor);
+    }
+
+    /**
+     * The logo shown to visitors whose device uses a dark theme Format: uri.
+     */
+    public Builder logoDarkUrl(String logoDarkUrl) {
+      return putBody("logoDarkUrl", logoDarkUrl);
+    }
+
+    /**
+     * A cover cropped for phones, shown in place of the cover on screens narrower than 640 px Format: uri.
+     */
+    public Builder coverMobileUrl(String coverMobileUrl) {
+      return putBody("coverMobileUrl", coverMobileUrl);
+    }
+
+    public Builder theme(OrganizationPageUpdateParams.Theme theme) {
+      return putBody("theme", theme);
+    }
+
+    /**
+     * The point of the cover image that stays in view when it is cropped, in percent from the left and from the top
+     */
+    public Builder coverFocus(OrganizationPageUpdateParams.CoverFocus coverFocus) {
+      return putBody("coverFocus", coverFocus);
+    }
+
+    public Builder seo(OrganizationPageUpdateParams.Seo seo) {
+      return putBody("seo", seo);
+    }
+
+    /**
+     * Brand guidelines, shown on the company page and linked from every campaign's brief
+     */
+    public Builder guidelines(OrganizationPageUpdateParams.Guidelines guidelines) {
+      return putBody("guidelines", guidelines);
+    }
+
     public OrganizationPageUpdateParams build() {
       return new OrganizationPageUpdateParams(this);
     }
@@ -84,4 +192,102 @@ public final class OrganizationPageUpdateParams extends Params {
   public record SocialLink(
       @JsonProperty("label") String label,
       @JsonProperty("url") String url) {}
+
+  /**
+   * @param order Sections in the order the page shows them; ones left out follow in the usual order May be null.
+   * @param hidden Sections the page leaves out. `campaigns` is always shown May be null.
+   */
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public record Sections(
+      @JsonProperty("order") List<String> order,
+      @JsonProperty("hidden") List<String> hidden) {}
+
+  /**
+   * @param icon One of: dollar, bolt, clock, shield, heart, star, users, chart, message, globe.
+   */
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public record Value(
+      @JsonProperty("icon") String icon,
+      @JsonProperty("title") String title,
+      @JsonProperty("text") String text) {}
+
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public record Faq(
+      @JsonProperty("question") String question,
+      @JsonProperty("answer") String answer) {}
+
+  /**
+   * @param type One of: image, video. May be null.
+   * @param url An address you host, or the `url` assets.upload_url returned. A video: an uploaded file, or a YouTube or TikTok link Format: uri.
+   * @param caption May be null.
+   */
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public record Gallery(
+      @JsonProperty("type") String type,
+      @JsonProperty("url") String url,
+      @JsonProperty("caption") String caption) {}
+
+  /**
+   * @param url Format: uri.
+   * @param logoUrl Format: uri. May be null.
+   */
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public record Press(
+      @JsonProperty("name") String name,
+      @JsonProperty("url") String url,
+      @JsonProperty("logoUrl") String logoUrl) {}
+
+  /**
+   * @param label Like Email or Discord
+   * @param value An email address or a link
+   */
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public record Contact(
+      @JsonProperty("label") String label,
+      @JsonProperty("value") Object value) {}
+
+  /**
+   * @param buttons Corners of the page's buttons: rounded, pill or square One of: rounded, pill, square. May be null.
+   * @param headings How the page's headings are set in the one font the site ships: heavy (extra bold), medium (semibold) or caps (capitals) One of: heavy, medium, caps. May be null.
+   */
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public record Theme(
+      @JsonProperty("buttons") String buttons,
+      @JsonProperty("headings") String headings) {}
+
+  /**
+   * The point of the cover image that stays in view when it is cropped, in percent from the left and from the top
+   */
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public record CoverFocus(
+      @JsonProperty("x") Long x,
+      @JsonProperty("y") Long y) {}
+
+  /**
+   * @param title May be null.
+   * @param description May be null.
+   * @param imageUrl The picture a shared link shows; the cover otherwise Format: uri. May be null.
+   * @param noindex Asks search engines not to list the company page May be null.
+   */
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public record Seo(
+      @JsonProperty("title") String title,
+      @JsonProperty("description") String description,
+      @JsonProperty("imageUrl") String imageUrl,
+      @JsonProperty("noindex") Boolean noindex) {}
+
+  /**
+   * Brand guidelines, shown on the company page and linked from every campaign's brief
+   *
+   * @param dos May be null.
+   * @param donts May be null.
+   * @param approvedClaims May be null.
+   * @param bannedClaims May be null.
+   */
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public record Guidelines(
+      @JsonProperty("dos") List<String> dos,
+      @JsonProperty("donts") List<String> donts,
+      @JsonProperty("approvedClaims") List<String> approvedClaims,
+      @JsonProperty("bannedClaims") List<String> bannedClaims) {}
 }

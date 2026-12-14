@@ -58,10 +58,17 @@ public final class CreatorPublicationsSubmitParams extends Params {
     }
 
     /**
-     * Which of the brief's `angles` the clip takes; must be one of them when the brief lists any
+     * Which of the brief's `angles` the clip takes, by id or name; must be one of them when the brief lists any. Absent: the angle of the draft it was made from. An angle with a `cpmPercent` earns at that rate
      */
     public Builder angle(String angle) {
       return putBody("angle", angle);
+    }
+
+    /**
+     * The hook of the angle's library (`brief.angles[].hooks`) the clip opens with, as written there. Named without `angle`, it brings the one angle that has it. Absent: the hook of the draft it was made from. The business compares hooks in publications.by_angle
+     */
+    public Builder hook(String hook) {
+      return putBody("hook", hook);
     }
 
     /**

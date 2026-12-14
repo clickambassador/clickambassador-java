@@ -30,4 +30,5 @@ public record Payment(
     @JsonProperty("status") String status,
     @JsonProperty("provider") String provider,
     @JsonProperty("externalId") String externalId,
+    @JsonProperty("autoTopUp") Boolean autoTopUp,
     @JsonProperty("createdAt") String createdAt) {}

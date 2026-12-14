@@ -51,7 +51,7 @@ public final class OrganizationCampaignDefaultsResource {
    * <p>Replaces the whole set with what is sent; a field left out is no longer a default. Affects only drafts created afterwards with useDefaults, never an existing campaign.
    *
    * <p>Operation {@code organization.campaign_defaults.update}; audience business; scopes organization:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public CampaignDefaults update() {
     return update(null, null);
@@ -63,7 +63,7 @@ public final class OrganizationCampaignDefaultsResource {
    * <p>Replaces the whole set with what is sent; a field left out is no longer a default. Affects only drafts created afterwards with useDefaults, never an existing campaign.
    *
    * <p>Operation {@code organization.campaign_defaults.update}; audience business; scopes organization:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public CampaignDefaults update(OrganizationCampaignDefaultsUpdateParams params) {
     return update(params, null);
@@ -75,7 +75,7 @@ public final class OrganizationCampaignDefaultsResource {
    * <p>Replaces the whole set with what is sent; a field left out is no longer a default. Affects only drafts created afterwards with useDefaults, never an existing campaign.
    *
    * <p>Operation {@code organization.campaign_defaults.update}; audience business; scopes organization:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public CampaignDefaults update(OrganizationCampaignDefaultsUpdateParams params, RequestOptions options) {
     return transport.execute(Operations.ORGANIZATION_CAMPAIGN_DEFAULTS_UPDATE, List.of(), params, options);

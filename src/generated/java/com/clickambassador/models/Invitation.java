@@ -17,6 +17,11 @@ import java.util.Map;
  * @param platform One of: tiktok, instagram, youtube, facebook, x. May be null.
  * @param handle May be null.
  * @param message May be null.
+ * @param subject May be null.
+ * @param variant One of: a, b. May be null.
+ * @param batchId Format: uuid. May be null.
+ * @param openedAt Format: date-time. May be null.
+ * @param openedStep May be null.
  * @param status One of: pending, accepted, revoked, expired.
  * @param expiresAt Format: date-time. May be null.
  * @param createdBy Format: uuid. May be null.
@@ -34,6 +39,12 @@ public record Invitation(
     @JsonProperty("message") String message,
     @JsonProperty("followUpDays") List<Long> followUpDays,
     @JsonProperty("followUpsSent") Long followUpsSent,
+    @JsonProperty("followUpMessages") List<String> followUpMessages,
+    @JsonProperty("subject") String subject,
+    @JsonProperty("variant") String variant,
+    @JsonProperty("batchId") String batchId,
+    @JsonProperty("openedAt") String openedAt,
+    @JsonProperty("openedStep") Long openedStep,
     @JsonProperty("status") String status,
     @JsonProperty("expiresAt") String expiresAt,
     @JsonProperty("createdBy") String createdBy,

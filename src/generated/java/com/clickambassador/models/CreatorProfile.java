@@ -22,6 +22,7 @@ import java.util.Map;
  * @param audience Who watches, as the creator states it from their own platform analytics. Self-reported: Click Ambassador has not checked it May be null.
  * @param availability One of: open, limited, unavailable.
  * @param listedPublicly Whether the creator appears in the public directory
+ * @param showcaseClips Whether companies' public pages and campaign listings may show this creator's verified clips, with their name, the clip's views and a band of what they earned there (never the exact amount). Off unless the creator turns it on
  * @param payoutsEnabled Whether the Stripe payout account, if any, can receive money
  * @param suspendedAt Set while the platform has suspended this creator: joining, messaging and payouts are refused Format: date-time. May be null.
  * @param createdAt Format: date-time.
@@ -48,6 +49,7 @@ public record CreatorProfile(
     @JsonProperty("sections") CreatorProfile.Sections sections,
     @JsonProperty("featuredAccountIds") List<String> featuredAccountIds,
     @JsonProperty("listedPublicly") Boolean listedPublicly,
+    @JsonProperty("showcaseClips") Boolean showcaseClips,
     @JsonProperty("payoutsEnabled") Boolean payoutsEnabled,
     @JsonProperty("suspendedAt") String suspendedAt,
     @JsonProperty("createdAt") String createdAt,
@@ -55,6 +57,7 @@ public record CreatorProfile(
   /**
    * @param countries Percent of the audience per country, five at most May be null.
    * @param verified Present when the figures were read from that platform's own analytics of the creator's connected account; absent: stated by the creator Always "youtube". May be null.
+   * @param asOf With `verified`: the day (YYYY-MM-DD) the figures were read; they are read again every week May be null.
    * @param ageGroup The largest age group One of: 13-17, 18-24, 25-34, 35-44, 45+. May be null.
    * @param femalePercent May be null.
    */
@@ -62,6 +65,7 @@ public record CreatorProfile(
   public record Audience(
       @JsonProperty("countries") Map<String, Long> countries,
       @JsonProperty("verified") String verified,
+      @JsonProperty("asOf") String asOf,
       @JsonProperty("ageGroup") String ageGroup,
       @JsonProperty("femalePercent") Long femalePercent) {}
 

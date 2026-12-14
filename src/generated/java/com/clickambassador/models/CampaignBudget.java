@@ -16,6 +16,8 @@ import java.util.Map;
  * @param unpaidCents Integer cents
  * @param remainingCents Integer cents
  * @param fundedCents Money paid in and not refunded
+ * @param dailySpendCents Average charged to the budget per day over the last 7 days; null without enough history May be null.
+ * @param forecastExhaustedAt When the remaining budget runs out at dailySpendCents; null when unknown or not active Format: date-time. May be null.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record CampaignBudget(
@@ -26,4 +28,6 @@ public record CampaignBudget(
     @JsonProperty("unpaidCents") Long unpaidCents,
     @JsonProperty("remainingCents") Long remainingCents,
     @JsonProperty("fundedCents") Long fundedCents,
-    @JsonProperty("needsBudget") Boolean needsBudget) {}
+    @JsonProperty("needsBudget") Boolean needsBudget,
+    @JsonProperty("dailySpendCents") Long dailySpendCents,
+    @JsonProperty("forecastExhaustedAt") String forecastExhaustedAt) {}

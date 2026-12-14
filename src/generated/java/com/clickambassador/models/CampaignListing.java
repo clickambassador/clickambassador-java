@@ -10,18 +10,53 @@ import java.util.List;
 import java.util.Map;
 
 /**
+ * @param language The language the listing's own text is written in
+ * @param translations The listing's text in other languages, keyed by locale (`es`, `pt-BR`): `headline`, `summary`, `highlights`, `faq`, written by the business. The public listing picks one from the visitor's browser languages, the creator workspace from the creator's languages; nothing is translated by machine
  * @param coverUrl Format: uri. May be null.
+ * @param gallery Pictures and videos of the listing. Each is an image address, or {url, type, caption}: an address you host or the `url` assets.upload_url returned; a video is an uploaded file or a YouTube or TikTok link
+ * @param liveStats Counts the listing shows, computed from records: creators (accepted creators), clips (verified publications), paid (paid out to creators). Each appears once it is above zero
  * @param welcomeMessage May be null.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record CampaignListing(
+    @JsonProperty("sections") CampaignListing.Sections sections,
+    @JsonProperty("language") String language,
+    @JsonProperty("translations") Map<String, CampaignListing.Translation> translations,
     @JsonProperty("coverUrl") String coverUrl,
-    @JsonProperty("gallery") List<String> gallery,
+    @JsonProperty("gallery") List<JsonNode> gallery,
+    @JsonProperty("liveStats") List<String> liveStats,
     @JsonProperty("highlights") List<String> highlights,
     @JsonProperty("faq") List<CampaignListing.Faq> faq,
     @JsonProperty("questions") List<CampaignListing.Question> questions,
     @JsonProperty("welcomeMessage") String welcomeMessage,
     @JsonProperty("perks") List<String> perks) {
+  /**
+   * @param order Sections in the order the listing shows them; ones left out follow in the usual order
+   * @param hidden Sections the listing leaves out. `pay`, `brief` and `eligibility` are always shown. `clips`: example clips, the campaign's most viewed verified clips of creators who agreed to be shown
+   */
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public record Sections(
+      @JsonProperty("order") List<String> order,
+      @JsonProperty("hidden") List<String> hidden) {}
+
+  /**
+   * @param headline The listing's title, in place of the campaign name May be null.
+   * @param summary In place of the campaign description May be null.
+   * @param highlights May be null.
+   * @param faq May be null.
+   */
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public record Translation(
+      @JsonProperty("headline") String headline,
+      @JsonProperty("summary") String summary,
+      @JsonProperty("highlights") List<String> highlights,
+      @JsonProperty("faq") List<CampaignListing.Translation.Faq> faq) {
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record Faq(
+        @JsonProperty("question") String question,
+        @JsonProperty("answer") String answer) {}
+  }
+
   @JsonInclude(JsonInclude.Include.NON_NULL)
   public record Faq(
       @JsonProperty("question") String question,

@@ -24,6 +24,24 @@ public final class CampaignsListingUpdateParams extends Params {
       super(List.of());
     }
 
+    public Builder sections(CampaignsListingUpdateParams.Sections sections) {
+      return putBody("sections", sections);
+    }
+
+    /**
+     * The language the listing's own text is written in
+     */
+    public Builder language(String language) {
+      return putBody("language", language);
+    }
+
+    /**
+     * The listing's text in other languages, keyed by locale (`es`, `pt-BR`): `headline`, `summary`, `highlights`, `faq`, written by the business. The public listing picks one from the visitor's browser languages, the creator workspace from the creator's languages; nothing is translated by machine
+     */
+    public Builder translations(Map<String, CampaignsListingUpdateParams.Translation> translations) {
+      return putBody("translations", translations);
+    }
+
     /**
      * Format: uri.
      */
@@ -31,8 +49,18 @@ public final class CampaignsListingUpdateParams extends Params {
       return putBody("coverUrl", coverUrl);
     }
 
-    public Builder gallery(List<String> gallery) {
+    /**
+     * Pictures and videos of the listing. Each is an image address, or {url, type, caption}: an address you host or the `url` assets.upload_url returned; a video is an uploaded file or a YouTube or TikTok link
+     */
+    public Builder gallery(List<Object> gallery) {
       return putBody("gallery", gallery);
+    }
+
+    /**
+     * Counts the listing shows, computed from records: creators (accepted creators), clips (verified publications), paid (paid out to creators). Each appears once it is above zero
+     */
+    public Builder liveStats(List<String> liveStats) {
+      return putBody("liveStats", liveStats);
     }
 
     public Builder highlights(List<String> highlights) {
@@ -58,6 +86,33 @@ public final class CampaignsListingUpdateParams extends Params {
     public CampaignsListingUpdateParams build() {
       return new CampaignsListingUpdateParams(this);
     }
+  }
+
+  /**
+   * @param order Sections in the order the listing shows them; ones left out follow in the usual order May be null.
+   * @param hidden Sections the listing leaves out. `pay`, `brief` and `eligibility` are always shown. `clips`: example clips, the campaign's most viewed verified clips of creators who agreed to be shown May be null.
+   */
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public record Sections(
+      @JsonProperty("order") List<String> order,
+      @JsonProperty("hidden") List<String> hidden) {}
+
+  /**
+   * @param headline The listing's title, in place of the campaign name May be null.
+   * @param summary In place of the campaign description May be null.
+   * @param highlights May be null.
+   * @param faq May be null.
+   */
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public record Translation(
+      @JsonProperty("headline") String headline,
+      @JsonProperty("summary") String summary,
+      @JsonProperty("highlights") List<String> highlights,
+      @JsonProperty("faq") List<CampaignsListingUpdateParams.Translation.Faq> faq) {
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record Faq(
+        @JsonProperty("question") String question,
+        @JsonProperty("answer") String answer) {}
   }
 
   @JsonInclude(JsonInclude.Include.NON_NULL)

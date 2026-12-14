@@ -53,7 +53,7 @@ public final class ReviewsResource {
    * <p>Rates a creator from 1 to 5 with a written review, once per completed participation or completed order. It becomes public on the creator's profile once the creator has reviewed the organization too, or after 14 days, so neither side can answer the other's rating; it cannot be edited afterwards. `privateNote` goes to the platform only. A second review of the same work answers 409.
    *
    * <p>Operation {@code reviews.create}; audience business; scopes reviews:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public Review create(ReviewsCreateParams params) {
     return create(params, null);
@@ -65,7 +65,7 @@ public final class ReviewsResource {
    * <p>Rates a creator from 1 to 5 with a written review, once per completed participation or completed order. It becomes public on the creator's profile once the creator has reviewed the organization too, or after 14 days, so neither side can answer the other's rating; it cannot be edited afterwards. `privateNote` goes to the platform only. A second review of the same work answers 409.
    *
    * <p>Operation {@code reviews.create}; audience business; scopes reviews:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public Review create(ReviewsCreateParams params, RequestOptions options) {
     return transport.execute(Operations.REVIEWS_CREATE, List.of(), params, options);
@@ -77,7 +77,7 @@ public final class ReviewsResource {
    * <p>Flags a review a creator wrote about the organization for the platform's team, with the reason. The review stays visible until an administrator decides. Needs a member who manages the organization.
    *
    * <p>Operation {@code reviews.report}; audience business; scopes reviews:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public ReviewsReportResult report(String id, ReviewsReportParams params) {
     return report(id, params, null);
@@ -89,7 +89,7 @@ public final class ReviewsResource {
    * <p>Flags a review a creator wrote about the organization for the platform's team, with the reason. The review stays visible until an administrator decides. Needs a member who manages the organization.
    *
    * <p>Operation {@code reviews.report}; audience business; scopes reviews:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public ReviewsReportResult report(String id, ReviewsReportParams params, RequestOptions options) {
     return transport.execute(Operations.REVIEWS_REPORT, List.of(id), params, options);

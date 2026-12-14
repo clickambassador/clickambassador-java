@@ -18,12 +18,17 @@ import java.util.Map;
  * @param industry May be null.
  * @param startsAt Format: date-time. May be null.
  * @param endsAt Format: date-time. May be null.
+ * @param orgVerified Whether the organization behind the campaign is verified
  * @param brand May be null.
  * @param summary Clipping: the brief's length guidance. Ambassador: the product promoted May be null.
  * @param coverUrl May be null.
  * @param brief What to make and say. Null when the business has not written a valid one May be null.
  * @param terms What a creator earns. Program credentials and link templates are never included May be null.
+ * @param upcomingTerms A change of terms that creators were given notice of: `terms` still shows what is in force, this what changes and when. Clips submitted before `effectiveAt` keep the current terms May be null.
  * @param presentation Cover, gallery, highlights, FAQ, application questions and perks
+ * @param stats Counts the business chose to show (`presentation.liveStats`): accepted creators, verified clips, cents paid out to creators. Each null when switched off or still zero May be null.
+ * @param locale The translation applied to `name`, `description`, `presentation.highlights` and `presentation.faq` (see the `locale` query parameter); null: as the business first wrote them May be null.
+ * @param exampleClips The campaign's most viewed verified clips, only of creators who agreed to have their work shown; each with the range of what it earned. Empty when the listing hides its `clips` section May be null.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record PublicCampaign(
@@ -38,6 +43,7 @@ public record PublicCampaign(
     @JsonProperty("startsAt") String startsAt,
     @JsonProperty("endsAt") String endsAt,
     @JsonProperty("orgName") String orgName,
+    @JsonProperty("orgVerified") Boolean orgVerified,
     @JsonProperty("brand") PublicCampaign.Brand brand,
     @JsonProperty("headline") JsonNode headline,
     @JsonProperty("summary") String summary,
@@ -47,7 +53,11 @@ public record PublicCampaign(
     @JsonProperty("brief") PublicCampaign.Brief brief,
     @JsonProperty("eligibility") PublicCampaign.Eligibility eligibility,
     @JsonProperty("terms") JsonNode terms,
-    @JsonProperty("presentation") PublicCampaign.Presentation presentation) {
+    @JsonProperty("upcomingTerms") PublicCampaign.UpcomingTerms upcomingTerms,
+    @JsonProperty("presentation") PublicCampaign.Presentation presentation,
+    @JsonProperty("stats") PublicCampaign.Stats stats,
+    @JsonProperty("locale") String locale,
+    @JsonProperty("exampleClips") List<PublicCampaign.ExampleClip> exampleClips) {
   /**
    * @param id Format: uuid.
    * @param logoUrl May be null.
@@ -58,19 +68,34 @@ public record PublicCampaign(
       @JsonProperty("name") String name,
       @JsonProperty("logoUrl") String logoUrl) {}
 
+  /**
+   * @param guidelines The company's brand guidelines (do's, don'ts, approved and banned claims) every brief is read with; null when it wrote none May be null.
+   */
   @JsonInclude(JsonInclude.Include.NON_NULL)
   public record Company(
       @JsonProperty("slug") String slug,
       @JsonProperty("name") String name,
-      @JsonProperty("verified") Boolean verified) {}
+      @JsonProperty("verified") Boolean verified,
+      @JsonProperty("guidelines") PublicCampaign.Company.Guidelines guidelines) {
+    /**
+     * Brand guidelines, shown on the company page and linked from every campaign's brief
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record Guidelines(
+        @JsonProperty("dos") List<String> dos,
+        @JsonProperty("donts") List<String> donts,
+        @JsonProperty("approvedClaims") List<String> approvedClaims,
+        @JsonProperty("bannedClaims") List<String> bannedClaims) {}
+  }
 
   /**
    * @param objective Required to publish. What the content should achieve
    * @param messaging Key points to get across May be null.
    * @param requiredMentions Accounts or names every publication must mention
+   * @param spokenMentions Names that must be said out loud in the video, checked against what is heard in a draft
    * @param hashtags Hashtags every publication must carry
    * @param prohibitedClaims Things creators must not say
-   * @param angles Content angles creators can pick from, like "before and after" or "day in the life"
+   * @param angles Content angles creators pick from when they send a draft or a clip, each with its own hooks, beats, examples and optionally its own rate. A plain string is an angle of that name and nothing more
    * @param lengthGuidance How long a clip should be, like 15 to 45 seconds May be null.
    * @param minSeconds Shortest clip accepted, in seconds; drafts are checked against it May be null.
    * @param maxSeconds Longest clip accepted, in seconds; drafts are checked against it May be null.
@@ -86,9 +111,10 @@ public record PublicCampaign(
       @JsonProperty("objective") String objective,
       @JsonProperty("messaging") String messaging,
       @JsonProperty("requiredMentions") List<String> requiredMentions,
+      @JsonProperty("spokenMentions") List<String> spokenMentions,
       @JsonProperty("hashtags") List<String> hashtags,
       @JsonProperty("prohibitedClaims") List<String> prohibitedClaims,
-      @JsonProperty("angles") List<String> angles,
+      @JsonProperty("angles") List<JsonNode> angles,
       @JsonProperty("lengthGuidance") String lengthGuidance,
       @JsonProperty("minSeconds") Long minSeconds,
       @JsonProperty("maxSeconds") Long maxSeconds,
@@ -112,18 +138,66 @@ public record PublicCampaign(
       @JsonProperty("requireVerifiedAccount") Boolean requireVerifiedAccount) {}
 
   /**
+   * @param effectiveAt Format: date-time.
+   */
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public record UpcomingTerms(
+      @JsonProperty("effectiveAt") String effectiveAt,
+      @JsonProperty("changes") Map<String, PublicCampaign.UpcomingTerms.Change> changes) {
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record Change(
+        @JsonProperty("from") JsonNode from,
+        @JsonProperty("to") JsonNode to) {}
+  }
+
+  /**
    * Cover, gallery, highlights, FAQ, application questions and perks
    *
+   * @param language The language the listing's own text is written in
+   * @param translations The listing's text in other languages, keyed by locale (`es`, `pt-BR`): `headline`, `summary`, `highlights`, `faq`, written by the business. The public listing picks one from the visitor's browser languages, the creator workspace from the creator's languages; nothing is translated by machine
    * @param coverUrl Format: uri. May be null.
+   * @param gallery Pictures and videos of the listing. Each is an image address, or {url, type, caption}: an address you host or the `url` assets.upload_url returned; a video is an uploaded file or a YouTube or TikTok link
+   * @param liveStats Counts the listing shows, computed from records: creators (accepted creators), clips (verified publications), paid (paid out to creators). Each appears once it is above zero
    */
   @JsonInclude(JsonInclude.Include.NON_NULL)
   public record Presentation(
+      @JsonProperty("sections") PublicCampaign.Presentation.Sections sections,
+      @JsonProperty("language") String language,
+      @JsonProperty("translations") Map<String, PublicCampaign.Presentation.Translation> translations,
       @JsonProperty("coverUrl") String coverUrl,
-      @JsonProperty("gallery") List<String> gallery,
+      @JsonProperty("gallery") List<JsonNode> gallery,
+      @JsonProperty("liveStats") List<String> liveStats,
       @JsonProperty("highlights") List<String> highlights,
       @JsonProperty("faq") List<PublicCampaign.Presentation.Faq> faq,
       @JsonProperty("questions") List<PublicCampaign.Presentation.Question> questions,
       @JsonProperty("perks") List<String> perks) {
+    /**
+     * @param order Sections in the order the listing shows them; ones left out follow in the usual order
+     * @param hidden Sections the listing leaves out. `pay`, `brief` and `eligibility` are always shown. `clips`: example clips, the campaign's most viewed verified clips of creators who agreed to be shown
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record Sections(
+        @JsonProperty("order") List<String> order,
+        @JsonProperty("hidden") List<String> hidden) {}
+
+    /**
+     * @param headline The listing's title, in place of the campaign name May be null.
+     * @param summary In place of the campaign description May be null.
+     * @param highlights May be null.
+     * @param faq May be null.
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record Translation(
+        @JsonProperty("headline") String headline,
+        @JsonProperty("summary") String summary,
+        @JsonProperty("highlights") List<String> highlights,
+        @JsonProperty("faq") List<PublicCampaign.Presentation.Translation.Faq> faq) {
+      @JsonInclude(JsonInclude.Include.NON_NULL)
+      public record Faq(
+          @JsonProperty("question") String question,
+          @JsonProperty("answer") String answer) {}
+    }
+
     @JsonInclude(JsonInclude.Include.NON_NULL)
     public record Faq(
         @JsonProperty("question") String question,
@@ -139,5 +213,49 @@ public record PublicCampaign(
         @JsonProperty("type") String type,
         @JsonProperty("options") List<String> options,
         @JsonProperty("required") Boolean required) {}
+  }
+
+  /**
+   * Counts the business chose to show (`presentation.liveStats`): accepted creators, verified clips, cents paid out to creators. Each null when switched off or still zero
+   *
+   * @param creators May be null.
+   * @param clips May be null.
+   * @param paidCents Integer cents May be null.
+   */
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public record Stats(
+      @JsonProperty("creators") Long creators,
+      @JsonProperty("clips") Long clips,
+      @JsonProperty("paidCents") Long paidCents) {}
+
+  /**
+   * @param earnings May be null.
+   */
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public record ExampleClip(
+      @JsonProperty("url") String url,
+      @JsonProperty("platform") String platform,
+      @JsonProperty("views") Long views,
+      @JsonProperty("creator") PublicCampaign.ExampleClip.Creator creator,
+      @JsonProperty("earnings") PublicCampaign.ExampleClip.EarningsBand earnings,
+      @JsonProperty("currency") String currency) {
+    /**
+     * @param username Null when the creator is not in the public directory May be null.
+     * @param avatarUrl May be null.
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record Creator(
+        @JsonProperty("displayName") String displayName,
+        @JsonProperty("username") String username,
+        @JsonProperty("avatarUrl") String avatarUrl) {}
+
+    /**
+     * @param minCents Integer cents
+     * @param maxCents Null: no upper end May be null.
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record EarningsBand(
+        @JsonProperty("minCents") Long minCents,
+        @JsonProperty("maxCents") Long maxCents) {}
   }
 }

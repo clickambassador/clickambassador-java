@@ -28,7 +28,14 @@ import java.util.Map;
  * @param angle May be null.
  * @param adCode May be null.
  * @param adCodeAt Format: date-time. May be null.
+ * @param adCodeExpiresAt Format: date-time. May be null.
+ * @param adCodeUsedAt Format: date-time. May be null.
+ * @param adCodeRemindedAt Format: date-time. May be null.
+ * @param hook May be null.
+ * @param approvedViews May be null.
+ * @param termsVersion May be null.
  * @param duplicateOfId Set when this is the same video as an earlier publication: it then waits for the brand's review and earns nothing meanwhile Format: uuid. May be null.
+ * @param topPerformerAt Format: date-time. May be null.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record CreatorPublicationsUpdateResult(
@@ -53,4 +60,11 @@ public record CreatorPublicationsUpdateResult(
     @JsonProperty("angle") String angle,
     @JsonProperty("adCode") String adCode,
     @JsonProperty("adCodeAt") String adCodeAt,
-    @JsonProperty("duplicateOfId") String duplicateOfId) {}
+    @JsonProperty("adCodeExpiresAt") String adCodeExpiresAt,
+    @JsonProperty("adCodeUsedAt") String adCodeUsedAt,
+    @JsonProperty("adCodeRemindedAt") String adCodeRemindedAt,
+    @JsonProperty("hook") String hook,
+    @JsonProperty("approvedViews") Long approvedViews,
+    @JsonProperty("termsVersion") Long termsVersion,
+    @JsonProperty("duplicateOfId") String duplicateOfId,
+    @JsonProperty("topPerformerAt") String topPerformerAt) {}

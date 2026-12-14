@@ -69,6 +69,13 @@ public final class CreatorsSearchParams extends Params {
       return putQuery("minAudiencePercent", minAudiencePercent);
     }
 
+    /**
+     * Only creators whose audience figures were read from a connected account's own analytics (`audience.verified`), not stated by the creator. With audienceCountry, the country filter then runs on verified figures only
+     */
+    public Builder verifiedAudience(Boolean verifiedAudience) {
+      return putQuery("verifiedAudience", verifiedAudience);
+    }
+
     public Builder language(String language) {
       return putQuery("language", language);
     }

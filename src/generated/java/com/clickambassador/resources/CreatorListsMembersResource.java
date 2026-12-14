@@ -28,7 +28,7 @@ public final class CreatorListsMembersResource {
    * <p>Puts the creator on the list; adding one who is already there changes nothing. Also starts the organization's record of the creator as a prospect. Free.
    *
    * <p>Operation {@code creator_lists.members.add}; audience business; scopes creators:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public CreatorListsMembersAddResult add(String id, String creatorId) {
     return add(id, creatorId, null);
@@ -40,7 +40,7 @@ public final class CreatorListsMembersResource {
    * <p>Puts the creator on the list; adding one who is already there changes nothing. Also starts the organization's record of the creator as a prospect. Free.
    *
    * <p>Operation {@code creator_lists.members.add}; audience business; scopes creators:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public CreatorListsMembersAddResult add(String id, String creatorId, RequestOptions options) {
     return transport.execute(Operations.CREATOR_LISTS_MEMBERS_ADD, List.of(id, creatorId), null, options);
@@ -52,7 +52,7 @@ public final class CreatorListsMembersResource {
    * <p>Takes the creator off the list. Their notes and pipeline status stay.
    *
    * <p>Operation {@code creator_lists.members.remove}; audience business; scopes creators:write.
-   * Flags: mutates, idempotent, destructive.
+   * Flags: mutates, idempotent, destructive, dryRun.
    */
   public CreatorListsMembersRemoveResult remove(String id, String creatorId) {
     return remove(id, creatorId, null);
@@ -64,7 +64,7 @@ public final class CreatorListsMembersResource {
    * <p>Takes the creator off the list. Their notes and pipeline status stay.
    *
    * <p>Operation {@code creator_lists.members.remove}; audience business; scopes creators:write.
-   * Flags: mutates, idempotent, destructive.
+   * Flags: mutates, idempotent, destructive, dryRun.
    */
   public CreatorListsMembersRemoveResult remove(String id, String creatorId, RequestOptions options) {
     return transport.execute(Operations.CREATOR_LISTS_MEMBERS_REMOVE, List.of(id, creatorId), null, options);

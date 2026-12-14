@@ -13,14 +13,16 @@ import java.util.Map;
  * @param id Format: uuid.
  * @param campaignId Format: uuid.
  * @param creatorId Format: uuid.
- * @param status One of: invited, applied, pending_approval, approved, active, suspended, rejected, completed, withdrawn.
+ * @param status One of: invited, applied, pending_approval, waitlisted, approved, active, suspended, rejected, completed, withdrawn.
  * @param applicationNote May be null.
  * @param invitationId Format: uuid. May be null.
+ * @param source May be null.
  * @param compensationOverride Per-creator compensation terms that replace the campaign's, or null May be null.
  * @param referralParticipantId May be null.
  * @param referralCode May be null.
  * @param referralUrl May be null.
  * @param acceptedAt Format: date-time. May be null.
+ * @param waitlistedAt Format: date-time. May be null.
  * @param createdAt Format: date-time.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -32,13 +34,16 @@ public record Participation(
     @JsonProperty("applicationNote") String applicationNote,
     @JsonProperty("applicationAnswers") List<Participation.ApplicationAnswer> applicationAnswers,
     @JsonProperty("tags") List<String> tags,
+    @JsonProperty("shortlisted") Boolean shortlisted,
     @JsonProperty("invitationId") String invitationId,
     @JsonProperty("socialAccountIds") List<String> socialAccountIds,
+    @JsonProperty("source") String source,
     @JsonProperty("compensationOverride") Map<String, JsonNode> compensationOverride,
     @JsonProperty("referralParticipantId") String referralParticipantId,
     @JsonProperty("referralCode") String referralCode,
     @JsonProperty("referralUrl") String referralUrl,
     @JsonProperty("acceptedAt") String acceptedAt,
+    @JsonProperty("waitlistedAt") String waitlistedAt,
     @JsonProperty("createdAt") String createdAt) {
   @JsonInclude(JsonInclude.Include.NON_NULL)
   public record ApplicationAnswer(

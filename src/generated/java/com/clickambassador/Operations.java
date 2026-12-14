@@ -9,7 +9,9 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import com.clickambassador.models.AccountOrganization;
+import com.clickambassador.models.AdCodeBoard;
 import com.clickambassador.models.AnalyticsOrganizationGetResult;
+import com.clickambassador.models.AngleTotals;
 import com.clickambassador.models.ApiToken;
 import com.clickambassador.models.Asset;
 import com.clickambassador.models.AssetUpload;
@@ -20,15 +22,23 @@ import com.clickambassador.models.BrandsDeleteResult;
 import com.clickambassador.models.Campaign;
 import com.clickambassador.models.CampaignBudget;
 import com.clickambassador.models.CampaignDefaults;
+import com.clickambassador.models.CampaignDiff;
+import com.clickambassador.models.CampaignFunnel;
 import com.clickambassador.models.CampaignListing;
+import com.clickambassador.models.CampaignReportRow;
 import com.clickambassador.models.CampaignSummary;
+import com.clickambassador.models.CampaignTermsVersion;
+import com.clickambassador.models.CampaignsBudgetLowerResult;
+import com.clickambassador.models.CampaignsCancelResult;
 import com.clickambassador.models.CampaignsCompensationDescribeResult;
 import com.clickambassador.models.CampaignsConversionSecretRotateResult;
 import com.clickambassador.models.CampaignsFundResult;
 import com.clickambassador.models.CampaignsGetResult;
 import com.clickambassador.models.CampaignsProgramImportPartnersResponse;
 import com.clickambassador.models.CampaignsProgramReconcileResult;
+import com.clickambassador.models.CampaignsReferralLinkResult;
 import com.clickambassador.models.CampaignsRefundResult;
+import com.clickambassador.models.ClipFunnel;
 import com.clickambassador.models.ContentDraft;
 import com.clickambassador.models.Conversation;
 import com.clickambassador.models.ConversationsBlockResult;
@@ -52,6 +62,7 @@ import com.clickambassador.models.CreatorConversationsReportResult;
 import com.clickambassador.models.CreatorCreatedReview;
 import com.clickambassador.models.CreatorDispute;
 import com.clickambassador.models.CreatorDraft;
+import com.clickambassador.models.CreatorField;
 import com.clickambassador.models.CreatorInvitationPreview;
 import com.clickambassador.models.CreatorLedgerEntry;
 import com.clickambassador.models.CreatorList;
@@ -82,6 +93,7 @@ import com.clickambassador.models.CreatorRecommendedCampaign;
 import com.clickambassador.models.CreatorRecord;
 import com.clickambassador.models.CreatorReferralLink;
 import com.clickambassador.models.CreatorReferralLinkDetail;
+import com.clickambassador.models.CreatorReferrals;
 import com.clickambassador.models.CreatorRelationship;
 import com.clickambassador.models.CreatorReviewable;
 import com.clickambassador.models.CreatorReviewsListResult;
@@ -91,17 +103,26 @@ import com.clickambassador.models.CreatorSavedSearch;
 import com.clickambassador.models.CreatorSearchResult;
 import com.clickambassador.models.CreatorSentMessage;
 import com.clickambassador.models.CreatorSocialAccount;
+import com.clickambassador.models.CreatorTask;
+import com.clickambassador.models.CreatorTaskWithCreator;
+import com.clickambassador.models.CreatorTasksDeleteResult;
 import com.clickambassador.models.CreatorTrustProfile;
 import com.clickambassador.models.CreatorUpload;
+import com.clickambassador.models.CreatorsExportResult;
+import com.clickambassador.models.CreatorsImportResult;
 import com.clickambassador.models.CreatorsSaveResult;
 import com.clickambassador.models.CreatorsSavedListResult;
+import com.clickambassador.models.CreatorsSimilarResult;
+import com.clickambassador.models.DatasetExport;
 import com.clickambassador.models.Dispute;
 import com.clickambassador.models.DraftsBulkReviewResult;
 import com.clickambassador.models.EarningsListResponse;
+import com.clickambassador.models.ExportResult;
 import com.clickambassador.models.FavoritesAddResult;
 import com.clickambassador.models.FavoritesListResult;
 import com.clickambassador.models.FavoritesRemoveResult;
 import com.clickambassador.models.Invitation;
+import com.clickambassador.models.InvitationSendStats;
 import com.clickambassador.models.InvitationsCreateResponse;
 import com.clickambassador.models.Invoices;
 import com.clickambassador.models.Me;
@@ -118,8 +139,11 @@ import com.clickambassador.models.OrdersPlaceResult;
 import com.clickambassador.models.Organization;
 import com.clickambassador.models.OrganizationAiKeyRemoveResult;
 import com.clickambassador.models.OrganizationAiKeySetResult;
+import com.clickambassador.models.OrganizationVerification;
 import com.clickambassador.models.Package;
 import com.clickambassador.models.PackagesDeleteResult;
+import com.clickambassador.models.PageAnalytics;
+import com.clickambassador.models.PageSource;
 import com.clickambassador.models.Participation;
 import com.clickambassador.models.ParticipationsActivityBonusPayResult;
 import com.clickambassador.models.ParticipationsListResult;
@@ -139,8 +163,13 @@ import com.clickambassador.models.PublicLevelsListResult;
 import com.clickambassador.models.PublicPackage;
 import com.clickambassador.models.PublicationDetail;
 import com.clickambassador.models.PublicationWithCreator;
+import com.clickambassador.models.PublicationsAdCodeMarkUsedResult;
 import com.clickambassador.models.PublicationsMetricsRecordResult;
 import com.clickambassador.models.PublicationsReviewResult;
+import com.clickambassador.models.PublicationsViewsApproveResult;
+import com.clickambassador.models.RateCard;
+import com.clickambassador.models.ReportingSettings;
+import com.clickambassador.models.ReportsDigestTestResult;
 import com.clickambassador.models.Review;
 import com.clickambassador.models.ReviewsListResult;
 import com.clickambassador.models.ReviewsReportResult;
@@ -151,6 +180,8 @@ import com.clickambassador.models.SavedReply;
 import com.clickambassador.models.SavedSearch;
 import com.clickambassador.models.SavedSearchesDeleteResult;
 import com.clickambassador.models.SocialAccountsConnectStartResult;
+import com.clickambassador.models.SocialAccountsMessageCodeConfirmResult;
+import com.clickambassador.models.SocialAccountsMessageCodeSendResult;
 import com.clickambassador.models.SocialAccountsRemoveResult;
 import com.clickambassador.models.SocialAccountsVerificationCheckResult;
 import com.clickambassador.models.SocialAccountsVerificationStartResult;
@@ -158,6 +189,7 @@ import com.clickambassador.models.TaxFormSubmitResult;
 import com.clickambassador.models.TestCreator;
 import com.clickambassador.models.Thread;
 import com.clickambassador.models.TokensCreateResult;
+import com.clickambassador.models.VerificationRecord;
 import com.clickambassador.models.WebhookDelivery;
 import com.clickambassador.models.WebhookWithSecret;
 import com.clickambassador.models.WebhooksDeleteResult;
@@ -215,7 +247,11 @@ public final class Operations {
 
   /** Update a draft, paused or budget-exhausted campaign. */
   public static final Operation<Campaign> CAMPAIGNS_UPDATE =
-      new Operation<>("campaigns.update", "PATCH", "/api/v1/campaigns/{id}", new TypeReference<Campaign>() {}, true, true, true, false, false, false, false, true, false, "business", List.of("campaigns:write"), List.of("id"), List.of(), null);
+      new Operation<>("campaigns.update", "PATCH", "/api/v1/campaigns/{id}", new TypeReference<Campaign>() {}, true, true, true, false, false, true, false, true, false, "business", List.of("campaigns:write"), List.of("id"), List.of(), null);
+
+  /** Compare a campaign document with the live campaign, changing nothing. */
+  public static final Operation<CampaignDiff> CAMPAIGNS_DIFF =
+      new Operation<>("campaigns.diff", "POST", "/api/v1/campaigns/{id}/diff", new TypeReference<CampaignDiff>() {}, true, true, true, false, false, true, false, true, false, "business", List.of("campaigns:read"), List.of("id"), List.of(), null);
 
   /** Publish a draft campaign. */
   public static final Operation<Campaign> CAMPAIGNS_PUBLISH =
@@ -223,7 +259,7 @@ public final class Operations {
 
   /** Pause a running campaign. */
   public static final Operation<Campaign> CAMPAIGNS_PAUSE =
-      new Operation<>("campaigns.pause", "POST", "/api/v1/campaigns/{id}/pause", new TypeReference<Campaign>() {}, true, true, false, false, false, false, false, false, false, "business", List.of("campaigns:write"), List.of("id"), List.of(), null);
+      new Operation<>("campaigns.pause", "POST", "/api/v1/campaigns/{id}/pause", new TypeReference<Campaign>() {}, true, true, false, false, false, true, false, false, false, "business", List.of("campaigns:write"), List.of("id"), List.of(), null);
 
   /** How an ambassador campaign's referral program is connected. */
   public static final Operation<ProgramConnection> CAMPAIGNS_PROGRAM_GET =
@@ -237,21 +273,37 @@ public final class Operations {
   public static final Operation<ProgramCheck> CAMPAIGNS_PROGRAM_CHECK =
       new Operation<>("campaigns.program.check", "GET", "/api/v1/campaigns/{id}/program/check", new TypeReference<ProgramCheck>() {}, true, false, true, false, false, false, false, false, false, "business", List.of("campaigns:read"), List.of("id"), List.of(), null);
 
+  /** Change the rates and caps of a published clipping campaign. */
+  public static final Operation<CampaignTermsVersion> CAMPAIGNS_TERMS_UPDATE =
+      new Operation<>("campaigns.terms.update", "POST", "/api/v1/campaigns/{id}/terms", new TypeReference<CampaignTermsVersion>() {}, true, true, false, false, false, true, false, true, false, "business", List.of("campaigns:write"), List.of("id"), List.of(), null);
+
+  /** Every version of a campaign's money terms. */
+  public static final Operation<List<CampaignTermsVersion>> CAMPAIGNS_TERMS_LIST =
+      new Operation<>("campaigns.terms.list", "GET", "/api/v1/campaigns/{id}/terms", new TypeReference<List<CampaignTermsVersion>>() {}, true, false, true, false, false, false, false, false, false, "business", List.of("campaigns:read"), List.of("id"), List.of(), null);
+
+  /** Merge a running clipping campaign and a referral program into one deal. */
+  public static final Operation<CampaignsReferralLinkResult> CAMPAIGNS_REFERRAL_LINK =
+      new Operation<>("campaigns.referral.link", "POST", "/api/v1/campaigns/{id}/referral", new TypeReference<CampaignsReferralLinkResult>() {}, true, true, true, false, false, true, false, true, false, "business", List.of("campaigns:write"), List.of("id"), List.of(), null);
+
   /** Resume a paused campaign. */
   public static final Operation<Campaign> CAMPAIGNS_RESUME =
-      new Operation<>("campaigns.resume", "POST", "/api/v1/campaigns/{id}/resume", new TypeReference<Campaign>() {}, true, true, false, false, false, false, false, false, false, "business", List.of("campaigns:write"), List.of("id"), List.of(), null);
+      new Operation<>("campaigns.resume", "POST", "/api/v1/campaigns/{id}/resume", new TypeReference<Campaign>() {}, true, true, false, false, false, true, false, false, false, "business", List.of("campaigns:write"), List.of("id"), List.of(), null);
 
   /** Complete a campaign. */
   public static final Operation<Campaign> CAMPAIGNS_COMPLETE =
-      new Operation<>("campaigns.complete", "POST", "/api/v1/campaigns/{id}/complete", new TypeReference<Campaign>() {}, true, true, true, true, false, false, false, false, false, "business", List.of("campaigns:write"), List.of("id"), List.of(), null);
+      new Operation<>("campaigns.complete", "POST", "/api/v1/campaigns/{id}/complete", new TypeReference<Campaign>() {}, true, true, true, true, false, true, false, false, false, "business", List.of("campaigns:write"), List.of("id"), List.of(), null);
 
-  /** Cancel a campaign. */
-  public static final Operation<Campaign> CAMPAIGNS_CANCEL =
-      new Operation<>("campaigns.cancel", "POST", "/api/v1/campaigns/{id}/cancel", new TypeReference<Campaign>() {}, true, true, true, true, false, false, false, false, false, "business", List.of("campaigns:write"), List.of("id"), List.of(), null);
+  /** Cancel a campaign, optionally refunding its unspent budget at once. */
+  public static final Operation<CampaignsCancelResult> CAMPAIGNS_CANCEL =
+      new Operation<>("campaigns.cancel", "POST", "/api/v1/campaigns/{id}/cancel", new TypeReference<CampaignsCancelResult>() {}, true, true, true, true, false, true, false, true, false, "business", List.of("campaigns:write"), List.of("id"), List.of(), null);
+
+  /** Copy a campaign into a new draft. */
+  public static final Operation<Campaign> CAMPAIGNS_CLONE =
+      new Operation<>("campaigns.clone", "POST", "/api/v1/campaigns/{id}/clone", new TypeReference<Campaign>() {}, true, true, false, false, false, true, false, true, false, "business", List.of("campaigns:write"), List.of("id"), List.of(), null);
 
   /** Archive a finished campaign. */
   public static final Operation<Campaign> CAMPAIGNS_ARCHIVE =
-      new Operation<>("campaigns.archive", "POST", "/api/v1/campaigns/{id}/archive", new TypeReference<Campaign>() {}, true, true, false, false, false, false, false, false, false, "business", List.of("campaigns:write"), List.of("id"), List.of(), null);
+      new Operation<>("campaigns.archive", "POST", "/api/v1/campaigns/{id}/archive", new TypeReference<Campaign>() {}, true, true, false, false, false, true, false, false, false, "business", List.of("campaigns:write"), List.of("id"), List.of(), null);
 
   /** A campaign's listing: cover, gallery, highlights, perks, FAQ, application questions, welcome message. */
   public static final Operation<CampaignListing> CAMPAIGNS_LISTING_GET =
@@ -259,7 +311,7 @@ public final class Operations {
 
   /** Replace a campaign's listing. */
   public static final Operation<CampaignListing> CAMPAIGNS_LISTING_UPDATE =
-      new Operation<>("campaigns.listing.update", "PUT", "/api/v1/campaigns/{id}/listing", new TypeReference<CampaignListing>() {}, true, true, true, false, false, false, false, true, false, "business", List.of("campaigns:write"), List.of("id"), List.of(), null);
+      new Operation<>("campaigns.listing.update", "PUT", "/api/v1/campaigns/{id}/listing", new TypeReference<CampaignListing>() {}, true, true, true, false, false, true, false, true, false, "business", List.of("campaigns:write"), List.of("id"), List.of(), null);
 
   /** An ambassador campaign's commission terms in the words creators read. */
   public static final Operation<CampaignsCompensationDescribeResult> CAMPAIGNS_COMPENSATION_DESCRIBE =
@@ -279,39 +331,55 @@ public final class Operations {
 
   /** List a campaign's participants and applications. */
   public static final Operation<Page<ParticipationsListResult>> PARTICIPATIONS_LIST =
-      new Operation<>("participations.list", "GET", "/api/v1/participations", new TypeReference<Page<ParticipationsListResult>>() {}, false, false, true, false, false, false, false, false, false, "business", List.of("participations:read"), List.of(), List.of("limit", "offset", "campaignId", "status"), "offset");
+      new Operation<>("participations.list", "GET", "/api/v1/participations", new TypeReference<Page<ParticipationsListResult>>() {}, false, false, true, false, false, false, false, false, false, "business", List.of("participations:read"), List.of(), List.of("limit", "offset", "campaignId", "status", "shortlisted", "sort"), "offset");
 
   /** Approve an application. */
   public static final Operation<Participation> PARTICIPATIONS_APPROVE =
-      new Operation<>("participations.approve", "POST", "/api/v1/participations/{id}/approve", new TypeReference<Participation>() {}, true, true, true, false, false, false, false, false, false, "business", List.of("participations:write"), List.of("id"), List.of(), null);
+      new Operation<>("participations.approve", "POST", "/api/v1/participations/{id}/approve", new TypeReference<Participation>() {}, true, true, true, false, false, true, false, true, false, "business", List.of("participations:write"), List.of("id"), List.of(), null);
 
   /** Reject an application. */
   public static final Operation<Participation> PARTICIPATIONS_REJECT =
-      new Operation<>("participations.reject", "POST", "/api/v1/participations/{id}/reject", new TypeReference<Participation>() {}, true, true, true, false, false, false, false, true, false, "business", List.of("participations:write"), List.of("id"), List.of(), null);
+      new Operation<>("participations.reject", "POST", "/api/v1/participations/{id}/reject", new TypeReference<Participation>() {}, true, true, true, false, false, true, false, true, false, "business", List.of("participations:write"), List.of("id"), List.of(), null);
 
   /** Suspend a participant. */
   public static final Operation<Participation> PARTICIPATIONS_SUSPEND =
-      new Operation<>("participations.suspend", "POST", "/api/v1/participations/{id}/suspend", new TypeReference<Participation>() {}, true, true, true, false, false, false, false, true, false, "business", List.of("participations:write"), List.of("id"), List.of(), null);
+      new Operation<>("participations.suspend", "POST", "/api/v1/participations/{id}/suspend", new TypeReference<Participation>() {}, true, true, true, false, false, true, false, true, false, "business", List.of("participations:write"), List.of("id"), List.of(), null);
 
   /** Reinstate a suspended participant. */
   public static final Operation<Participation> PARTICIPATIONS_REINSTATE =
-      new Operation<>("participations.reinstate", "POST", "/api/v1/participations/{id}/reinstate", new TypeReference<Participation>() {}, true, true, true, false, false, false, false, false, false, "business", List.of("participations:write"), List.of("id"), List.of(), null);
+      new Operation<>("participations.reinstate", "POST", "/api/v1/participations/{id}/reinstate", new TypeReference<Participation>() {}, true, true, true, false, false, true, false, false, false, "business", List.of("participations:write"), List.of("id"), List.of(), null);
 
   /** Mark a creator's participation as completed. */
   public static final Operation<Participation> PARTICIPATIONS_COMPLETE =
-      new Operation<>("participations.complete", "POST", "/api/v1/participations/{id}/complete", new TypeReference<Participation>() {}, true, true, true, false, false, false, false, false, false, "business", List.of("participations:write"), List.of("id"), List.of(), null);
+      new Operation<>("participations.complete", "POST", "/api/v1/participations/{id}/complete", new TypeReference<Participation>() {}, true, true, true, false, false, true, false, false, false, "business", List.of("participations:write"), List.of("id"), List.of(), null);
+
+  /** Shortlist an application, or take it off the shortlist. */
+  public static final Operation<Participation> PARTICIPATIONS_SHORTLIST_SET =
+      new Operation<>("participations.shortlist.set", "PUT", "/api/v1/participations/{id}/shortlist", new TypeReference<Participation>() {}, true, true, true, false, false, true, false, true, false, "business", List.of("participations:write"), List.of("id"), List.of(), null);
 
   /** Replace a participant's tags. */
   public static final Operation<Participation> PARTICIPATIONS_TAGS_SET =
-      new Operation<>("participations.tags.set", "PUT", "/api/v1/participations/{id}/tags", new TypeReference<Participation>() {}, true, true, true, false, false, false, false, true, false, "business", List.of("participations:write"), List.of("id"), List.of(), null);
+      new Operation<>("participations.tags.set", "PUT", "/api/v1/participations/{id}/tags", new TypeReference<Participation>() {}, true, true, true, false, false, true, false, true, false, "business", List.of("participations:write"), List.of("id"), List.of(), null);
 
   /** Agree different pay with one creator, or put them back on the campaign's terms. */
   public static final Operation<Participation> PARTICIPATIONS_TERMS_SET =
-      new Operation<>("participations.terms.set", "PUT", "/api/v1/participations/{id}/terms", new TypeReference<Participation>() {}, true, true, true, false, true, false, false, true, false, "business", List.of("participations:write", "money:write"), List.of("id"), List.of(), null);
+      new Operation<>("participations.terms.set", "PUT", "/api/v1/participations/{id}/terms", new TypeReference<Participation>() {}, true, true, true, false, true, true, false, true, false, "business", List.of("participations:write", "money:write"), List.of("id"), List.of(), null);
 
   /** Pay a hybrid campaign's fixed activity amount to a creator. */
   public static final Operation<ParticipationsActivityBonusPayResult> PARTICIPATIONS_ACTIVITY_BONUS_PAY =
       new Operation<>("participations.activity_bonus.pay", "POST", "/api/v1/participations/{id}/activity-bonus", new TypeReference<ParticipationsActivityBonusPayResult>() {}, true, true, true, false, true, false, false, false, false, "business", List.of("participations:write", "money:write"), List.of("id"), List.of(), null);
+
+  /** The organization's saved rate cards. */
+  public static final Operation<List<RateCard>> RATE_CARDS_LIST =
+      new Operation<>("rate_cards.list", "GET", "/api/v1/rate-cards", new TypeReference<List<RateCard>>() {}, true, false, true, false, false, false, false, false, false, "business", List.of("organization:read"), List.of(), List.of(), null);
+
+  /** Add or replace a saved rate card. */
+  public static final Operation<List<RateCard>> RATE_CARDS_SAVE =
+      new Operation<>("rate_cards.save", "PUT", "/api/v1/rate-cards/{rateCardId}", new TypeReference<List<RateCard>>() {}, true, true, true, false, false, true, false, true, false, "business", List.of("organization:write"), List.of("rateCardId"), List.of(), null);
+
+  /** Delete a saved rate card. */
+  public static final Operation<List<RateCard>> RATE_CARDS_DELETE =
+      new Operation<>("rate_cards.delete", "DELETE", "/api/v1/rate-cards/{rateCardId}", new TypeReference<List<RateCard>>() {}, true, true, true, true, false, true, false, false, false, "business", List.of("organization:write"), List.of("rateCardId"), List.of(), null);
 
   /** List a campaign's invitations. */
   public static final Operation<Page<Invitation>> INVITATIONS_LIST =
@@ -319,15 +387,19 @@ public final class Operations {
 
   /** Invite creators, an email address, or create an open link. */
   public static final Operation<InvitationsCreateResponse> INVITATIONS_CREATE =
-      new Operation<>("invitations.create", "POST", "/api/v1/invitations", new TypeReference<InvitationsCreateResponse>() {}, false, true, false, false, false, false, false, true, false, "business", List.of("invitations:write"), List.of(), List.of(), null);
+      new Operation<>("invitations.create", "POST", "/api/v1/invitations", new TypeReference<InvitationsCreateResponse>() {}, false, true, false, false, false, true, false, true, false, "business", List.of("invitations:write"), List.of(), List.of(), null);
 
   /** Revoke an invitation. */
   public static final Operation<Invitation> INVITATIONS_REVOKE =
-      new Operation<>("invitations.revoke", "DELETE", "/api/v1/invitations/{id}", new TypeReference<Invitation>() {}, true, true, true, true, false, false, false, false, false, "business", List.of("invitations:write"), List.of("id"), List.of(), null);
+      new Operation<>("invitations.revoke", "DELETE", "/api/v1/invitations/{id}", new TypeReference<Invitation>() {}, true, true, true, true, false, true, false, false, false, "business", List.of("invitations:write"), List.of("id"), List.of(), null);
 
   /** Send an invitation again. */
   public static final Operation<Invitation> INVITATIONS_RESEND =
-      new Operation<>("invitations.resend", "POST", "/api/v1/invitations/{id}/resend", new TypeReference<Invitation>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("invitations:write"), List.of("id"), List.of(), null);
+      new Operation<>("invitations.resend", "POST", "/api/v1/invitations/{id}/resend", new TypeReference<Invitation>() {}, true, true, false, false, false, true, false, true, false, "business", List.of("invitations:write"), List.of("id"), List.of(), null);
+
+  /** Counts per send, per variant and per step of a campaign's invitations. */
+  public static final Operation<List<InvitationSendStats>> INVITATIONS_STATS =
+      new Operation<>("invitations.stats", "GET", "/api/v1/invitations/stats", new TypeReference<List<InvitationSendStats>>() {}, true, false, true, false, false, false, false, false, false, "business", List.of("invitations:read"), List.of(), List.of("campaignId"), null);
 
   /** The drafts creators sent for review before posting. */
   public static final Operation<Page<ContentDraft>> DRAFTS_LIST =
@@ -339,35 +411,51 @@ public final class Operations {
 
   /** Approve a draft for posting. */
   public static final Operation<ContentDraft> DRAFTS_APPROVE =
-      new Operation<>("drafts.approve", "POST", "/api/v1/drafts/{id}/approve", new TypeReference<ContentDraft>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("publications:write"), List.of("id"), List.of(), null);
+      new Operation<>("drafts.approve", "POST", "/api/v1/drafts/{id}/approve", new TypeReference<ContentDraft>() {}, true, true, false, false, false, true, false, true, false, "business", List.of("publications:write"), List.of("id"), List.of(), null);
 
   /** Ask the creator to change a draft. */
   public static final Operation<ContentDraft> DRAFTS_REQUEST_CHANGES =
-      new Operation<>("drafts.request_changes", "POST", "/api/v1/drafts/{id}/request-changes", new TypeReference<ContentDraft>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("publications:write"), List.of("id"), List.of(), null);
+      new Operation<>("drafts.request_changes", "POST", "/api/v1/drafts/{id}/request-changes", new TypeReference<ContentDraft>() {}, true, true, false, false, false, true, false, true, false, "business", List.of("publications:write"), List.of("id"), List.of(), null);
 
   /** Reject a draft. */
   public static final Operation<ContentDraft> DRAFTS_REJECT =
-      new Operation<>("drafts.reject", "POST", "/api/v1/drafts/{id}/reject", new TypeReference<ContentDraft>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("publications:write"), List.of("id"), List.of(), null);
+      new Operation<>("drafts.reject", "POST", "/api/v1/drafts/{id}/reject", new TypeReference<ContentDraft>() {}, true, true, false, false, false, true, false, true, false, "business", List.of("publications:write"), List.of("id"), List.of(), null);
 
   /** Give several drafts the same answer. */
   public static final Operation<DraftsBulkReviewResult> DRAFTS_BULK_REVIEW =
-      new Operation<>("drafts.bulk_review", "POST", "/api/v1/drafts/bulk-review", new TypeReference<DraftsBulkReviewResult>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("publications:write"), List.of(), List.of(), null);
+      new Operation<>("drafts.bulk_review", "POST", "/api/v1/drafts/bulk-review", new TypeReference<DraftsBulkReviewResult>() {}, true, true, false, false, false, true, false, true, false, "business", List.of("publications:write"), List.of(), List.of(), null);
 
   /** List the clips creators posted: one campaign's, or the organization's whole library. */
   public static final Operation<Page<PublicationWithCreator>> PUBLICATIONS_LIST =
       new Operation<>("publications.list", "GET", "/api/v1/publications", new TypeReference<Page<PublicationWithCreator>>() {}, false, false, true, false, false, false, false, false, false, "business", List.of("publications:read"), List.of(), List.of("limit", "offset", "campaignId", "status", "platform", "creatorId", "angle", "minViews", "sort"), "offset");
 
+  /** A campaign's verified clips totalled by angle. */
+  public static final Operation<List<AngleTotals>> PUBLICATIONS_BY_ANGLE =
+      new Operation<>("publications.by_angle", "GET", "/api/v1/publications/by-angle", new TypeReference<List<AngleTotals>>() {}, true, false, true, false, false, false, false, false, false, "business", List.of("publications:read"), List.of(), List.of("campaignId"), null);
+
+  /** The status board of ad codes. */
+  public static final Operation<AdCodeBoard> PUBLICATIONS_AD_CODES_LIST =
+      new Operation<>("publications.ad_codes.list", "GET", "/api/v1/publications/ad-codes", new TypeReference<AdCodeBoard>() {}, true, false, true, false, false, false, false, false, false, "business", List.of("publications:read"), List.of(), List.of("campaignId"), null);
+
+  /** Mark a clip's ad code as used, or take the mark back. */
+  public static final Operation<PublicationsAdCodeMarkUsedResult> PUBLICATIONS_AD_CODE_MARK_USED =
+      new Operation<>("publications.ad_code.mark_used", "PUT", "/api/v1/publications/{id}/ad-code/used", new TypeReference<PublicationsAdCodeMarkUsedResult>() {}, true, true, true, false, false, true, false, true, false, "business", List.of("publications:write"), List.of("id"), List.of(), null);
+
   /** Approve, reject, flag or send back a publication. */
   public static final Operation<PublicationsReviewResult> PUBLICATIONS_REVIEW =
-      new Operation<>("publications.review", "POST", "/api/v1/publications/{id}/review", new TypeReference<PublicationsReviewResult>() {}, true, true, false, false, true, false, false, true, false, "business", List.of("publications:write", "money:write"), List.of("id"), List.of(), null);
+      new Operation<>("publications.review", "POST", "/api/v1/publications/{id}/review", new TypeReference<PublicationsReviewResult>() {}, true, true, false, false, true, true, false, true, false, "business", List.of("publications:write", "money:write"), List.of("id"), List.of(), null);
 
   /** One publication with its view history. */
   public static final Operation<PublicationDetail> PUBLICATIONS_GET =
       new Operation<>("publications.get", "GET", "/api/v1/publications/{id}", new TypeReference<PublicationDetail>() {}, true, false, true, false, false, false, false, false, false, "business", List.of("publications:read"), List.of("id"), List.of(), null);
 
+  /** Approve a clip's views so they earn. */
+  public static final Operation<PublicationsViewsApproveResult> PUBLICATIONS_VIEWS_APPROVE =
+      new Operation<>("publications.views.approve", "POST", "/api/v1/publications/{id}/views/approve", new TypeReference<PublicationsViewsApproveResult>() {}, true, true, false, false, true, true, false, true, false, "business", List.of("publications:write", "money:write"), List.of("id"), List.of(), null);
+
   /** Record a publication's view count by hand. */
   public static final Operation<PublicationsMetricsRecordResult> PUBLICATIONS_METRICS_RECORD =
-      new Operation<>("publications.metrics.record", "POST", "/api/v1/publications/{id}/metrics", new TypeReference<PublicationsMetricsRecordResult>() {}, true, true, false, false, true, false, false, true, false, "business", List.of("publications:write", "money:write"), List.of("id"), List.of(), null);
+      new Operation<>("publications.metrics.record", "POST", "/api/v1/publications/{id}/metrics", new TypeReference<PublicationsMetricsRecordResult>() {}, true, true, false, false, true, true, false, true, false, "business", List.of("publications:write", "money:write"), List.of("id"), List.of(), null);
 
   /** Referral results of an ambassador campaign, per ambassador. */
   public static final Operation<ConversionsListResponse> CONVERSIONS_LIST =
@@ -397,6 +485,10 @@ public final class Operations {
   public static final Operation<CampaignsFundResult> CAMPAIGNS_FUND =
       new Operation<>("campaigns.fund", "POST", "/api/v1/campaigns/{id}/fund", new TypeReference<CampaignsFundResult>() {}, true, true, false, false, true, true, false, true, false, "business", List.of("finance:write", "money:write"), List.of("id"), List.of(), null);
 
+  /** Take unspent money out of a running campaign's budget. */
+  public static final Operation<CampaignsBudgetLowerResult> CAMPAIGNS_BUDGET_LOWER =
+      new Operation<>("campaigns.budget.lower", "POST", "/api/v1/campaigns/{id}/budget/lower", new TypeReference<CampaignsBudgetLowerResult>() {}, true, true, false, false, true, true, false, true, false, "business", List.of("finance:write", "money:write"), List.of("id"), List.of(), null);
+
   /** Return a finished campaign's unspent budget to the business. */
   public static final Operation<CampaignsRefundResult> CAMPAIGNS_REFUND =
       new Operation<>("campaigns.refund", "POST", "/api/v1/campaigns/{id}/refund", new TypeReference<CampaignsRefundResult>() {}, true, true, false, false, true, false, false, false, false, "business", List.of("finance:write", "money:write"), List.of("id"), List.of(), null);
@@ -411,11 +503,19 @@ public final class Operations {
 
   /** Dispute a publication or a conversion. */
   public static final Operation<Dispute> DISPUTES_OPEN =
-      new Operation<>("disputes.open", "POST", "/api/v1/disputes", new TypeReference<Dispute>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("finance:write"), List.of(), List.of(), null);
+      new Operation<>("disputes.open", "POST", "/api/v1/disputes", new TypeReference<Dispute>() {}, true, true, false, false, false, true, false, true, false, "business", List.of("finance:write"), List.of(), List.of(), null);
 
   /** One dispute. */
   public static final Operation<Dispute> DISPUTES_GET =
       new Operation<>("disputes.get", "GET", "/api/v1/disputes/{id}", new TypeReference<Dispute>() {}, true, false, true, false, false, false, false, false, false, "business", List.of("finance:read"), List.of("id"), List.of(), null);
+
+  /** Funnel per creator, angle and platform, with CAC and ROAS. */
+  public static final Operation<CampaignFunnel> ANALYTICS_CAMPAIGN_FUNNEL_GET =
+      new Operation<>("analytics.campaign.funnel.get", "GET", "/api/v1/analytics/campaigns/{id}/funnel", new TypeReference<CampaignFunnel>() {}, true, false, true, false, false, false, false, false, false, "business", List.of("analytics:read"), List.of("id"), List.of(), null);
+
+  /** Funnel per clip. */
+  public static final Operation<ClipFunnel> ANALYTICS_CAMPAIGN_CLIPS_GET =
+      new Operation<>("analytics.campaign.clips.get", "GET", "/api/v1/analytics/campaigns/{id}/clips", new TypeReference<ClipFunnel>() {}, true, false, true, false, false, false, false, false, false, "business", List.of("analytics:read"), List.of("id"), List.of(), null);
 
   /** Campaign analytics. */
   public static final Operation<JsonNode> ANALYTICS_CAMPAIGN_GET =
@@ -425,9 +525,45 @@ public final class Operations {
   public static final Operation<AnalyticsOrganizationGetResult> ANALYTICS_ORGANIZATION_GET =
       new Operation<>("analytics.organization.get", "GET", "/api/v1/analytics/organization", new TypeReference<AnalyticsOrganizationGetResult>() {}, true, false, true, false, false, false, false, false, true, "business", List.of("analytics:read"), List.of(), List.of("from", "to", "report"), null);
 
+  /** The campaign report: spend, views, clips, creators and referral totals per campaign. */
+  public static final Operation<List<CampaignReportRow>> REPORTS_CAMPAIGNS_GET =
+      new Operation<>("reports.campaigns.get", "GET", "/api/v1/reports/campaigns", new TypeReference<List<CampaignReportRow>>() {}, true, false, true, false, false, false, false, false, true, "business", List.of("analytics:read"), List.of(), List.of("from", "to"), null);
+
+  /** What the organization has scheduled: weekly report, daily digest, data push. */
+  public static final Operation<ReportingSettings> REPORTS_SETTINGS_GET =
+      new Operation<>("reports.settings.get", "GET", "/api/v1/reports/settings", new TypeReference<ReportingSettings>() {}, true, false, true, false, false, false, false, false, false, "business", List.of("organization:read"), List.of(), List.of(), null);
+
+  /** Schedule the weekly report by email, or switch it off. */
+  public static final Operation<ReportingSettings> REPORTS_SCHEDULE_SET =
+      new Operation<>("reports.schedule.set", "PUT", "/api/v1/reports/schedule", new TypeReference<ReportingSettings>() {}, true, true, true, false, false, true, false, true, false, "business", List.of("organization:write"), List.of(), List.of(), null);
+
+  /** Send a daily digest to Slack or Discord, or switch it off. */
+  public static final Operation<ReportingSettings> REPORTS_DIGEST_SET =
+      new Operation<>("reports.digest.set", "PUT", "/api/v1/reports/digest", new TypeReference<ReportingSettings>() {}, true, true, true, false, false, true, false, true, false, "business", List.of("organization:write"), List.of(), List.of(), null);
+
+  /** Post a test line to the digest's webhook. */
+  public static final Operation<ReportsDigestTestResult> REPORTS_DIGEST_TEST =
+      new Operation<>("reports.digest.test", "POST", "/api/v1/reports/digest/test", new TypeReference<ReportsDigestTestResult>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("organization:write"), List.of(), List.of(), null);
+
+  /** Export one dataset of the organization as CSV. */
+  public static final Operation<DatasetExport> EXPORTS_GET =
+      new Operation<>("exports.get", "GET", "/api/v1/exports/{dataset}", new TypeReference<DatasetExport>() {}, true, false, true, false, false, false, false, false, true, "business", List.of("analytics:read"), List.of("dataset"), List.of(), null);
+
+  /** Export datasets as download links, or push them to the organization's bucket now. */
+  public static final Operation<ExportResult> EXPORTS_CREATE =
+      new Operation<>("exports.create", "POST", "/api/v1/exports", new TypeReference<ExportResult>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("analytics:read"), List.of(), List.of(), null);
+
+  /** Save the organization's own bucket for the weekly data push. */
+  public static final Operation<ReportingSettings> EXPORTS_BUCKET_SET =
+      new Operation<>("exports.bucket.set", "PUT", "/api/v1/exports/bucket", new TypeReference<ReportingSettings>() {}, true, true, true, false, false, true, false, true, false, "business", List.of("organization:write"), List.of(), List.of(), null);
+
+  /** Forget the organization's bucket and stop the weekly push. */
+  public static final Operation<ReportingSettings> EXPORTS_BUCKET_REMOVE =
+      new Operation<>("exports.bucket.remove", "DELETE", "/api/v1/exports/bucket", new TypeReference<ReportingSettings>() {}, true, true, true, true, false, true, false, false, false, "business", List.of("organization:write"), List.of(), List.of(), null);
+
   /** Search creators. */
   public static final Operation<Page<CreatorSearchResult>> CREATORS_SEARCH =
-      new Operation<>("creators.search", "GET", "/api/v1/creators", new TypeReference<Page<CreatorSearchResult>>() {}, false, false, true, false, false, false, false, false, false, "business", List.of("creators:read"), List.of(), List.of("platform", "username", "category", "minFollowers", "maxFollowers", "verifiedFollowersOnly", "country", "audienceCountry", "minAudiencePercent", "language", "verified", "minVerifiedViews", "minCompletedCampaigns", "page", "pageSize"), "page");
+      new Operation<>("creators.search", "GET", "/api/v1/creators", new TypeReference<Page<CreatorSearchResult>>() {}, false, false, true, false, false, false, false, false, false, "business", List.of("creators:read"), List.of(), List.of("platform", "username", "category", "minFollowers", "maxFollowers", "verifiedFollowersOnly", "country", "audienceCountry", "minAudiencePercent", "verifiedAudience", "language", "verified", "minVerifiedViews", "minCompletedCampaigns", "page", "pageSize"), "page");
 
   /** Everything the organization knows about one creator. */
   public static final Operation<CreatorRecord> CREATORS_GET =
@@ -435,15 +571,15 @@ public final class Operations {
 
   /** Edit the organization's private notes about a creator. */
   public static final Operation<CreatorRelationship> CREATORS_NOTES_UPDATE =
-      new Operation<>("creators.notes.update", "PATCH", "/api/v1/creators/{creatorId}", new TypeReference<CreatorRelationship>() {}, true, true, true, false, false, false, false, true, false, "business", List.of("creators:write"), List.of("creatorId"), List.of(), null);
+      new Operation<>("creators.notes.update", "PATCH", "/api/v1/creators/{creatorId}", new TypeReference<CreatorRelationship>() {}, true, true, true, false, false, true, false, true, false, "business", List.of("creators:write"), List.of("creatorId"), List.of(), null);
 
   /** Move a creator to a recruiting pipeline status. */
   public static final Operation<CreatorRelationship> CREATORS_PIPELINE_SET =
-      new Operation<>("creators.pipeline.set", "PUT", "/api/v1/creators/{creatorId}/pipeline", new TypeReference<CreatorRelationship>() {}, true, true, true, false, false, false, false, true, false, "business", List.of("creators:write"), List.of("creatorId"), List.of(), null);
+      new Operation<>("creators.pipeline.set", "PUT", "/api/v1/creators/{creatorId}/pipeline", new TypeReference<CreatorRelationship>() {}, true, true, true, false, false, true, false, true, false, "business", List.of("creators:write"), List.of("creatorId"), List.of(), null);
 
   /** Save a creator for later, or remove them from Saved. */
   public static final Operation<CreatorsSaveResult> CREATORS_SAVE =
-      new Operation<>("creators.save", "PUT", "/api/v1/creators/{creatorId}/saved", new TypeReference<CreatorsSaveResult>() {}, true, true, true, false, false, false, false, true, false, "business", List.of("creators:write"), List.of("creatorId"), List.of(), null);
+      new Operation<>("creators.save", "PUT", "/api/v1/creators/{creatorId}/saved", new TypeReference<CreatorsSaveResult>() {}, true, true, true, false, false, true, false, true, false, "business", List.of("creators:write"), List.of("creatorId"), List.of(), null);
 
   /** The creators the organization saved. */
   public static final Operation<CreatorsSavedListResult> CREATORS_SAVED_LIST =
@@ -459,7 +595,7 @@ public final class Operations {
 
   /** Create a creator list. */
   public static final Operation<CreatorList> CREATOR_LISTS_CREATE =
-      new Operation<>("creator_lists.create", "POST", "/api/v1/creator-lists", new TypeReference<CreatorList>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("creators:write"), List.of(), List.of(), null);
+      new Operation<>("creator_lists.create", "POST", "/api/v1/creator-lists", new TypeReference<CreatorList>() {}, true, true, false, false, false, true, false, true, false, "business", List.of("creators:write"), List.of(), List.of(), null);
 
   /** A creator list with its members. */
   public static final Operation<CreatorListWithMembers> CREATOR_LISTS_GET =
@@ -467,19 +603,19 @@ public final class Operations {
 
   /** Rename a creator list. */
   public static final Operation<CreatorList> CREATOR_LISTS_RENAME =
-      new Operation<>("creator_lists.rename", "PATCH", "/api/v1/creator-lists/{id}", new TypeReference<CreatorList>() {}, true, true, true, false, false, false, false, true, false, "business", List.of("creators:write"), List.of("id"), List.of(), null);
+      new Operation<>("creator_lists.rename", "PATCH", "/api/v1/creator-lists/{id}", new TypeReference<CreatorList>() {}, true, true, true, false, false, true, false, true, false, "business", List.of("creators:write"), List.of("id"), List.of(), null);
 
   /** Delete a creator list. */
   public static final Operation<CreatorListsDeleteResult> CREATOR_LISTS_DELETE =
-      new Operation<>("creator_lists.delete", "DELETE", "/api/v1/creator-lists/{id}", new TypeReference<CreatorListsDeleteResult>() {}, true, true, true, true, false, false, false, false, false, "business", List.of("creators:write"), List.of("id"), List.of(), null);
+      new Operation<>("creator_lists.delete", "DELETE", "/api/v1/creator-lists/{id}", new TypeReference<CreatorListsDeleteResult>() {}, true, true, true, true, false, true, false, false, false, "business", List.of("creators:write"), List.of("id"), List.of(), null);
 
   /** Add a creator to a list. */
   public static final Operation<CreatorListsMembersAddResult> CREATOR_LISTS_MEMBERS_ADD =
-      new Operation<>("creator_lists.members.add", "PUT", "/api/v1/creator-lists/{id}/members/{creatorId}", new TypeReference<CreatorListsMembersAddResult>() {}, true, true, true, false, false, false, false, false, false, "business", List.of("creators:write"), List.of("id", "creatorId"), List.of(), null);
+      new Operation<>("creator_lists.members.add", "PUT", "/api/v1/creator-lists/{id}/members/{creatorId}", new TypeReference<CreatorListsMembersAddResult>() {}, true, true, true, false, false, true, false, false, false, "business", List.of("creators:write"), List.of("id", "creatorId"), List.of(), null);
 
   /** Remove a creator from a list. */
   public static final Operation<CreatorListsMembersRemoveResult> CREATOR_LISTS_MEMBERS_REMOVE =
-      new Operation<>("creator_lists.members.remove", "DELETE", "/api/v1/creator-lists/{id}/members/{creatorId}", new TypeReference<CreatorListsMembersRemoveResult>() {}, true, true, true, true, false, false, false, false, false, "business", List.of("creators:write"), List.of("id", "creatorId"), List.of(), null);
+      new Operation<>("creator_lists.members.remove", "DELETE", "/api/v1/creator-lists/{id}/members/{creatorId}", new TypeReference<CreatorListsMembersRemoveResult>() {}, true, true, true, true, false, true, false, false, false, "business", List.of("creators:write"), List.of("id", "creatorId"), List.of(), null);
 
   /** The token holder's saved creator searches. */
   public static final Operation<List<SavedSearch>> SAVED_SEARCHES_LIST =
@@ -487,15 +623,51 @@ public final class Operations {
 
   /** Save a creator search. */
   public static final Operation<SavedSearch> SAVED_SEARCHES_CREATE =
-      new Operation<>("saved_searches.create", "POST", "/api/v1/saved-searches", new TypeReference<SavedSearch>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("creators:write"), List.of(), List.of(), null);
+      new Operation<>("saved_searches.create", "POST", "/api/v1/saved-searches", new TypeReference<SavedSearch>() {}, true, true, false, false, false, true, false, true, false, "business", List.of("creators:write"), List.of(), List.of(), null);
 
   /** Turn a saved search's notifications on or off. */
   public static final Operation<SavedSearch> SAVED_SEARCHES_UPDATE =
-      new Operation<>("saved_searches.update", "PATCH", "/api/v1/saved-searches/{id}", new TypeReference<SavedSearch>() {}, true, true, true, false, false, false, false, true, false, "business", List.of("creators:write"), List.of("id"), List.of(), null);
+      new Operation<>("saved_searches.update", "PATCH", "/api/v1/saved-searches/{id}", new TypeReference<SavedSearch>() {}, true, true, true, false, false, true, false, true, false, "business", List.of("creators:write"), List.of("id"), List.of(), null);
 
   /** Delete a saved search. */
   public static final Operation<SavedSearchesDeleteResult> SAVED_SEARCHES_DELETE =
-      new Operation<>("saved_searches.delete", "DELETE", "/api/v1/saved-searches/{id}", new TypeReference<SavedSearchesDeleteResult>() {}, true, true, true, true, false, false, false, false, false, "business", List.of("creators:write"), List.of("id"), List.of(), null);
+      new Operation<>("saved_searches.delete", "DELETE", "/api/v1/saved-searches/{id}", new TypeReference<SavedSearchesDeleteResult>() {}, true, true, true, true, false, true, false, false, false, "business", List.of("creators:write"), List.of("id"), List.of(), null);
+
+  /** Creators like &#64;x. */
+  public static final Operation<CreatorsSimilarResult> CREATORS_SIMILAR =
+      new Operation<>("creators.similar", "GET", "/api/v1/similar-creators", new TypeReference<CreatorsSimilarResult>() {}, true, false, true, false, false, false, false, false, false, "business", List.of("creators:read"), List.of(), List.of("creatorId", "handle", "limit"), null);
+
+  /** The organization's custom fields on creators. */
+  public static final Operation<List<CreatorField>> CREATOR_FIELDS_LIST =
+      new Operation<>("creator_fields.list", "GET", "/api/v1/creator-fields", new TypeReference<List<CreatorField>>() {}, true, false, true, false, false, false, false, false, false, "business", List.of("creators:read"), List.of(), List.of(), null);
+
+  /** Replace the organization's custom fields on creators. */
+  public static final Operation<List<CreatorField>> CREATOR_FIELDS_SET =
+      new Operation<>("creator_fields.set", "PUT", "/api/v1/creator-fields", new TypeReference<List<CreatorField>>() {}, true, true, true, true, false, true, false, true, false, "business", List.of("creators:write"), List.of(), List.of(), null);
+
+  /** The organization's tasks about creators. */
+  public static final Operation<List<CreatorTaskWithCreator>> CREATOR_TASKS_LIST =
+      new Operation<>("creator_tasks.list", "GET", "/api/v1/creator-tasks", new TypeReference<List<CreatorTaskWithCreator>>() {}, true, false, true, false, false, false, false, false, false, "business", List.of("creators:read"), List.of(), List.of("creatorId", "open"), null);
+
+  /** Add a task about a creator. */
+  public static final Operation<CreatorTask> CREATOR_TASKS_CREATE =
+      new Operation<>("creator_tasks.create", "POST", "/api/v1/creator-tasks", new TypeReference<CreatorTask>() {}, true, true, false, false, false, true, false, true, false, "business", List.of("creators:write"), List.of(), List.of(), null);
+
+  /** Edit a task, or mark it done. */
+  public static final Operation<CreatorTask> CREATOR_TASKS_UPDATE =
+      new Operation<>("creator_tasks.update", "PATCH", "/api/v1/creator-tasks/{id}", new TypeReference<CreatorTask>() {}, true, true, true, false, false, true, false, true, false, "business", List.of("creators:write"), List.of("id"), List.of(), null);
+
+  /** Delete a task. */
+  public static final Operation<CreatorTasksDeleteResult> CREATOR_TASKS_DELETE =
+      new Operation<>("creator_tasks.delete", "DELETE", "/api/v1/creator-tasks/{id}", new TypeReference<CreatorTasksDeleteResult>() {}, true, true, true, true, false, true, false, false, false, "business", List.of("creators:write"), List.of("id"), List.of(), null);
+
+  /** Export the organization's creator records as CSV. */
+  public static final Operation<CreatorsExportResult> CREATORS_EXPORT =
+      new Operation<>("creators.export", "GET", "/api/v1/creators-export", new TypeReference<CreatorsExportResult>() {}, true, false, true, false, false, false, false, false, false, "business", List.of("creators:read"), List.of(), List.of(), null);
+
+  /** Update the organization's creator records from CSV. */
+  public static final Operation<CreatorsImportResult> CREATORS_IMPORT =
+      new Operation<>("creators.import", "POST", "/api/v1/creators-import", new TypeReference<CreatorsImportResult>() {}, true, true, true, false, false, true, false, true, false, "business", List.of("creators:write"), List.of(), List.of(), null);
 
   /** A campaign's automation rules. */
   public static final Operation<List<AutomationRule>> RULES_LIST =
@@ -503,15 +675,15 @@ public final class Operations {
 
   /** Add an automation rule to a campaign. */
   public static final Operation<AutomationRule> RULES_CREATE =
-      new Operation<>("rules.create", "POST", "/api/v1/rules", new TypeReference<AutomationRule>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("campaigns:write"), List.of(), List.of(), null);
+      new Operation<>("rules.create", "POST", "/api/v1/rules", new TypeReference<AutomationRule>() {}, true, true, false, false, false, true, false, true, false, "business", List.of("campaigns:write"), List.of(), List.of(), null);
 
   /** Switch a rule on or off, or change its settings. */
   public static final Operation<AutomationRule> RULES_UPDATE =
-      new Operation<>("rules.update", "PATCH", "/api/v1/rules/{id}", new TypeReference<AutomationRule>() {}, true, true, true, false, false, false, false, true, false, "business", List.of("campaigns:write"), List.of("id"), List.of(), null);
+      new Operation<>("rules.update", "PATCH", "/api/v1/rules/{id}", new TypeReference<AutomationRule>() {}, true, true, true, false, false, true, false, true, false, "business", List.of("campaigns:write"), List.of("id"), List.of(), null);
 
   /** Delete an automation rule. */
   public static final Operation<RulesDeleteResult> RULES_DELETE =
-      new Operation<>("rules.delete", "DELETE", "/api/v1/rules/{id}", new TypeReference<RulesDeleteResult>() {}, true, true, true, true, false, false, false, false, false, "business", List.of("campaigns:write"), List.of("id"), List.of(), null);
+      new Operation<>("rules.delete", "DELETE", "/api/v1/rules/{id}", new TypeReference<RulesDeleteResult>() {}, true, true, true, true, false, true, false, false, false, "business", List.of("campaigns:write"), List.of("id"), List.of(), null);
 
   /** The addresses the organization's events are sent to. */
   public static final Operation<List<WebhooksListResult>> WEBHOOKS_LIST =
@@ -523,11 +695,11 @@ public final class Operations {
 
   /** Change, pause or resume a webhook address. */
   public static final Operation<WebhooksUpdateResult> WEBHOOKS_UPDATE =
-      new Operation<>("webhooks.update", "PATCH", "/api/v1/webhooks/{id}", new TypeReference<WebhooksUpdateResult>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("organization:write"), List.of("id"), List.of(), null);
+      new Operation<>("webhooks.update", "PATCH", "/api/v1/webhooks/{id}", new TypeReference<WebhooksUpdateResult>() {}, true, true, false, false, false, true, false, true, false, "business", List.of("organization:write"), List.of("id"), List.of(), null);
 
   /** Stop sending events to an address. */
   public static final Operation<WebhooksDeleteResult> WEBHOOKS_DELETE =
-      new Operation<>("webhooks.delete", "DELETE", "/api/v1/webhooks/{id}", new TypeReference<WebhooksDeleteResult>() {}, true, true, true, true, false, false, false, false, false, "business", List.of("organization:write"), List.of("id"), List.of(), null);
+      new Operation<>("webhooks.delete", "DELETE", "/api/v1/webhooks/{id}", new TypeReference<WebhooksDeleteResult>() {}, true, true, true, true, false, true, false, false, false, "business", List.of("organization:write"), List.of("id"), List.of(), null);
 
   /** Replace a webhook address's signing secret. */
   public static final Operation<WebhookWithSecret> WEBHOOKS_ROTATE_SECRET =
@@ -571,7 +743,7 @@ public final class Operations {
 
   /** Add an asset by its address. */
   public static final Operation<Asset> ASSETS_CREATE =
-      new Operation<>("assets.create", "POST", "/api/v1/assets", new TypeReference<Asset>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("content:write"), List.of(), List.of(), null);
+      new Operation<>("assets.create", "POST", "/api/v1/assets", new TypeReference<Asset>() {}, true, true, false, false, false, true, false, true, false, "business", List.of("content:write"), List.of(), List.of(), null);
 
   /** Get an address to upload a file to. */
   public static final Operation<AssetUpload> ASSETS_UPLOAD_URL =
@@ -579,11 +751,11 @@ public final class Operations {
 
   /** Edit an asset. */
   public static final Operation<Asset> ASSETS_UPDATE =
-      new Operation<>("assets.update", "PATCH", "/api/v1/assets/{id}", new TypeReference<Asset>() {}, true, true, true, false, false, false, false, true, false, "business", List.of("content:write"), List.of("id"), List.of(), null);
+      new Operation<>("assets.update", "PATCH", "/api/v1/assets/{id}", new TypeReference<Asset>() {}, true, true, true, false, false, true, false, true, false, "business", List.of("content:write"), List.of("id"), List.of(), null);
 
   /** Delete an asset. */
   public static final Operation<AssetsDeleteResult> ASSETS_DELETE =
-      new Operation<>("assets.delete", "DELETE", "/api/v1/assets/{id}", new TypeReference<AssetsDeleteResult>() {}, true, true, true, true, false, false, false, false, false, "business", List.of("content:write"), List.of("id"), List.of(), null);
+      new Operation<>("assets.delete", "DELETE", "/api/v1/assets/{id}", new TypeReference<AssetsDeleteResult>() {}, true, true, true, true, false, true, false, false, false, "business", List.of("content:write"), List.of("id"), List.of(), null);
 
   /** The organization's conversations with creators. */
   public static final Operation<ConversationsListResponse> CONVERSATIONS_LIST =
@@ -591,7 +763,7 @@ public final class Operations {
 
   /** Find or open the conversation with a creator about a subject. */
   public static final Operation<Conversation> CONVERSATIONS_START =
-      new Operation<>("conversations.start", "POST", "/api/v1/conversations", new TypeReference<Conversation>() {}, true, true, true, false, false, false, false, true, false, "business", List.of("messages:write"), List.of(), List.of(), null);
+      new Operation<>("conversations.start", "POST", "/api/v1/conversations", new TypeReference<Conversation>() {}, true, true, true, false, false, true, false, true, false, "business", List.of("messages:write"), List.of(), List.of(), null);
 
   /** A conversation with its messages. */
   public static final Operation<Thread> CONVERSATIONS_GET =
@@ -603,15 +775,15 @@ public final class Operations {
 
   /** Mark a conversation read. */
   public static final Operation<ConversationsMarkReadResult> CONVERSATIONS_MARK_READ =
-      new Operation<>("conversations.mark_read", "POST", "/api/v1/conversations/{id}/read", new TypeReference<ConversationsMarkReadResult>() {}, true, true, true, false, false, false, false, false, false, "business", List.of("messages:write"), List.of("id"), List.of(), null);
+      new Operation<>("conversations.mark_read", "POST", "/api/v1/conversations/{id}/read", new TypeReference<ConversationsMarkReadResult>() {}, true, true, true, false, false, true, false, false, false, "business", List.of("messages:write"), List.of("id"), List.of(), null);
 
   /** Block or unblock the creator. */
   public static final Operation<ConversationsBlockResult> CONVERSATIONS_BLOCK =
-      new Operation<>("conversations.block", "PUT", "/api/v1/conversations/{id}/block", new TypeReference<ConversationsBlockResult>() {}, true, true, true, false, false, false, false, true, false, "business", List.of("messages:write"), List.of("id"), List.of(), null);
+      new Operation<>("conversations.block", "PUT", "/api/v1/conversations/{id}/block", new TypeReference<ConversationsBlockResult>() {}, true, true, true, false, false, true, false, true, false, "business", List.of("messages:write"), List.of("id"), List.of(), null);
 
   /** Report a conversation to the platform's moderators. */
   public static final Operation<ConversationsReportResult> CONVERSATIONS_REPORT =
-      new Operation<>("conversations.report", "POST", "/api/v1/conversations/{id}/report", new TypeReference<ConversationsReportResult>() {}, true, true, true, false, false, false, false, true, false, "business", List.of("messages:write"), List.of("id"), List.of(), null);
+      new Operation<>("conversations.report", "POST", "/api/v1/conversations/{id}/report", new TypeReference<ConversationsReportResult>() {}, true, true, true, false, false, true, false, true, false, "business", List.of("messages:write"), List.of("id"), List.of(), null);
 
   /** The organization's saved replies. */
   public static final Operation<List<SavedReply>> REPLIES_LIST =
@@ -619,15 +791,15 @@ public final class Operations {
 
   /** Add a saved reply. */
   public static final Operation<List<SavedReply>> REPLIES_CREATE =
-      new Operation<>("replies.create", "POST", "/api/v1/replies", new TypeReference<List<SavedReply>>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("organization:write"), List.of(), List.of(), null);
+      new Operation<>("replies.create", "POST", "/api/v1/replies", new TypeReference<List<SavedReply>>() {}, true, true, false, false, false, true, false, true, false, "business", List.of("organization:write"), List.of(), List.of(), null);
 
   /** Replace a saved reply. */
   public static final Operation<List<SavedReply>> REPLIES_UPDATE =
-      new Operation<>("replies.update", "PUT", "/api/v1/replies/{replyId}", new TypeReference<List<SavedReply>>() {}, true, true, true, false, false, false, false, true, false, "business", List.of("organization:write"), List.of("replyId"), List.of(), null);
+      new Operation<>("replies.update", "PUT", "/api/v1/replies/{replyId}", new TypeReference<List<SavedReply>>() {}, true, true, true, false, false, true, false, true, false, "business", List.of("organization:write"), List.of("replyId"), List.of(), null);
 
   /** Delete a saved reply. */
   public static final Operation<List<SavedReply>> REPLIES_DELETE =
-      new Operation<>("replies.delete", "DELETE", "/api/v1/replies/{replyId}", new TypeReference<List<SavedReply>>() {}, true, true, true, true, false, false, false, false, false, "business", List.of("organization:write"), List.of("replyId"), List.of(), null);
+      new Operation<>("replies.delete", "DELETE", "/api/v1/replies/{replyId}", new TypeReference<List<SavedReply>>() {}, true, true, true, true, false, true, false, false, false, "business", List.of("organization:write"), List.of("replyId"), List.of(), null);
 
   /** A creator's package, with what ordering it costs this organization. */
   public static final Operation<Package> PACKAGES_GET =
@@ -655,7 +827,7 @@ public final class Operations {
 
   /** Send a delivery back for changes. */
   public static final Operation<Order> ORDERS_REQUEST_REVISION =
-      new Operation<>("orders.request_revision", "POST", "/api/v1/orders/{id}/revision", new TypeReference<Order>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("orders:write"), List.of("id"), List.of(), null);
+      new Operation<>("orders.request_revision", "POST", "/api/v1/orders/{id}/revision", new TypeReference<Order>() {}, true, true, false, false, false, true, false, true, false, "business", List.of("orders:write"), List.of("id"), List.of(), null);
 
   /** Cancel an order before it is delivered. */
   public static final Operation<Order> ORDERS_CANCEL =
@@ -667,11 +839,11 @@ public final class Operations {
 
   /** Review a creator after finished work. */
   public static final Operation<Review> REVIEWS_CREATE =
-      new Operation<>("reviews.create", "POST", "/api/v1/reviews", new TypeReference<Review>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("reviews:write"), List.of(), List.of(), null);
+      new Operation<>("reviews.create", "POST", "/api/v1/reviews", new TypeReference<Review>() {}, true, true, false, false, false, true, false, true, false, "business", List.of("reviews:write"), List.of(), List.of(), null);
 
   /** Report a review about the organization. */
   public static final Operation<ReviewsReportResult> REVIEWS_REPORT =
-      new Operation<>("reviews.report", "POST", "/api/v1/reviews/{id}/report", new TypeReference<ReviewsReportResult>() {}, true, true, true, false, false, false, false, true, false, "business", List.of("reviews:write"), List.of("id"), List.of(), null);
+      new Operation<>("reviews.report", "POST", "/api/v1/reviews/{id}/report", new TypeReference<ReviewsReportResult>() {}, true, true, true, false, false, true, false, true, false, "business", List.of("reviews:write"), List.of("id"), List.of(), null);
 
   /** The token holder's business notifications. */
   public static final Operation<NotificationsListResponse> NOTIFICATIONS_LIST =
@@ -679,7 +851,7 @@ public final class Operations {
 
   /** Mark notifications read. */
   public static final Operation<NotificationsMarkReadResult> NOTIFICATIONS_MARK_READ =
-      new Operation<>("notifications.mark_read", "POST", "/api/v1/notifications/read", new TypeReference<NotificationsMarkReadResult>() {}, true, true, true, false, false, false, false, true, false, "business", List.of("notifications:write"), List.of(), List.of(), null);
+      new Operation<>("notifications.mark_read", "POST", "/api/v1/notifications/read", new TypeReference<NotificationsMarkReadResult>() {}, true, true, true, false, false, true, false, true, false, "business", List.of("notifications:write"), List.of(), List.of(), null);
 
   /** The token's organization. */
   public static final Operation<Organization> ORGANIZATION_GET =
@@ -687,11 +859,27 @@ public final class Operations {
 
   /** Edit the organization profile. */
   public static final Operation<Organization> ORGANIZATION_UPDATE =
-      new Operation<>("organization.update", "PATCH", "/api/v1/organization", new TypeReference<Organization>() {}, true, true, true, false, false, false, false, true, false, "business", List.of("organization:write"), List.of(), List.of(), null);
+      new Operation<>("organization.update", "PATCH", "/api/v1/organization", new TypeReference<Organization>() {}, true, true, true, false, false, true, false, true, false, "business", List.of("organization:write"), List.of(), List.of(), null);
 
   /** Edit the public company page. */
   public static final Operation<Organization> ORGANIZATION_PAGE_UPDATE =
-      new Operation<>("organization.page.update", "PATCH", "/api/v1/organization/page", new TypeReference<Organization>() {}, true, true, true, false, false, false, false, true, false, "business", List.of("organization:write"), List.of(), List.of(), null);
+      new Operation<>("organization.page.update", "PATCH", "/api/v1/organization/page", new TypeReference<Organization>() {}, true, true, true, false, false, true, false, true, false, "business", List.of("organization:write"), List.of(), List.of(), null);
+
+  /** Recruiting links: visits and applications per source. */
+  public static final Operation<List<PageSource>> ORGANIZATION_PAGE_SOURCES =
+      new Operation<>("organization.page.sources", "GET", "/api/v1/organization/page/sources", new TypeReference<List<PageSource>>() {}, true, false, true, false, false, false, false, false, false, "business", List.of("analytics:read"), List.of(), List.of(), null);
+
+  /** Company page and listings in figures. */
+  public static final Operation<PageAnalytics> ORGANIZATION_PAGE_ANALYTICS =
+      new Operation<>("organization.page.analytics", "GET", "/api/v1/organization/page/analytics", new TypeReference<PageAnalytics>() {}, true, false, true, false, false, false, false, false, false, "business", List.of("analytics:read"), List.of(), List.of(), null);
+
+  /** Start verifying the organization by its website's domain. */
+  public static final Operation<VerificationRecord> ORGANIZATION_VERIFICATION_START =
+      new Operation<>("organization.verification.start", "POST", "/api/v1/organization/verification", new TypeReference<VerificationRecord>() {}, true, true, true, false, false, true, false, false, false, "business", List.of("organization:write"), List.of(), List.of(), null);
+
+  /** Look for the verification record and verify the organization. */
+  public static final Operation<OrganizationVerification> ORGANIZATION_VERIFICATION_CHECK =
+      new Operation<>("organization.verification.check", "POST", "/api/v1/organization/verification/check", new TypeReference<OrganizationVerification>() {}, true, true, true, false, false, false, false, false, false, "business", List.of("organization:write"), List.of(), List.of(), null);
 
   /** What every new campaign draft of the organization can start from. */
   public static final Operation<CampaignDefaults> ORGANIZATION_CAMPAIGN_DEFAULTS_GET =
@@ -699,7 +887,7 @@ public final class Operations {
 
   /** Replace the organization's campaign defaults. */
   public static final Operation<CampaignDefaults> ORGANIZATION_CAMPAIGN_DEFAULTS_UPDATE =
-      new Operation<>("organization.campaign_defaults.update", "PUT", "/api/v1/organization/campaign-defaults", new TypeReference<CampaignDefaults>() {}, true, true, true, false, false, false, false, true, false, "business", List.of("organization:write"), List.of(), List.of(), null);
+      new Operation<>("organization.campaign_defaults.update", "PUT", "/api/v1/organization/campaign-defaults", new TypeReference<CampaignDefaults>() {}, true, true, true, false, false, true, false, true, false, "business", List.of("organization:write"), List.of(), List.of(), null);
 
   /** Save the organization's own Anthropic API key. */
   public static final Operation<OrganizationAiKeySetResult> ORGANIZATION_AI_KEY_SET =
@@ -707,7 +895,7 @@ public final class Operations {
 
   /** Remove the organization's Anthropic API key. */
   public static final Operation<OrganizationAiKeyRemoveResult> ORGANIZATION_AI_KEY_REMOVE =
-      new Operation<>("organization.ai_key.remove", "DELETE", "/api/v1/organization/ai-key", new TypeReference<OrganizationAiKeyRemoveResult>() {}, true, true, true, true, false, false, false, false, false, "business", List.of("organization:write"), List.of(), List.of(), null);
+      new Operation<>("organization.ai_key.remove", "DELETE", "/api/v1/organization/ai-key", new TypeReference<OrganizationAiKeyRemoveResult>() {}, true, true, true, true, false, true, false, false, false, "business", List.of("organization:write"), List.of(), List.of(), null);
 
   /** The organization's brands. */
   public static final Operation<List<Brand>> BRANDS_LIST =
@@ -715,15 +903,15 @@ public final class Operations {
 
   /** Add a brand. */
   public static final Operation<Brand> BRANDS_CREATE =
-      new Operation<>("brands.create", "POST", "/api/v1/brands", new TypeReference<Brand>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("organization:write"), List.of(), List.of(), null);
+      new Operation<>("brands.create", "POST", "/api/v1/brands", new TypeReference<Brand>() {}, true, true, false, false, false, true, false, true, false, "business", List.of("organization:write"), List.of(), List.of(), null);
 
   /** Replace a brand's details. */
   public static final Operation<Brand> BRANDS_UPDATE =
-      new Operation<>("brands.update", "PUT", "/api/v1/brands/{id}", new TypeReference<Brand>() {}, true, true, true, false, false, false, false, true, false, "business", List.of("organization:write"), List.of("id"), List.of(), null);
+      new Operation<>("brands.update", "PUT", "/api/v1/brands/{id}", new TypeReference<Brand>() {}, true, true, true, false, false, true, false, true, false, "business", List.of("organization:write"), List.of("id"), List.of(), null);
 
   /** Delete a brand. */
   public static final Operation<BrandsDeleteResult> BRANDS_DELETE =
-      new Operation<>("brands.delete", "DELETE", "/api/v1/brands/{id}", new TypeReference<BrandsDeleteResult>() {}, true, true, true, true, false, false, false, false, false, "business", List.of("organization:write"), List.of("id"), List.of(), null);
+      new Operation<>("brands.delete", "DELETE", "/api/v1/brands/{id}", new TypeReference<BrandsDeleteResult>() {}, true, true, true, true, false, true, false, false, false, "business", List.of("organization:write"), List.of("id"), List.of(), null);
 
   /** The organization's members and their roles. */
   public static final Operation<List<Member>> MEMBERS_LIST =
@@ -748,6 +936,10 @@ public final class Operations {
   /** Edit the creator's profile. */
   public static final Operation<CreatorProfile> PROFILE_UPDATE =
       new Operation<>("profile.update", "PATCH", "/api/v1/creator/profile", new TypeReference<CreatorProfile>() {}, true, true, true, false, false, false, false, true, false, "creator", List.of("profile:write"), List.of(), List.of(), null);
+
+  /** The creator's invite link for other creators, and what it earned. */
+  public static final Operation<CreatorReferrals> PROFILE_REFERRALS_GET =
+      new Operation<>("profile.referrals.get", "GET", "/api/v1/creator/profile/referrals", new TypeReference<CreatorReferrals>() {}, true, false, true, false, false, false, false, false, false, "creator", List.of("profile:read"), List.of(), List.of(), null);
 
   /** The creator's trust indicators. */
   public static final Operation<CreatorTrustProfile> PROFILE_TRUST_GET =
@@ -780,6 +972,14 @@ public final class Operations {
   /** Check the bio for the verification code. */
   public static final Operation<SocialAccountsVerificationCheckResult> SOCIAL_ACCOUNTS_VERIFICATION_CHECK =
       new Operation<>("social_accounts.verification.check", "POST", "/api/v1/creator/social-accounts/{id}/verification/check", new TypeReference<SocialAccountsVerificationCheckResult>() {}, true, true, true, false, false, false, false, false, false, "creator", List.of("profile:write"), List.of("id"), List.of(), null);
+
+  /** Send a code to the account as a direct message. */
+  public static final Operation<SocialAccountsMessageCodeSendResult> SOCIAL_ACCOUNTS_MESSAGE_CODE_SEND =
+      new Operation<>("social_accounts.message_code.send", "POST", "/api/v1/creator/social-accounts/{id}/message-code", new TypeReference<SocialAccountsMessageCodeSendResult>() {}, true, true, false, false, false, false, false, false, false, "creator", List.of("profile:write"), List.of("id"), List.of(), null);
+
+  /** Confirm the code received by direct message. */
+  public static final Operation<SocialAccountsMessageCodeConfirmResult> SOCIAL_ACCOUNTS_MESSAGE_CODE_CONFIRM =
+      new Operation<>("social_accounts.message_code.confirm", "POST", "/api/v1/creator/social-accounts/{id}/message-code/confirm", new TypeReference<SocialAccountsMessageCodeConfirmResult>() {}, true, true, true, false, false, false, false, true, false, "creator", List.of("profile:write"), List.of("id"), List.of(), null);
 
   /** Start connecting an account by signing in with the platform. */
   public static final Operation<SocialAccountsConnectStartResult> SOCIAL_ACCOUNTS_CONNECT_START =
@@ -851,11 +1051,11 @@ public final class Operations {
 
   /** A campaign's offer as this creator sees it. */
   public static final Operation<CreatorCampaignOffer> CREATOR_CAMPAIGNS_GET =
-      new Operation<>("creator.campaigns.get", "GET", "/api/v1/creator/campaigns/{id}", new TypeReference<CreatorCampaignOffer>() {}, true, false, true, false, false, false, false, false, false, "creator", List.of("applications:read"), List.of("id"), List.of(), null);
+      new Operation<>("creator.campaigns.get", "GET", "/api/v1/creator/campaigns/{id}", new TypeReference<CreatorCampaignOffer>() {}, true, false, true, false, false, false, false, false, false, "creator", List.of("applications:read"), List.of("id"), List.of("locale"), null);
 
   /** A campaign's source material. */
   public static final Operation<List<CreatorCampaignAsset>> CREATOR_CAMPAIGNS_ASSETS_LIST =
-      new Operation<>("creator.campaigns.assets.list", "GET", "/api/v1/creator/campaigns/{id}/assets", new TypeReference<List<CreatorCampaignAsset>>() {}, true, false, true, false, false, false, false, false, false, "creator", List.of("applications:read"), List.of("id"), List.of(), null);
+      new Operation<>("creator.campaigns.assets.list", "GET", "/api/v1/creator/campaigns/{id}/assets", new TypeReference<List<CreatorCampaignAsset>>() {}, true, false, true, false, false, false, false, false, false, "creator", List.of("applications:read"), List.of("id"), List.of("angle", "platform"), null);
 
   /** Join a campaign, apply to it, or accept an invitation to it. */
   public static final Operation<CreatorParticipation> CREATOR_CAMPAIGNS_JOIN =
@@ -920,6 +1120,10 @@ public final class Operations {
   /** Give the brand the ad code of a clip, or withdraw it. */
   public static final Operation<CreatorPublicationsAdCodeSetResult> CREATOR_PUBLICATIONS_AD_CODE_SET =
       new Operation<>("creator.publications.ad_code.set", "PUT", "/api/v1/creator/publications/{id}/ad-code", new TypeReference<CreatorPublicationsAdCodeSetResult>() {}, true, true, true, false, false, false, false, true, false, "creator", List.of("content:write"), List.of("id"), List.of(), null);
+
+  /** The creator's clips with their referral links. */
+  public static final Operation<ClipFunnel> CREATOR_CAMPAIGNS_CLIPS_FUNNEL =
+      new Operation<>("creator.campaigns.clips.funnel", "GET", "/api/v1/creator/campaigns/{id}/clips/funnel", new TypeReference<ClipFunnel>() {}, true, false, true, false, false, false, false, false, false, "creator", List.of("content:read"), List.of("id"), List.of(), null);
 
   /** The creator's headline numbers. */
   public static final Operation<CreatorOverview> CREATOR_ANALYTICS_OVERVIEW_GET =
@@ -1087,7 +1291,7 @@ public final class Operations {
 
   /** One public campaign: brief, terms and requirements. */
   public static final Operation<PublicCampaign> PUBLIC_CAMPAIGNS_GET =
-      new Operation<>("public.campaigns.get", "GET", "/api/v1/public/campaigns/{id}", new TypeReference<PublicCampaign>() {}, true, false, true, false, false, false, true, false, false, "any", List.of(), List.of("id"), List.of(), null);
+      new Operation<>("public.campaigns.get", "GET", "/api/v1/public/campaigns/{id}", new TypeReference<PublicCampaign>() {}, true, false, true, false, false, false, true, false, false, "any", List.of(), List.of("id"), List.of("locale"), null);
 
   /** Industries that have an open campaign. */
   public static final Operation<List<String>> PUBLIC_INDUSTRIES_LIST =
@@ -1135,14 +1339,19 @@ public final class Operations {
     BY_ID.put(CAMPAIGNS_CREATE.id(), CAMPAIGNS_CREATE);
     BY_ID.put(CAMPAIGNS_GET.id(), CAMPAIGNS_GET);
     BY_ID.put(CAMPAIGNS_UPDATE.id(), CAMPAIGNS_UPDATE);
+    BY_ID.put(CAMPAIGNS_DIFF.id(), CAMPAIGNS_DIFF);
     BY_ID.put(CAMPAIGNS_PUBLISH.id(), CAMPAIGNS_PUBLISH);
     BY_ID.put(CAMPAIGNS_PAUSE.id(), CAMPAIGNS_PAUSE);
     BY_ID.put(CAMPAIGNS_PROGRAM_GET.id(), CAMPAIGNS_PROGRAM_GET);
     BY_ID.put(CAMPAIGNS_PROGRAM_CONNECT.id(), CAMPAIGNS_PROGRAM_CONNECT);
     BY_ID.put(CAMPAIGNS_PROGRAM_CHECK.id(), CAMPAIGNS_PROGRAM_CHECK);
+    BY_ID.put(CAMPAIGNS_TERMS_UPDATE.id(), CAMPAIGNS_TERMS_UPDATE);
+    BY_ID.put(CAMPAIGNS_TERMS_LIST.id(), CAMPAIGNS_TERMS_LIST);
+    BY_ID.put(CAMPAIGNS_REFERRAL_LINK.id(), CAMPAIGNS_REFERRAL_LINK);
     BY_ID.put(CAMPAIGNS_RESUME.id(), CAMPAIGNS_RESUME);
     BY_ID.put(CAMPAIGNS_COMPLETE.id(), CAMPAIGNS_COMPLETE);
     BY_ID.put(CAMPAIGNS_CANCEL.id(), CAMPAIGNS_CANCEL);
+    BY_ID.put(CAMPAIGNS_CLONE.id(), CAMPAIGNS_CLONE);
     BY_ID.put(CAMPAIGNS_ARCHIVE.id(), CAMPAIGNS_ARCHIVE);
     BY_ID.put(CAMPAIGNS_LISTING_GET.id(), CAMPAIGNS_LISTING_GET);
     BY_ID.put(CAMPAIGNS_LISTING_UPDATE.id(), CAMPAIGNS_LISTING_UPDATE);
@@ -1156,13 +1365,18 @@ public final class Operations {
     BY_ID.put(PARTICIPATIONS_SUSPEND.id(), PARTICIPATIONS_SUSPEND);
     BY_ID.put(PARTICIPATIONS_REINSTATE.id(), PARTICIPATIONS_REINSTATE);
     BY_ID.put(PARTICIPATIONS_COMPLETE.id(), PARTICIPATIONS_COMPLETE);
+    BY_ID.put(PARTICIPATIONS_SHORTLIST_SET.id(), PARTICIPATIONS_SHORTLIST_SET);
     BY_ID.put(PARTICIPATIONS_TAGS_SET.id(), PARTICIPATIONS_TAGS_SET);
     BY_ID.put(PARTICIPATIONS_TERMS_SET.id(), PARTICIPATIONS_TERMS_SET);
     BY_ID.put(PARTICIPATIONS_ACTIVITY_BONUS_PAY.id(), PARTICIPATIONS_ACTIVITY_BONUS_PAY);
+    BY_ID.put(RATE_CARDS_LIST.id(), RATE_CARDS_LIST);
+    BY_ID.put(RATE_CARDS_SAVE.id(), RATE_CARDS_SAVE);
+    BY_ID.put(RATE_CARDS_DELETE.id(), RATE_CARDS_DELETE);
     BY_ID.put(INVITATIONS_LIST.id(), INVITATIONS_LIST);
     BY_ID.put(INVITATIONS_CREATE.id(), INVITATIONS_CREATE);
     BY_ID.put(INVITATIONS_REVOKE.id(), INVITATIONS_REVOKE);
     BY_ID.put(INVITATIONS_RESEND.id(), INVITATIONS_RESEND);
+    BY_ID.put(INVITATIONS_STATS.id(), INVITATIONS_STATS);
     BY_ID.put(DRAFTS_LIST.id(), DRAFTS_LIST);
     BY_ID.put(DRAFTS_GET.id(), DRAFTS_GET);
     BY_ID.put(DRAFTS_APPROVE.id(), DRAFTS_APPROVE);
@@ -1170,8 +1384,12 @@ public final class Operations {
     BY_ID.put(DRAFTS_REJECT.id(), DRAFTS_REJECT);
     BY_ID.put(DRAFTS_BULK_REVIEW.id(), DRAFTS_BULK_REVIEW);
     BY_ID.put(PUBLICATIONS_LIST.id(), PUBLICATIONS_LIST);
+    BY_ID.put(PUBLICATIONS_BY_ANGLE.id(), PUBLICATIONS_BY_ANGLE);
+    BY_ID.put(PUBLICATIONS_AD_CODES_LIST.id(), PUBLICATIONS_AD_CODES_LIST);
+    BY_ID.put(PUBLICATIONS_AD_CODE_MARK_USED.id(), PUBLICATIONS_AD_CODE_MARK_USED);
     BY_ID.put(PUBLICATIONS_REVIEW.id(), PUBLICATIONS_REVIEW);
     BY_ID.put(PUBLICATIONS_GET.id(), PUBLICATIONS_GET);
+    BY_ID.put(PUBLICATIONS_VIEWS_APPROVE.id(), PUBLICATIONS_VIEWS_APPROVE);
     BY_ID.put(PUBLICATIONS_METRICS_RECORD.id(), PUBLICATIONS_METRICS_RECORD);
     BY_ID.put(CONVERSIONS_LIST.id(), CONVERSIONS_LIST);
     BY_ID.put(CONVERSIONS_REPORT.id(), CONVERSIONS_REPORT);
@@ -1180,13 +1398,25 @@ public final class Operations {
     BY_ID.put(PAYOUTS_LIST.id(), PAYOUTS_LIST);
     BY_ID.put(CAMPAIGNS_BUDGET_GET.id(), CAMPAIGNS_BUDGET_GET);
     BY_ID.put(CAMPAIGNS_FUND.id(), CAMPAIGNS_FUND);
+    BY_ID.put(CAMPAIGNS_BUDGET_LOWER.id(), CAMPAIGNS_BUDGET_LOWER);
     BY_ID.put(CAMPAIGNS_REFUND.id(), CAMPAIGNS_REFUND);
     BY_ID.put(INVOICES_LIST.id(), INVOICES_LIST);
     BY_ID.put(DISPUTES_LIST.id(), DISPUTES_LIST);
     BY_ID.put(DISPUTES_OPEN.id(), DISPUTES_OPEN);
     BY_ID.put(DISPUTES_GET.id(), DISPUTES_GET);
+    BY_ID.put(ANALYTICS_CAMPAIGN_FUNNEL_GET.id(), ANALYTICS_CAMPAIGN_FUNNEL_GET);
+    BY_ID.put(ANALYTICS_CAMPAIGN_CLIPS_GET.id(), ANALYTICS_CAMPAIGN_CLIPS_GET);
     BY_ID.put(ANALYTICS_CAMPAIGN_GET.id(), ANALYTICS_CAMPAIGN_GET);
     BY_ID.put(ANALYTICS_ORGANIZATION_GET.id(), ANALYTICS_ORGANIZATION_GET);
+    BY_ID.put(REPORTS_CAMPAIGNS_GET.id(), REPORTS_CAMPAIGNS_GET);
+    BY_ID.put(REPORTS_SETTINGS_GET.id(), REPORTS_SETTINGS_GET);
+    BY_ID.put(REPORTS_SCHEDULE_SET.id(), REPORTS_SCHEDULE_SET);
+    BY_ID.put(REPORTS_DIGEST_SET.id(), REPORTS_DIGEST_SET);
+    BY_ID.put(REPORTS_DIGEST_TEST.id(), REPORTS_DIGEST_TEST);
+    BY_ID.put(EXPORTS_GET.id(), EXPORTS_GET);
+    BY_ID.put(EXPORTS_CREATE.id(), EXPORTS_CREATE);
+    BY_ID.put(EXPORTS_BUCKET_SET.id(), EXPORTS_BUCKET_SET);
+    BY_ID.put(EXPORTS_BUCKET_REMOVE.id(), EXPORTS_BUCKET_REMOVE);
     BY_ID.put(CREATORS_SEARCH.id(), CREATORS_SEARCH);
     BY_ID.put(CREATORS_GET.id(), CREATORS_GET);
     BY_ID.put(CREATORS_NOTES_UPDATE.id(), CREATORS_NOTES_UPDATE);
@@ -1205,6 +1435,15 @@ public final class Operations {
     BY_ID.put(SAVED_SEARCHES_CREATE.id(), SAVED_SEARCHES_CREATE);
     BY_ID.put(SAVED_SEARCHES_UPDATE.id(), SAVED_SEARCHES_UPDATE);
     BY_ID.put(SAVED_SEARCHES_DELETE.id(), SAVED_SEARCHES_DELETE);
+    BY_ID.put(CREATORS_SIMILAR.id(), CREATORS_SIMILAR);
+    BY_ID.put(CREATOR_FIELDS_LIST.id(), CREATOR_FIELDS_LIST);
+    BY_ID.put(CREATOR_FIELDS_SET.id(), CREATOR_FIELDS_SET);
+    BY_ID.put(CREATOR_TASKS_LIST.id(), CREATOR_TASKS_LIST);
+    BY_ID.put(CREATOR_TASKS_CREATE.id(), CREATOR_TASKS_CREATE);
+    BY_ID.put(CREATOR_TASKS_UPDATE.id(), CREATOR_TASKS_UPDATE);
+    BY_ID.put(CREATOR_TASKS_DELETE.id(), CREATOR_TASKS_DELETE);
+    BY_ID.put(CREATORS_EXPORT.id(), CREATORS_EXPORT);
+    BY_ID.put(CREATORS_IMPORT.id(), CREATORS_IMPORT);
     BY_ID.put(RULES_LIST.id(), RULES_LIST);
     BY_ID.put(RULES_CREATE.id(), RULES_CREATE);
     BY_ID.put(RULES_UPDATE.id(), RULES_UPDATE);
@@ -1254,6 +1493,10 @@ public final class Operations {
     BY_ID.put(ORGANIZATION_GET.id(), ORGANIZATION_GET);
     BY_ID.put(ORGANIZATION_UPDATE.id(), ORGANIZATION_UPDATE);
     BY_ID.put(ORGANIZATION_PAGE_UPDATE.id(), ORGANIZATION_PAGE_UPDATE);
+    BY_ID.put(ORGANIZATION_PAGE_SOURCES.id(), ORGANIZATION_PAGE_SOURCES);
+    BY_ID.put(ORGANIZATION_PAGE_ANALYTICS.id(), ORGANIZATION_PAGE_ANALYTICS);
+    BY_ID.put(ORGANIZATION_VERIFICATION_START.id(), ORGANIZATION_VERIFICATION_START);
+    BY_ID.put(ORGANIZATION_VERIFICATION_CHECK.id(), ORGANIZATION_VERIFICATION_CHECK);
     BY_ID.put(ORGANIZATION_CAMPAIGN_DEFAULTS_GET.id(), ORGANIZATION_CAMPAIGN_DEFAULTS_GET);
     BY_ID.put(ORGANIZATION_CAMPAIGN_DEFAULTS_UPDATE.id(), ORGANIZATION_CAMPAIGN_DEFAULTS_UPDATE);
     BY_ID.put(ORGANIZATION_AI_KEY_SET.id(), ORGANIZATION_AI_KEY_SET);
@@ -1268,6 +1511,7 @@ public final class Operations {
     BY_ID.put(MEMBERS_REMOVE.id(), MEMBERS_REMOVE);
     BY_ID.put(PROFILE_GET.id(), PROFILE_GET);
     BY_ID.put(PROFILE_UPDATE.id(), PROFILE_UPDATE);
+    BY_ID.put(PROFILE_REFERRALS_GET.id(), PROFILE_REFERRALS_GET);
     BY_ID.put(PROFILE_TRUST_GET.id(), PROFILE_TRUST_GET);
     BY_ID.put(PROFILE_PORTFOLIO_LIST.id(), PROFILE_PORTFOLIO_LIST);
     BY_ID.put(PROFILE_PORTFOLIO_REPLACE.id(), PROFILE_PORTFOLIO_REPLACE);
@@ -1276,6 +1520,8 @@ public final class Operations {
     BY_ID.put(SOCIAL_ACCOUNTS_REMOVE.id(), SOCIAL_ACCOUNTS_REMOVE);
     BY_ID.put(SOCIAL_ACCOUNTS_VERIFICATION_START.id(), SOCIAL_ACCOUNTS_VERIFICATION_START);
     BY_ID.put(SOCIAL_ACCOUNTS_VERIFICATION_CHECK.id(), SOCIAL_ACCOUNTS_VERIFICATION_CHECK);
+    BY_ID.put(SOCIAL_ACCOUNTS_MESSAGE_CODE_SEND.id(), SOCIAL_ACCOUNTS_MESSAGE_CODE_SEND);
+    BY_ID.put(SOCIAL_ACCOUNTS_MESSAGE_CODE_CONFIRM.id(), SOCIAL_ACCOUNTS_MESSAGE_CODE_CONFIRM);
     BY_ID.put(SOCIAL_ACCOUNTS_CONNECT_START.id(), SOCIAL_ACCOUNTS_CONNECT_START);
     BY_ID.put(SAVED_ANSWERS_LIST.id(), SAVED_ANSWERS_LIST);
     BY_ID.put(SAVED_ANSWERS_CREATE.id(), SAVED_ANSWERS_CREATE);
@@ -1311,6 +1557,7 @@ public final class Operations {
     BY_ID.put(CREATOR_PUBLICATIONS_GET.id(), CREATOR_PUBLICATIONS_GET);
     BY_ID.put(CREATOR_PUBLICATIONS_UPDATE.id(), CREATOR_PUBLICATIONS_UPDATE);
     BY_ID.put(CREATOR_PUBLICATIONS_AD_CODE_SET.id(), CREATOR_PUBLICATIONS_AD_CODE_SET);
+    BY_ID.put(CREATOR_CAMPAIGNS_CLIPS_FUNNEL.id(), CREATOR_CAMPAIGNS_CLIPS_FUNNEL);
     BY_ID.put(CREATOR_ANALYTICS_OVERVIEW_GET.id(), CREATOR_ANALYTICS_OVERVIEW_GET);
     BY_ID.put(CREATOR_ANALYTICS_TIMESERIES_GET.id(), CREATOR_ANALYTICS_TIMESERIES_GET);
     BY_ID.put(CREATOR_ANALYTICS_PERFORMANCE_GET.id(), CREATOR_ANALYTICS_PERFORMANCE_GET);

@@ -118,6 +118,7 @@ public final class CampaignsUpdateParams extends Params {
    * @param requireVerifiedAccount Only creators with a verified social account May be null.
    * @param requireApproval Public campaigns: hold joiners until a member approves them May be null.
    * @param autoApprove Application campaigns: accept eligible applicants without review May be null.
+   * @param maxActiveCreators The most creators the campaign holds at once (accepted or suspended). A creator who would get in while it is full is `waitlisted`, and the one waiting longest takes the next seat that frees; null or absent: no limit May be null.
    */
   @JsonInclude(JsonInclude.Include.NON_NULL)
   public record Eligibility(
@@ -127,7 +128,8 @@ public final class CampaignsUpdateParams extends Params {
       @JsonProperty("categories") List<String> categories,
       @JsonProperty("requireVerifiedAccount") Boolean requireVerifiedAccount,
       @JsonProperty("requireApproval") Boolean requireApproval,
-      @JsonProperty("autoApprove") Boolean autoApprove) {}
+      @JsonProperty("autoApprove") Boolean autoApprove,
+      @JsonProperty("maxActiveCreators") Long maxActiveCreators) {}
 
   /**
    * The creative brief creators work from. Publishing needs `objective`
@@ -135,9 +137,10 @@ public final class CampaignsUpdateParams extends Params {
    * @param objective Required to publish. What the content should achieve May be null.
    * @param messaging Key points to get across May be null.
    * @param requiredMentions Accounts or names every publication must mention May be null.
+   * @param spokenMentions Names that must be said out loud in the video, checked against what is heard in a draft May be null.
    * @param hashtags Hashtags every publication must carry May be null.
    * @param prohibitedClaims Things creators must not say May be null.
-   * @param angles Content angles creators can pick from, like "before and after" or "day in the life" May be null.
+   * @param angles Content angles creators pick from when they send a draft or a clip, each with its own hooks, beats, examples and optionally its own rate. A plain string is an angle of that name and nothing more May be null.
    * @param lengthGuidance How long a clip should be, like 15 to 45 seconds May be null.
    * @param minSeconds Shortest clip accepted, in seconds; drafts are checked against it May be null.
    * @param maxSeconds Longest clip accepted, in seconds; drafts are checked against it May be null.
@@ -153,9 +156,10 @@ public final class CampaignsUpdateParams extends Params {
       @JsonProperty("objective") String objective,
       @JsonProperty("messaging") String messaging,
       @JsonProperty("requiredMentions") List<String> requiredMentions,
+      @JsonProperty("spokenMentions") List<String> spokenMentions,
       @JsonProperty("hashtags") List<String> hashtags,
       @JsonProperty("prohibitedClaims") List<String> prohibitedClaims,
-      @JsonProperty("angles") List<String> angles,
+      @JsonProperty("angles") List<Object> angles,
       @JsonProperty("lengthGuidance") String lengthGuidance,
       @JsonProperty("minSeconds") Long minSeconds,
       @JsonProperty("maxSeconds") Long maxSeconds,

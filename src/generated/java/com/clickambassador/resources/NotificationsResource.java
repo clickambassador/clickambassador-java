@@ -64,7 +64,7 @@ public final class NotificationsResource {
    * <p>Marks the given notifications read, or every unread business notification of the token holder when `ids` is absent. Returns how many changed. Free.
    *
    * <p>Operation {@code notifications.mark_read}; audience business; scopes notifications:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public NotificationsMarkReadResult markRead() {
     return markRead(null, null);
@@ -76,7 +76,7 @@ public final class NotificationsResource {
    * <p>Marks the given notifications read, or every unread business notification of the token holder when `ids` is absent. Returns how many changed. Free.
    *
    * <p>Operation {@code notifications.mark_read}; audience business; scopes notifications:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public NotificationsMarkReadResult markRead(NotificationsMarkReadParams params) {
     return markRead(params, null);
@@ -88,7 +88,7 @@ public final class NotificationsResource {
    * <p>Marks the given notifications read, or every unread business notification of the token holder when `ids` is absent. Returns how many changed. Free.
    *
    * <p>Operation {@code notifications.mark_read}; audience business; scopes notifications:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public NotificationsMarkReadResult markRead(NotificationsMarkReadParams params, RequestOptions options) {
     return transport.execute(Operations.NOTIFICATIONS_MARK_READ, List.of(), params, options);

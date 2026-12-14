@@ -51,7 +51,7 @@ public final class RepliesResource {
    * <p>Stores a reusable message text for the whole organization. At most 30: delete one first when full. Free.
    *
    * <p>Operation {@code replies.create}; audience business; scopes organization:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public List<SavedReply> create(RepliesCreateParams params) {
     return create(params, null);
@@ -63,7 +63,7 @@ public final class RepliesResource {
    * <p>Stores a reusable message text for the whole organization. At most 30: delete one first when full. Free.
    *
    * <p>Operation {@code replies.create}; audience business; scopes organization:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public List<SavedReply> create(RepliesCreateParams params, RequestOptions options) {
     return transport.execute(Operations.REPLIES_CREATE, List.of(), params, options);
@@ -75,7 +75,7 @@ public final class RepliesResource {
    * <p>Replaces the title and body of the saved reply with this id (creates it when the id is unknown). Returns every saved reply.
    *
    * <p>Operation {@code replies.update}; audience business; scopes organization:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public List<SavedReply> update(String replyId, RepliesUpdateParams params) {
     return update(replyId, params, null);
@@ -87,7 +87,7 @@ public final class RepliesResource {
    * <p>Replaces the title and body of the saved reply with this id (creates it when the id is unknown). Returns every saved reply.
    *
    * <p>Operation {@code replies.update}; audience business; scopes organization:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public List<SavedReply> update(String replyId, RepliesUpdateParams params, RequestOptions options) {
     return transport.execute(Operations.REPLIES_UPDATE, List.of(replyId), params, options);
@@ -99,7 +99,7 @@ public final class RepliesResource {
    * <p>Removes the saved reply for the whole organization. Messages already sent with it are untouched. Returns the replies that remain.
    *
    * <p>Operation {@code replies.delete}; audience business; scopes organization:write.
-   * Flags: mutates, idempotent, destructive.
+   * Flags: mutates, idempotent, destructive, dryRun.
    */
   public List<SavedReply> delete(String replyId) {
     return delete(replyId, null);
@@ -111,7 +111,7 @@ public final class RepliesResource {
    * <p>Removes the saved reply for the whole organization. Messages already sent with it are untouched. Returns the replies that remain.
    *
    * <p>Operation {@code replies.delete}; audience business; scopes organization:write.
-   * Flags: mutates, idempotent, destructive.
+   * Flags: mutates, idempotent, destructive, dryRun.
    */
   public List<SavedReply> delete(String replyId, RequestOptions options) {
     return transport.execute(Operations.REPLIES_DELETE, List.of(replyId), null, options);

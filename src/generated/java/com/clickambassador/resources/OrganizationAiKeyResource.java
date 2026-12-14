@@ -52,7 +52,7 @@ public final class OrganizationAiKeyResource {
    * <p>Deletes the stored key. From then on drafts are checked for prohibited claims word for word only, and nothing more is billed to the key. Checks already made stay on their drafts.
    *
    * <p>Operation {@code organization.ai_key.remove}; audience business; scopes organization:write.
-   * Flags: mutates, idempotent, destructive.
+   * Flags: mutates, idempotent, destructive, dryRun.
    */
   public OrganizationAiKeyRemoveResult remove() {
     return remove(null);
@@ -64,7 +64,7 @@ public final class OrganizationAiKeyResource {
    * <p>Deletes the stored key. From then on drafts are checked for prohibited claims word for word only, and nothing more is billed to the key. Checks already made stay on their drafts.
    *
    * <p>Operation {@code organization.ai_key.remove}; audience business; scopes organization:write.
-   * Flags: mutates, idempotent, destructive.
+   * Flags: mutates, idempotent, destructive, dryRun.
    */
   public OrganizationAiKeyRemoveResult remove(RequestOptions options) {
     return transport.execute(Operations.ORGANIZATION_AI_KEY_REMOVE, List.of(), null, options);

@@ -42,6 +42,13 @@ public final class CreatorCampaignsJoinParams extends Params {
       return putBody("answers", answers);
     }
 
+    /**
+     * The `?ref=` of the recruiting link the creator came by, kept on the participation as `source`
+     */
+    public Builder ref(String ref) {
+      return putBody("ref", ref);
+    }
+
     public CreatorCampaignsJoinParams build() {
       return new CreatorCampaignsJoinParams(this);
     }

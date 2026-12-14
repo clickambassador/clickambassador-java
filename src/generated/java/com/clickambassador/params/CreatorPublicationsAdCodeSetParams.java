@@ -32,6 +32,13 @@ public final class CreatorPublicationsAdCodeSetParams extends Params {
       return putBody("code", code);
     }
 
+    /**
+     * When the platform stops honouring the code, if it has an end; must be in the future Format: date-time.
+     */
+    public Builder expiresAt(String expiresAt) {
+      return putBody("expiresAt", expiresAt);
+    }
+
     public CreatorPublicationsAdCodeSetParams build() {
       return new CreatorPublicationsAdCodeSetParams(this);
     }

@@ -9,6 +9,7 @@ import com.clickambassador.params.*;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.util.List;
 import java.util.Map;
+import com.clickambassador.models.AngleTotals;
 import com.clickambassador.models.PublicationDetail;
 import com.clickambassador.models.PublicationWithCreator;
 import com.clickambassador.models.PublicationsReviewResult;
@@ -18,11 +19,38 @@ import com.clickambassador.models.PublicationsReviewResult;
  */
 public final class PublicationsResource {
   private final Transport transport;
+  private final PublicationsAdCodesResource adCodes;
+  private final PublicationsAdCodeResource adCode;
+  private final PublicationsViewsResource views;
   private final PublicationsMetricsResource metrics;
 
   public PublicationsResource(Transport transport) {
     this.transport = transport;
+    this.adCodes = new PublicationsAdCodesResource(transport);
+    this.adCode = new PublicationsAdCodeResource(transport);
+    this.views = new PublicationsViewsResource(transport);
     this.metrics = new PublicationsMetricsResource(transport);
+  }
+
+  /**
+   * Operations under {@code publications.ad_codes}.
+   */
+  public PublicationsAdCodesResource adCodes() {
+    return adCodes;
+  }
+
+  /**
+   * Operations under {@code publications.ad_code}.
+   */
+  public PublicationsAdCodeResource adCode() {
+    return adCode;
+  }
+
+  /**
+   * Operations under {@code publications.views}.
+   */
+  public PublicationsViewsResource views() {
+    return views;
   }
 
   /**
@@ -111,12 +139,36 @@ public final class PublicationsResource {
   }
 
   /**
+   * A campaign's verified clips totalled by angle.
+   *
+   * <p>For comparing the brief's angles: per angle (`brief.angles[].id`) the number of verified clips, their views and what they earned, most viewed first, and within each angle the same per hook (`hooks`) for the clips whose creator said which hook they used. Clips that named no angle are the row whose `angle` is null. The clips themselves: publications.list with `angle`. Reads only.
+   *
+   * <p>Operation {@code publications.by_angle}; audience business; scopes publications:read.
+   * Flags: idempotent.
+   */
+  public List<AngleTotals> byAngle(PublicationsByAngleParams params) {
+    return byAngle(params, null);
+  }
+
+  /**
+   * A campaign's verified clips totalled by angle.
+   *
+   * <p>For comparing the brief's angles: per angle (`brief.angles[].id`) the number of verified clips, their views and what they earned, most viewed first, and within each angle the same per hook (`hooks`) for the clips whose creator said which hook they used. Clips that named no angle are the row whose `angle` is null. The clips themselves: publications.list with `angle`. Reads only.
+   *
+   * <p>Operation {@code publications.by_angle}; audience business; scopes publications:read.
+   * Flags: idempotent.
+   */
+  public List<AngleTotals> byAngle(PublicationsByAngleParams params, RequestOptions options) {
+    return transport.execute(Operations.PUBLICATIONS_BY_ANGLE, List.of(), params, options);
+  }
+
+  /**
    * Approve, reject, flag or send back a publication.
    *
    * <p>Decides on a submitted clip. `approve` verifies it, so its views earn from the campaign budget; `reject` ends it; `request_changes` sends it back to the creator; `flag` raises it for a fraud check. Every decision except `approve` needs a note the creator can read. What an approval credits at once counts against the token's daily cap; passing it undoes the call.
    *
    * <p>Operation {@code publications.review}; audience business; scopes publications:write, money:write.
-   * Flags: mutates, moneyMovement.
+   * Flags: mutates, moneyMovement, dryRun.
    */
   public PublicationsReviewResult review(String id, PublicationsReviewParams params) {
     return review(id, params, null);
@@ -128,7 +180,7 @@ public final class PublicationsResource {
    * <p>Decides on a submitted clip. `approve` verifies it, so its views earn from the campaign budget; `reject` ends it; `request_changes` sends it back to the creator; `flag` raises it for a fraud check. Every decision except `approve` needs a note the creator can read. What an approval credits at once counts against the token's daily cap; passing it undoes the call.
    *
    * <p>Operation {@code publications.review}; audience business; scopes publications:write, money:write.
-   * Flags: mutates, moneyMovement.
+   * Flags: mutates, moneyMovement, dryRun.
    */
   public PublicationsReviewResult review(String id, PublicationsReviewParams params, RequestOptions options) {
     return transport.execute(Operations.PUBLICATIONS_REVIEW, List.of(id), params, options);

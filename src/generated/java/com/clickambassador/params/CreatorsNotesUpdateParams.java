@@ -40,6 +40,20 @@ public final class CreatorsNotesUpdateParams extends Params {
       return putBody("preferredCompensation", preferredCompensation);
     }
 
+    /**
+     * A member of the organization (members.list); null: nobody Format: uuid.
+     */
+    public Builder ownerUserId(String ownerUserId) {
+      return putBody("ownerUserId", ownerUserId);
+    }
+
+    /**
+     * By field id; only the ids sent change, null clears one. A number field takes a number, a date field YYYY-MM-DD
+     */
+    public Builder customFields(Map<String, String> customFields) {
+      return putBody("customFields", customFields);
+    }
+
     public CreatorsNotesUpdateParams build() {
       return new CreatorsNotesUpdateParams(this);
     }

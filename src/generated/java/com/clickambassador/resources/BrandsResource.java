@@ -52,7 +52,7 @@ public final class BrandsResource {
    * <p>Adds a brand campaigns can run under, with its website, description and logo address. Needs a member who manages the organization. Free.
    *
    * <p>Operation {@code brands.create}; audience business; scopes organization:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public Brand create(BrandsCreateParams params) {
     return create(params, null);
@@ -64,7 +64,7 @@ public final class BrandsResource {
    * <p>Adds a brand campaigns can run under, with its website, description and logo address. Needs a member who manages the organization. Free.
    *
    * <p>Operation {@code brands.create}; audience business; scopes organization:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public Brand create(BrandsCreateParams params, RequestOptions options) {
     return transport.execute(Operations.BRANDS_CREATE, List.of(), params, options);
@@ -76,7 +76,7 @@ public final class BrandsResource {
    * <p>Replaces the brand's name, website, description and logo address with what is sent; a field left out is cleared. Campaigns under the brand show the change at once.
    *
    * <p>Operation {@code brands.update}; audience business; scopes organization:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public Brand update(String id, BrandsUpdateParams params) {
     return update(id, params, null);
@@ -88,7 +88,7 @@ public final class BrandsResource {
    * <p>Replaces the brand's name, website, description and logo address with what is sent; a field left out is cleared. Campaigns under the brand show the change at once.
    *
    * <p>Operation {@code brands.update}; audience business; scopes organization:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public Brand update(String id, BrandsUpdateParams params, RequestOptions options) {
     return transport.execute(Operations.BRANDS_UPDATE, List.of(id), params, options);
@@ -100,7 +100,7 @@ public final class BrandsResource {
    * <p>Removes the brand for good. Campaigns that used it keep running without a brand.
    *
    * <p>Operation {@code brands.delete}; audience business; scopes organization:write.
-   * Flags: mutates, idempotent, destructive.
+   * Flags: mutates, idempotent, destructive, dryRun.
    */
   public BrandsDeleteResult delete(String id) {
     return delete(id, null);
@@ -112,7 +112,7 @@ public final class BrandsResource {
    * <p>Removes the brand for good. Campaigns that used it keep running without a brand.
    *
    * <p>Operation {@code brands.delete}; audience business; scopes organization:write.
-   * Flags: mutates, idempotent, destructive.
+   * Flags: mutates, idempotent, destructive, dryRun.
    */
   public BrandsDeleteResult delete(String id, RequestOptions options) {
     return transport.execute(Operations.BRANDS_DELETE, List.of(id), null, options);

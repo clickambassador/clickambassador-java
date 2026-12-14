@@ -121,6 +121,10 @@ public final class ProfileUpdateParams extends Params {
       return putBody("listedPublicly", listedPublicly);
     }
 
+    public Builder showcaseClips(Boolean showcaseClips) {
+      return putBody("showcaseClips", showcaseClips);
+    }
+
     public ProfileUpdateParams build() {
       return new ProfileUpdateParams(this);
     }

@@ -10,6 +10,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import java.util.List;
 import java.util.Map;
 import com.clickambassador.models.CampaignBudget;
+import com.clickambassador.models.CampaignsBudgetLowerResult;
 
 /**
  * Operations under {@code campaigns.budget}.
@@ -24,7 +25,7 @@ public final class CampaignsBudgetResource {
   /**
    * A campaign's budget position.
    *
-   * <p>The budget, what creators have earned and been paid, what is reserved (earned, not yet paid), what is left, and how much money was actually paid in. For a draft `budgetCents` is only the plan: it can be published once `fundedCents` reaches it. `needsBudget` is false when the campaign's own referral program pays creators. Reads only.
+   * <p>The budget, what creators have earned and been paid, what is reserved (earned, not yet paid), what is left, and how much money was actually paid in. For a draft `budgetCents` is only the plan: it can be published once `fundedCents` reaches it. `needsBudget` is false when the campaign's own referral program pays creators. `dailySpendCents` is what the campaign's ledger charged per day over the last 7 days (fees included), and `forecastExhaustedAt` when the remaining budget runs out at that pace: a projection, not a promise. Both are null with less than a day of earnings history or nothing spent in the window; the date is null too when the campaign is not active. Reads only.
    *
    * <p>Operation {@code campaigns.budget.get}; audience business; scopes finance:read.
    * Flags: idempotent.
@@ -36,12 +37,36 @@ public final class CampaignsBudgetResource {
   /**
    * A campaign's budget position.
    *
-   * <p>The budget, what creators have earned and been paid, what is reserved (earned, not yet paid), what is left, and how much money was actually paid in. For a draft `budgetCents` is only the plan: it can be published once `fundedCents` reaches it. `needsBudget` is false when the campaign's own referral program pays creators. Reads only.
+   * <p>The budget, what creators have earned and been paid, what is reserved (earned, not yet paid), what is left, and how much money was actually paid in. For a draft `budgetCents` is only the plan: it can be published once `fundedCents` reaches it. `needsBudget` is false when the campaign's own referral program pays creators. `dailySpendCents` is what the campaign's ledger charged per day over the last 7 days (fees included), and `forecastExhaustedAt` when the remaining budget runs out at that pace: a projection, not a promise. Both are null with less than a day of earnings history or nothing spent in the window; the date is null too when the campaign is not active. Reads only.
    *
    * <p>Operation {@code campaigns.budget.get}; audience business; scopes finance:read.
    * Flags: idempotent.
    */
   public CampaignBudget get(String id, RequestOptions options) {
     return transport.execute(Operations.CAMPAIGNS_BUDGET_GET, List.of(id), null, options);
+  }
+
+  /**
+   * Take unspent money out of a running campaign's budget.
+   *
+   * <p>Lowers the budget of a published campaign (scheduled, active, paused or out of budget) by `amountCents` without pausing it, and sends that money back to the payments it came from, newest first. Only what is neither earned nor set aside for creators can go: asking for more answers 409 with the amount that is free. An invoiced campaign paid nothing in, so its budget only drops (`refundedCents` 0). Lowering the budget to what is already earned uses it up: the campaign then waits for funds, or ends when `config.onBudgetExhausted` is `end`. To raise the budget use campaigns.fund, which also works while the campaign runs. Each call moves money, so send an Idempotency-Key. Money returns to the business, so nothing counts against the daily spending cap. dry_run=true checks and answers what would move.
+   *
+   * <p>Operation {@code campaigns.budget.lower}; audience business; scopes finance:write, money:write.
+   * Flags: mutates, moneyMovement, dryRun.
+   */
+  public CampaignsBudgetLowerResult lower(String id, CampaignsBudgetLowerParams params) {
+    return lower(id, params, null);
+  }
+
+  /**
+   * Take unspent money out of a running campaign's budget.
+   *
+   * <p>Lowers the budget of a published campaign (scheduled, active, paused or out of budget) by `amountCents` without pausing it, and sends that money back to the payments it came from, newest first. Only what is neither earned nor set aside for creators can go: asking for more answers 409 with the amount that is free. An invoiced campaign paid nothing in, so its budget only drops (`refundedCents` 0). Lowering the budget to what is already earned uses it up: the campaign then waits for funds, or ends when `config.onBudgetExhausted` is `end`. To raise the budget use campaigns.fund, which also works while the campaign runs. Each call moves money, so send an Idempotency-Key. Money returns to the business, so nothing counts against the daily spending cap. dry_run=true checks and answers what would move.
+   *
+   * <p>Operation {@code campaigns.budget.lower}; audience business; scopes finance:write, money:write.
+   * Flags: mutates, moneyMovement, dryRun.
+   */
+  public CampaignsBudgetLowerResult lower(String id, CampaignsBudgetLowerParams params, RequestOptions options) {
+    return transport.execute(Operations.CAMPAIGNS_BUDGET_LOWER, List.of(id), params, options);
   }
 }

@@ -26,7 +26,7 @@ public final class AssetsResource {
   /**
    * The content library and campaign assets.
    *
-   * <p>Files and copy the organization gives creators to work with (videos, images, logos, captions), newest first. Without a filter: everything. `campaignId`: one campaign's assets. `library=true`: only assets not tied to a campaign. Reads only.
+   * <p>Files and copy the organization gives creators to work with (videos, images, logos, captions), newest first. Without a filter: everything. `campaignId`: one campaign's assets. `library=true`: only assets not tied to a campaign. An asset with `angleId` or `platform` belongs to the kit of that angle or platform of its campaign. Reads only.
    *
    * <p>Operation {@code assets.list}; audience business; scopes content:read.
    * Flags: idempotent.
@@ -38,7 +38,7 @@ public final class AssetsResource {
   /**
    * The content library and campaign assets.
    *
-   * <p>Files and copy the organization gives creators to work with (videos, images, logos, captions), newest first. Without a filter: everything. `campaignId`: one campaign's assets. `library=true`: only assets not tied to a campaign. Reads only.
+   * <p>Files and copy the organization gives creators to work with (videos, images, logos, captions), newest first. Without a filter: everything. `campaignId`: one campaign's assets. `library=true`: only assets not tied to a campaign. An asset with `angleId` or `platform` belongs to the kit of that angle or platform of its campaign. Reads only.
    *
    * <p>Operation {@code assets.list}; audience business; scopes content:read.
    * Flags: idempotent.
@@ -50,7 +50,7 @@ public final class AssetsResource {
   /**
    * The content library and campaign assets.
    *
-   * <p>Files and copy the organization gives creators to work with (videos, images, logos, captions), newest first. Without a filter: everything. `campaignId`: one campaign's assets. `library=true`: only assets not tied to a campaign. Reads only.
+   * <p>Files and copy the organization gives creators to work with (videos, images, logos, captions), newest first. Without a filter: everything. `campaignId`: one campaign's assets. `library=true`: only assets not tied to a campaign. An asset with `angleId` or `platform` belongs to the kit of that angle or platform of its campaign. Reads only.
    *
    * <p>Operation {@code assets.list}; audience business; scopes content:read.
    * Flags: idempotent.
@@ -62,7 +62,7 @@ public final class AssetsResource {
   /**
    * The content library and campaign assets.
    *
-   * <p>Files and copy the organization gives creators to work with (videos, images, logos, captions), newest first. Without a filter: everything. `campaignId`: one campaign's assets. `library=true`: only assets not tied to a campaign. Reads only.
+   * <p>Files and copy the organization gives creators to work with (videos, images, logos, captions), newest first. Without a filter: everything. `campaignId`: one campaign's assets. `library=true`: only assets not tied to a campaign. An asset with `angleId` or `platform` belongs to the kit of that angle or platform of its campaign. Reads only.
    *
    * <p>Operation {@code assets.list}; audience business; scopes content:read.
    * Flags: idempotent.
@@ -76,7 +76,7 @@ public final class AssetsResource {
   /**
    * The content library and campaign assets.
    *
-   * <p>Files and copy the organization gives creators to work with (videos, images, logos, captions), newest first. Without a filter: everything. `campaignId`: one campaign's assets. `library=true`: only assets not tied to a campaign. Reads only.
+   * <p>Files and copy the organization gives creators to work with (videos, images, logos, captions), newest first. Without a filter: everything. `campaignId`: one campaign's assets. `library=true`: only assets not tied to a campaign. An asset with `angleId` or `platform` belongs to the kit of that angle or platform of its campaign. Reads only.
    *
    * <p>Operation {@code assets.list}; audience business; scopes content:read.
    * Flags: idempotent.
@@ -90,7 +90,7 @@ public final class AssetsResource {
   /**
    * The content library and campaign assets.
    *
-   * <p>Files and copy the organization gives creators to work with (videos, images, logos, captions), newest first. Without a filter: everything. `campaignId`: one campaign's assets. `library=true`: only assets not tied to a campaign. Reads only.
+   * <p>Files and copy the organization gives creators to work with (videos, images, logos, captions), newest first. Without a filter: everything. `campaignId`: one campaign's assets. `library=true`: only assets not tied to a campaign. An asset with `angleId` or `platform` belongs to the kit of that angle or platform of its campaign. Reads only.
    *
    * <p>Operation {@code assets.list}; audience business; scopes content:read.
    * Flags: idempotent.
@@ -107,7 +107,7 @@ public final class AssetsResource {
    * <p>Adds a file or a piece of copy to the library, or to one campaign when `campaignId` is given; creators with access see it at once. The asset is linked by URL; to store the file here first, see assets.upload_url. Free.
    *
    * <p>Operation {@code assets.create}; audience business; scopes content:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public Asset create(AssetsCreateParams params) {
     return create(params, null);
@@ -119,7 +119,7 @@ public final class AssetsResource {
    * <p>Adds a file or a piece of copy to the library, or to one campaign when `campaignId` is given; creators with access see it at once. The asset is linked by URL; to store the file here first, see assets.upload_url. Free.
    *
    * <p>Operation {@code assets.create}; audience business; scopes content:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public Asset create(AssetsCreateParams params, RequestOptions options) {
     return transport.execute(Operations.ASSETS_CREATE, List.of(), params, options);
@@ -155,7 +155,7 @@ public final class AssetsResource {
    * <p>Changes the fields sent and leaves the rest. Setting `campaignId` moves the asset between the library (null) and a campaign of this organization.
    *
    * <p>Operation {@code assets.update}; audience business; scopes content:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public Asset update(String id) {
     return update(id, null, null);
@@ -167,7 +167,7 @@ public final class AssetsResource {
    * <p>Changes the fields sent and leaves the rest. Setting `campaignId` moves the asset between the library (null) and a campaign of this organization.
    *
    * <p>Operation {@code assets.update}; audience business; scopes content:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public Asset update(String id, AssetsUpdateParams params) {
     return update(id, params, null);
@@ -179,7 +179,7 @@ public final class AssetsResource {
    * <p>Changes the fields sent and leaves the rest. Setting `campaignId` moves the asset between the library (null) and a campaign of this organization.
    *
    * <p>Operation {@code assets.update}; audience business; scopes content:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public Asset update(String id, AssetsUpdateParams params, RequestOptions options) {
     return transport.execute(Operations.ASSETS_UPDATE, List.of(id), params, options);
@@ -191,7 +191,7 @@ public final class AssetsResource {
    * <p>Removes the asset from the library and from its campaign; creators can no longer open it here. The file at its address is not touched. Cannot be undone.
    *
    * <p>Operation {@code assets.delete}; audience business; scopes content:write.
-   * Flags: mutates, idempotent, destructive.
+   * Flags: mutates, idempotent, destructive, dryRun.
    */
   public AssetsDeleteResult delete(String id) {
     return delete(id, null);
@@ -203,7 +203,7 @@ public final class AssetsResource {
    * <p>Removes the asset from the library and from its campaign; creators can no longer open it here. The file at its address is not touched. Cannot be undone.
    *
    * <p>Operation {@code assets.delete}; audience business; scopes content:write.
-   * Flags: mutates, idempotent, destructive.
+   * Flags: mutates, idempotent, destructive, dryRun.
    */
   public AssetsDeleteResult delete(String id, RequestOptions options) {
     return transport.execute(Operations.ASSETS_DELETE, List.of(id), null, options);

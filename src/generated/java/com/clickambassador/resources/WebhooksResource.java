@@ -88,7 +88,7 @@ public final class WebhooksResource {
    * <p>Another https address, other event types (an empty list means all), or `enabled`: false pauses the address, true resumes it and starts its failure count again. An address is paused by itself after 25 failed attempts in a row (`disabledAt`, `disabledReason`); events that happened while it was paused are not sent later.
    *
    * <p>Operation {@code webhooks.update}; audience business; scopes organization:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public WebhooksUpdateResult update(String id) {
     return update(id, null, null);
@@ -100,7 +100,7 @@ public final class WebhooksResource {
    * <p>Another https address, other event types (an empty list means all), or `enabled`: false pauses the address, true resumes it and starts its failure count again. An address is paused by itself after 25 failed attempts in a row (`disabledAt`, `disabledReason`); events that happened while it was paused are not sent later.
    *
    * <p>Operation {@code webhooks.update}; audience business; scopes organization:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public WebhooksUpdateResult update(String id, WebhooksUpdateParams params) {
     return update(id, params, null);
@@ -112,7 +112,7 @@ public final class WebhooksResource {
    * <p>Another https address, other event types (an empty list means all), or `enabled`: false pauses the address, true resumes it and starts its failure count again. An address is paused by itself after 25 failed attempts in a row (`disabledAt`, `disabledReason`); events that happened while it was paused are not sent later.
    *
    * <p>Operation {@code webhooks.update}; audience business; scopes organization:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public WebhooksUpdateResult update(String id, WebhooksUpdateParams params, RequestOptions options) {
     return transport.execute(Operations.WEBHOOKS_UPDATE, List.of(id), params, options);
@@ -124,7 +124,7 @@ public final class WebhooksResource {
    * <p>Removes the address; events already queued for it are dropped. 404 when it is not the organization's.
    *
    * <p>Operation {@code webhooks.delete}; audience business; scopes organization:write.
-   * Flags: mutates, idempotent, destructive.
+   * Flags: mutates, idempotent, destructive, dryRun.
    */
   public WebhooksDeleteResult delete(String id) {
     return delete(id, null);
@@ -136,7 +136,7 @@ public final class WebhooksResource {
    * <p>Removes the address; events already queued for it are dropped. 404 when it is not the organization's.
    *
    * <p>Operation {@code webhooks.delete}; audience business; scopes organization:write.
-   * Flags: mutates, idempotent, destructive.
+   * Flags: mutates, idempotent, destructive, dryRun.
    */
   public WebhooksDeleteResult delete(String id, RequestOptions options) {
     return transport.execute(Operations.WEBHOOKS_DELETE, List.of(id), null, options);

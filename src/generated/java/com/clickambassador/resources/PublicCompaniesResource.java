@@ -103,7 +103,7 @@ public final class PublicCompaniesResource {
   /**
    * One company page.
    *
-   * <p>A company's public page: description, brands, visible reviews by creators and its open campaigns (`page` pages those). A suspended company or one without an open campaign reads as not found. Needs no credentials.
+   * <p>A company's public page: description, its sections (about, value cards, results, top creators, gallery, questions, press, brand guidelines, contact), featured campaigns, `trust` figures computed from records, brands, visible reviews by creators and its open campaigns (`page` pages those). A suspended company or one without an open campaign reads as not found. Needs no credentials.
    *
    * <p>Operation {@code public.companies.get}; no credentials needed.
    * Flags: idempotent.
@@ -115,7 +115,7 @@ public final class PublicCompaniesResource {
   /**
    * One company page.
    *
-   * <p>A company's public page: description, brands, visible reviews by creators and its open campaigns (`page` pages those). A suspended company or one without an open campaign reads as not found. Needs no credentials.
+   * <p>A company's public page: description, its sections (about, value cards, results, top creators, gallery, questions, press, brand guidelines, contact), featured campaigns, `trust` figures computed from records, brands, visible reviews by creators and its open campaigns (`page` pages those). A suspended company or one without an open campaign reads as not found. Needs no credentials.
    *
    * <p>Operation {@code public.companies.get}; no credentials needed.
    * Flags: idempotent.
@@ -127,7 +127,7 @@ public final class PublicCompaniesResource {
   /**
    * One company page.
    *
-   * <p>A company's public page: description, brands, visible reviews by creators and its open campaigns (`page` pages those). A suspended company or one without an open campaign reads as not found. Needs no credentials.
+   * <p>A company's public page: description, its sections (about, value cards, results, top creators, gallery, questions, press, brand guidelines, contact), featured campaigns, `trust` figures computed from records, brands, visible reviews by creators and its open campaigns (`page` pages those). A suspended company or one without an open campaign reads as not found. Needs no credentials.
    *
    * <p>Operation {@code public.companies.get}; no credentials needed.
    * Flags: idempotent.

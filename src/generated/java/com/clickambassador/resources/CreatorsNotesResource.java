@@ -24,10 +24,10 @@ public final class CreatorsNotesResource {
   /**
    * Edit the organization's private notes about a creator.
    *
-   * <p>Sets notes, tags, where the creator was found and the pay they prefer. Only the fields sent change; the first call starts the organization's record of the creator as a prospect. The creator never sees any of it. Free.
+   * <p>Sets notes, tags, where the creator was found, the pay they prefer, the member who owns the relationship and the values of your custom fields (creator_fields.set defines them). Only the fields sent change; the first call starts the organization's record of the creator as a prospect. The creator never sees any of it. Free.
    *
    * <p>Operation {@code creators.notes.update}; audience business; scopes creators:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public CreatorRelationship update(String creatorId) {
     return update(creatorId, null, null);
@@ -36,10 +36,10 @@ public final class CreatorsNotesResource {
   /**
    * Edit the organization's private notes about a creator.
    *
-   * <p>Sets notes, tags, where the creator was found and the pay they prefer. Only the fields sent change; the first call starts the organization's record of the creator as a prospect. The creator never sees any of it. Free.
+   * <p>Sets notes, tags, where the creator was found, the pay they prefer, the member who owns the relationship and the values of your custom fields (creator_fields.set defines them). Only the fields sent change; the first call starts the organization's record of the creator as a prospect. The creator never sees any of it. Free.
    *
    * <p>Operation {@code creators.notes.update}; audience business; scopes creators:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public CreatorRelationship update(String creatorId, CreatorsNotesUpdateParams params) {
     return update(creatorId, params, null);
@@ -48,10 +48,10 @@ public final class CreatorsNotesResource {
   /**
    * Edit the organization's private notes about a creator.
    *
-   * <p>Sets notes, tags, where the creator was found and the pay they prefer. Only the fields sent change; the first call starts the organization's record of the creator as a prospect. The creator never sees any of it. Free.
+   * <p>Sets notes, tags, where the creator was found, the pay they prefer, the member who owns the relationship and the values of your custom fields (creator_fields.set defines them). Only the fields sent change; the first call starts the organization's record of the creator as a prospect. The creator never sees any of it. Free.
    *
    * <p>Operation {@code creators.notes.update}; audience business; scopes creators:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public CreatorRelationship update(String creatorId, CreatorsNotesUpdateParams params, RequestOptions options) {
     return transport.execute(Operations.CREATORS_NOTES_UPDATE, List.of(creatorId), params, options);

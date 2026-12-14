@@ -16,6 +16,8 @@ import java.util.Map;
  * @param kind One of: video, audio, image, logo, document, caption, copy.
  * @param access One of: downloadable, view_only, participants_only.
  * @param usageNotes May be null.
+ * @param angleId May be null.
+ * @param platform One of: tiktok, instagram, youtube, facebook, x. May be null.
  * @param uploadedBy Format: uuid. May be null.
  * @param createdAt Format: date-time.
  */
@@ -29,5 +31,7 @@ public record Asset(
     @JsonProperty("url") String url,
     @JsonProperty("access") String access,
     @JsonProperty("usageNotes") String usageNotes,
+    @JsonProperty("angleId") String angleId,
+    @JsonProperty("platform") String platform,
     @JsonProperty("uploadedBy") String uploadedBy,
     @JsonProperty("createdAt") String createdAt) {}

@@ -17,6 +17,8 @@ import java.util.Map;
  * @param notes May be null.
  * @param source May be null.
  * @param preferredCompensation May be null.
+ * @param ownerUserId Format: uuid. May be null.
+ * @param customFields Values of the organization's custom fields (creator_fields.list), by field id
  * @param createdAt Format: date-time.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -29,4 +31,6 @@ public record CreatorRelationship(
     @JsonProperty("tags") List<String> tags,
     @JsonProperty("source") String source,
     @JsonProperty("preferredCompensation") String preferredCompensation,
+    @JsonProperty("ownerUserId") String ownerUserId,
+    @JsonProperty("customFields") Map<String, String> customFields,
     @JsonProperty("createdAt") String createdAt) {}

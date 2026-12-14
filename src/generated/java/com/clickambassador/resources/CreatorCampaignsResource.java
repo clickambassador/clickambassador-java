@@ -19,10 +19,12 @@ import com.clickambassador.models.CreatorParticipation;
 public final class CreatorCampaignsResource {
   private final Transport transport;
   private final CreatorCampaignsAssetsResource assets;
+  private final CreatorCampaignsClipsResource clips;
 
   public CreatorCampaignsResource(Transport transport) {
     this.transport = transport;
     this.assets = new CreatorCampaignsAssetsResource(transport);
+    this.clips = new CreatorCampaignsClipsResource(transport);
   }
 
   /**
@@ -30,6 +32,13 @@ public final class CreatorCampaignsResource {
    */
   public CreatorCampaignsAssetsResource assets() {
     return assets;
+  }
+
+  /**
+   * Operations under {@code creator.campaigns.clips}.
+   */
+  public CreatorCampaignsClipsResource clips() {
+    return clips;
   }
 
   /**
@@ -119,7 +128,7 @@ public final class CreatorCampaignsResource {
    * Flags: idempotent.
    */
   public CreatorCampaignOffer get(String id) {
-    return get(id, null);
+    return get(id, null, null);
   }
 
   /**
@@ -130,8 +139,20 @@ public final class CreatorCampaignsResource {
    * <p>Operation {@code creator.campaigns.get}; audience creator; scopes applications:read.
    * Flags: idempotent.
    */
-  public CreatorCampaignOffer get(String id, RequestOptions options) {
-    return transport.execute(Operations.CREATOR_CAMPAIGNS_GET, List.of(id), null, options);
+  public CreatorCampaignOffer get(String id, CreatorCampaignsGetParams params) {
+    return get(id, params, null);
+  }
+
+  /**
+   * A campaign's offer as this creator sees it.
+   *
+   * <p>The full offer: brief, what it pays, requirements, application questions and perks, plus this creator's participation and whether they qualify (with the reasons when not). Works for campaigns the public cannot see but this creator can: their invite-only and paused ones. A campaign the creator may not see reads as not found. Reads only.
+   *
+   * <p>Operation {@code creator.campaigns.get}; audience creator; scopes applications:read.
+   * Flags: idempotent.
+   */
+  public CreatorCampaignOffer get(String id, CreatorCampaignsGetParams params, RequestOptions options) {
+    return transport.execute(Operations.CREATOR_CAMPAIGNS_GET, List.of(id), params, options);
   }
 
   /**

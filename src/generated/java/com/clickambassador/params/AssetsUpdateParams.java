@@ -63,6 +63,20 @@ public final class AssetsUpdateParams extends Params {
       return putBody("campaignId", campaignId);
     }
 
+    /**
+     * The id of one of the campaign's brief angles: the asset is part of that angle's kit, and creators who pick the angle get it. Null: for every angle. Needs `campaignId`
+     */
+    public Builder angleId(String angleId) {
+      return putBody("angleId", angleId);
+    }
+
+    /**
+     * The platform the asset is cut for (a 9:16 cut for TikTok, a 16:9 one for YouTube); null: for any One of: tiktok, instagram, youtube, facebook, x.
+     */
+    public Builder platform(String platform) {
+      return putBody("platform", platform);
+    }
+
     public AssetsUpdateParams build() {
       return new AssetsUpdateParams(this);
     }

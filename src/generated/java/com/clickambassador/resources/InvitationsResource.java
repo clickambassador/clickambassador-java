@@ -10,6 +10,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import java.util.List;
 import java.util.Map;
 import com.clickambassador.models.Invitation;
+import com.clickambassador.models.InvitationSendStats;
 import com.clickambassador.models.InvitationsCreateResponse;
 
 /**
@@ -77,10 +78,10 @@ public final class InvitationsResource {
   /**
    * Invite creators, an email address, or create an open link.
    *
-   * <p>Also in bulk: a list of email addresses, one of the organization's creator lists, or the creators of another of its campaigns (`target.kind` emails, list, campaign). With `followUpDays` an unanswered invitation is sent again by itself. Invites up to 500 creators by id (each is notified), one email address (an email is sent), or makes an open link anyone can accept. Creators already invited or participating are skipped and listed in skippedCreatorIds. Free; nothing is owed until an invited creator earns.
+   * <p>Also in bulk: a list of email addresses, one of the organization's creator lists, or the creators of another of its campaigns (`target.kind` emails, list, campaign). With `followUpDays` an unanswered invitation is sent again by itself; `steps` makes that a sequence with a message per step, and `variantB` splits the recipients evenly between two subjects or messages (counts: invitations.stats). Every step goes out as an in-app notification and an email: no platform lets us send a direct message to a social account, so there is no DM step. A sequence stops when the creator joins, declines or writes to you. Invites up to 500 creators by id (each is notified), one email address (an email is sent), or makes an open link anyone can accept. Creators already invited or participating are skipped and listed in skippedCreatorIds. Free; nothing is owed until an invited creator earns.
    *
    * <p>Operation {@code invitations.create}; audience business; scopes invitations:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public InvitationsCreateResponse create(InvitationsCreateParams params) {
     return create(params, null);
@@ -89,10 +90,10 @@ public final class InvitationsResource {
   /**
    * Invite creators, an email address, or create an open link.
    *
-   * <p>Also in bulk: a list of email addresses, one of the organization's creator lists, or the creators of another of its campaigns (`target.kind` emails, list, campaign). With `followUpDays` an unanswered invitation is sent again by itself. Invites up to 500 creators by id (each is notified), one email address (an email is sent), or makes an open link anyone can accept. Creators already invited or participating are skipped and listed in skippedCreatorIds. Free; nothing is owed until an invited creator earns.
+   * <p>Also in bulk: a list of email addresses, one of the organization's creator lists, or the creators of another of its campaigns (`target.kind` emails, list, campaign). With `followUpDays` an unanswered invitation is sent again by itself; `steps` makes that a sequence with a message per step, and `variantB` splits the recipients evenly between two subjects or messages (counts: invitations.stats). Every step goes out as an in-app notification and an email: no platform lets us send a direct message to a social account, so there is no DM step. A sequence stops when the creator joins, declines or writes to you. Invites up to 500 creators by id (each is notified), one email address (an email is sent), or makes an open link anyone can accept. Creators already invited or participating are skipped and listed in skippedCreatorIds. Free; nothing is owed until an invited creator earns.
    *
    * <p>Operation {@code invitations.create}; audience business; scopes invitations:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public InvitationsCreateResponse create(InvitationsCreateParams params, RequestOptions options) {
     return transport.execute(Operations.INVITATIONS_CREATE, List.of(), params, options);
@@ -104,7 +105,7 @@ public final class InvitationsResource {
    * <p>Withdraws a pending invitation: its link stops working. An invitation that was already accepted is not undone.
    *
    * <p>Operation {@code invitations.revoke}; audience business; scopes invitations:write.
-   * Flags: mutates, idempotent, destructive.
+   * Flags: mutates, idempotent, destructive, dryRun.
    */
   public Invitation revoke(String id) {
     return revoke(id, null);
@@ -116,7 +117,7 @@ public final class InvitationsResource {
    * <p>Withdraws a pending invitation: its link stops working. An invitation that was already accepted is not undone.
    *
    * <p>Operation {@code invitations.revoke}; audience business; scopes invitations:write.
-   * Flags: mutates, idempotent, destructive.
+   * Flags: mutates, idempotent, destructive, dryRun.
    */
   public Invitation revoke(String id, RequestOptions options) {
     return transport.execute(Operations.INVITATIONS_REVOKE, List.of(id), null, options);
@@ -128,7 +129,7 @@ public final class InvitationsResource {
    * <p>Notifies the invited creator (or emails the invited address) once more and renews the invitation when it had expired. For pending or expired invitations; an accepted or revoked one answers 409. Free.
    *
    * <p>Operation {@code invitations.resend}; audience business; scopes invitations:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public Invitation resend(String id) {
     return resend(id, null, null);
@@ -140,7 +141,7 @@ public final class InvitationsResource {
    * <p>Notifies the invited creator (or emails the invited address) once more and renews the invitation when it had expired. For pending or expired invitations; an accepted or revoked one answers 409. Free.
    *
    * <p>Operation {@code invitations.resend}; audience business; scopes invitations:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public Invitation resend(String id, InvitationsResendParams params) {
     return resend(id, params, null);
@@ -152,9 +153,33 @@ public final class InvitationsResource {
    * <p>Notifies the invited creator (or emails the invited address) once more and renews the invitation when it had expired. For pending or expired invitations; an accepted or revoked one answers 409. Free.
    *
    * <p>Operation {@code invitations.resend}; audience business; scopes invitations:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public Invitation resend(String id, InvitationsResendParams params, RequestOptions options) {
     return transport.execute(Operations.INVITATIONS_RESEND, List.of(id), params, options);
+  }
+
+  /**
+   * Counts per send, per variant and per step of a campaign's invitations.
+   *
+   * <p>For each send (one invitations.create call to creators or email addresses), newest first: how many invitations each step went out for, and how many were opened and accepted at that step, per variant. Step 0 is the invitation, step n its n-th follow-up. `opened` counts invitations whose page was opened, at the step current when it first was; we do not see whether an email was opened, and a creator can join from the app without opening the page. Reads only.
+   *
+   * <p>Operation {@code invitations.stats}; audience business; scopes invitations:read.
+   * Flags: idempotent.
+   */
+  public List<InvitationSendStats> stats(InvitationsStatsParams params) {
+    return stats(params, null);
+  }
+
+  /**
+   * Counts per send, per variant and per step of a campaign's invitations.
+   *
+   * <p>For each send (one invitations.create call to creators or email addresses), newest first: how many invitations each step went out for, and how many were opened and accepted at that step, per variant. Step 0 is the invitation, step n its n-th follow-up. `opened` counts invitations whose page was opened, at the step current when it first was; we do not see whether an email was opened, and a creator can join from the app without opening the page. Reads only.
+   *
+   * <p>Operation {@code invitations.stats}; audience business; scopes invitations:read.
+   * Flags: idempotent.
+   */
+  public List<InvitationSendStats> stats(InvitationsStatsParams params, RequestOptions options) {
+    return transport.execute(Operations.INVITATIONS_STATS, List.of(), params, options);
   }
 }

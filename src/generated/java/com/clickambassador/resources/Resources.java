@@ -20,6 +20,7 @@ public abstract class Resources {
   private final OperationsResource operations;
   private final CampaignsResource campaigns;
   private final ParticipationsResource participations;
+  private final RateCardsResource rateCards;
   private final InvitationsResource invitations;
   private final DraftsResource drafts;
   private final PublicationsResource publications;
@@ -29,10 +30,14 @@ public abstract class Resources {
   private final InvoicesResource invoices;
   private final DisputesResource disputes;
   private final AnalyticsResource analytics;
+  private final ReportsResource reports;
+  private final ExportsResource exports;
   private final CreatorsResource creators;
   private final PipelineResource pipeline;
   private final CreatorListsResource creatorLists;
   private final SavedSearchesResource savedSearches;
+  private final CreatorFieldsResource creatorFields;
+  private final CreatorTasksResource creatorTasks;
   private final RulesResource rules;
   private final WebhooksResource webhooks;
   private final SandboxResource sandbox;
@@ -68,6 +73,7 @@ public abstract class Resources {
     this.operations = new OperationsResource(transport);
     this.campaigns = new CampaignsResource(transport);
     this.participations = new ParticipationsResource(transport);
+    this.rateCards = new RateCardsResource(transport);
     this.invitations = new InvitationsResource(transport);
     this.drafts = new DraftsResource(transport);
     this.publications = new PublicationsResource(transport);
@@ -77,10 +83,14 @@ public abstract class Resources {
     this.invoices = new InvoicesResource(transport);
     this.disputes = new DisputesResource(transport);
     this.analytics = new AnalyticsResource(transport);
+    this.reports = new ReportsResource(transport);
+    this.exports = new ExportsResource(transport);
     this.creators = new CreatorsResource(transport);
     this.pipeline = new PipelineResource(transport);
     this.creatorLists = new CreatorListsResource(transport);
     this.savedSearches = new SavedSearchesResource(transport);
+    this.creatorFields = new CreatorFieldsResource(transport);
+    this.creatorTasks = new CreatorTasksResource(transport);
     this.rules = new RulesResource(transport);
     this.webhooks = new WebhooksResource(transport);
     this.sandbox = new SandboxResource(transport);
@@ -153,6 +163,13 @@ public abstract class Resources {
   }
 
   /**
+   * Operations under {@code rate_cards}.
+   */
+  public RateCardsResource rateCards() {
+    return rateCards;
+  }
+
+  /**
    * Operations under {@code invitations}.
    */
   public InvitationsResource invitations() {
@@ -216,6 +233,20 @@ public abstract class Resources {
   }
 
   /**
+   * Operations under {@code reports}.
+   */
+  public ReportsResource reports() {
+    return reports;
+  }
+
+  /**
+   * Operations under {@code exports}.
+   */
+  public ExportsResource exports() {
+    return exports;
+  }
+
+  /**
    * Operations under {@code creators}.
    */
   public CreatorsResource creators() {
@@ -241,6 +272,20 @@ public abstract class Resources {
    */
   public SavedSearchesResource savedSearches() {
     return savedSearches;
+  }
+
+  /**
+   * Operations under {@code creator_fields}.
+   */
+  public CreatorFieldsResource creatorFields() {
+    return creatorFields;
+  }
+
+  /**
+   * Operations under {@code creator_tasks}.
+   */
+  public CreatorTasksResource creatorTasks() {
+    return creatorTasks;
   }
 
   /**

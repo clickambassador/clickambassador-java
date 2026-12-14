@@ -60,6 +60,13 @@ public final class SandboxPublicationsSubmitParams extends Params {
       return putBody("draftId", draftId);
     }
 
+    /**
+     * The video as it was posted, a file at a public https address: its frames and what is said in it are compared with the approved draft (`postMatch` on the draft). Post a different video than the approved one to see the clip held Format: uri.
+     */
+    public Builder videoUrl(String videoUrl) {
+      return putBody("videoUrl", videoUrl);
+    }
+
     public SandboxPublicationsSubmitParams build() {
       return new SandboxPublicationsSubmitParams(this);
     }

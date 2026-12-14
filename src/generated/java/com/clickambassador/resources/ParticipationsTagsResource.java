@@ -27,7 +27,7 @@ public final class ParticipationsTagsResource {
    * <p>Sets the organization's private labels on one participant (for sorting the participant list). Replaces the whole set; send an empty list to clear. The creator never sees them. Free.
    *
    * <p>Operation {@code participations.tags.set}; audience business; scopes participations:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public Participation set(String id, ParticipationsTagsSetParams params) {
     return set(id, params, null);
@@ -39,7 +39,7 @@ public final class ParticipationsTagsResource {
    * <p>Sets the organization's private labels on one participant (for sorting the participant list). Replaces the whole set; send an empty list to clear. The creator never sees them. Free.
    *
    * <p>Operation {@code participations.tags.set}; audience business; scopes participations:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public Participation set(String id, ParticipationsTagsSetParams params, RequestOptions options) {
     return transport.execute(Operations.PARTICIPATIONS_TAGS_SET, List.of(id), params, options);

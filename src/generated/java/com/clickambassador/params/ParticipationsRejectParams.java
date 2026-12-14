@@ -31,6 +31,13 @@ public final class ParticipationsRejectParams extends Params {
       return putBody("note", note);
     }
 
+    /**
+     * Another of the organization's campaigns, scheduled or active, to invite this creator to instead Format: uuid.
+     */
+    public Builder inviteToCampaignId(String inviteToCampaignId) {
+      return putBody("inviteToCampaignId", inviteToCampaignId);
+    }
+
     public ParticipationsRejectParams build() {
       return new ParticipationsRejectParams(this);
     }

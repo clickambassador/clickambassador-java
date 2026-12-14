@@ -11,7 +11,7 @@ import java.util.Map;
 
 /**
  * @param participationId Format: uuid.
- * @param participationStatus One of: invited, applied, pending_approval, approved, active, suspended, rejected, completed, withdrawn.
+ * @param participationStatus One of: invited, applied, pending_approval, waitlisted, approved, active, suspended, rejected, completed, withdrawn.
  * @param campaignId Format: uuid.
  * @param campaignStatus One of: draft, pending_review, scheduled, active, paused, budget_exhausted, completed, cancelled, archived.
  * @param destinationUrl Where the referral link leads

@@ -15,9 +15,27 @@ import java.util.Map;
  */
 public final class AnalyticsCampaignResource {
   private final Transport transport;
+  private final AnalyticsCampaignFunnelResource funnel;
+  private final AnalyticsCampaignClipsResource clips;
 
   public AnalyticsCampaignResource(Transport transport) {
     this.transport = transport;
+    this.funnel = new AnalyticsCampaignFunnelResource(transport);
+    this.clips = new AnalyticsCampaignClipsResource(transport);
+  }
+
+  /**
+   * Operations under {@code analytics.campaign.funnel}.
+   */
+  public AnalyticsCampaignFunnelResource funnel() {
+    return funnel;
+  }
+
+  /**
+   * Operations under {@code analytics.campaign.clips}.
+   */
+  public AnalyticsCampaignClipsResource clips() {
+    return clips;
   }
 
   /**

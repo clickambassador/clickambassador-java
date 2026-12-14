@@ -27,10 +27,10 @@ public final class PublicationsMetricsResource {
    * <p>For a clip whose platform cannot be synced: stores the view count a reviewer read off the post as a manual snapshot and settles the clip, so views above what was already paid earn from the campaign budget at the campaign's rate. Returns what was credited now and the clip's total. What is credited counts against the token's daily cap; passing it undoes the call.
    *
    * <p>Operation {@code publications.metrics.record}; audience business; scopes publications:write, money:write.
-   * Flags: mutates, moneyMovement.
+   * Flags: mutates, moneyMovement, dryRun.
    */
-  public PublicationsMetricsRecordResult record(String id, PublicationsMetricsRecordParams params) {
-    return record(id, params, null);
+  public PublicationsMetricsRecordResult record_(String id, PublicationsMetricsRecordParams params) {
+    return record_(id, params, null);
   }
 
   /**
@@ -39,9 +39,9 @@ public final class PublicationsMetricsResource {
    * <p>For a clip whose platform cannot be synced: stores the view count a reviewer read off the post as a manual snapshot and settles the clip, so views above what was already paid earn from the campaign budget at the campaign's rate. Returns what was credited now and the clip's total. What is credited counts against the token's daily cap; passing it undoes the call.
    *
    * <p>Operation {@code publications.metrics.record}; audience business; scopes publications:write, money:write.
-   * Flags: mutates, moneyMovement.
+   * Flags: mutates, moneyMovement, dryRun.
    */
-  public PublicationsMetricsRecordResult record(String id, PublicationsMetricsRecordParams params, RequestOptions options) {
+  public PublicationsMetricsRecordResult record_(String id, PublicationsMetricsRecordParams params, RequestOptions options) {
     return transport.execute(Operations.PUBLICATIONS_METRICS_RECORD, List.of(id), params, options);
   }
 }

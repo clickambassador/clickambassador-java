@@ -16,13 +16,22 @@ import com.clickambassador.models.CreatorProfile;
  */
 public final class ProfileResource {
   private final Transport transport;
+  private final ProfileReferralsResource referrals;
   private final ProfileTrustResource trust;
   private final ProfilePortfolioResource portfolio;
 
   public ProfileResource(Transport transport) {
     this.transport = transport;
+    this.referrals = new ProfileReferralsResource(transport);
     this.trust = new ProfileTrustResource(transport);
     this.portfolio = new ProfilePortfolioResource(transport);
+  }
+
+  /**
+   * Operations under {@code profile.referrals}.
+   */
+  public ProfileReferralsResource referrals() {
+    return referrals;
   }
 
   /**
@@ -66,7 +75,7 @@ public final class ProfileResource {
   /**
    * Edit the creator's profile.
    *
-   * <p>Changes only the fields sent; the public page (when listed) shows them at once. Images are given as https URLs: files cannot be uploaded through the API. `listedPublicly: false` removes the creator from the public directory. A taken or reserved username answers 409 or 422.
+   * <p>Changes only the fields sent; the public page (when listed) shows them at once. Images are given as https URLs: files cannot be uploaded through the API. `listedPublicly: false` removes the creator from the public directory. `showcaseClips: true` lets the companies the creator worked with show their verified clips on public pages (with an earnings band, never the amount); false takes them down at once. A taken or reserved username answers 409 or 422.
    *
    * <p>Operation {@code profile.update}; audience creator; scopes profile:write.
    * Flags: mutates, idempotent.
@@ -78,7 +87,7 @@ public final class ProfileResource {
   /**
    * Edit the creator's profile.
    *
-   * <p>Changes only the fields sent; the public page (when listed) shows them at once. Images are given as https URLs: files cannot be uploaded through the API. `listedPublicly: false` removes the creator from the public directory. A taken or reserved username answers 409 or 422.
+   * <p>Changes only the fields sent; the public page (when listed) shows them at once. Images are given as https URLs: files cannot be uploaded through the API. `listedPublicly: false` removes the creator from the public directory. `showcaseClips: true` lets the companies the creator worked with show their verified clips on public pages (with an earnings band, never the amount); false takes them down at once. A taken or reserved username answers 409 or 422.
    *
    * <p>Operation {@code profile.update}; audience creator; scopes profile:write.
    * Flags: mutates, idempotent.
@@ -90,7 +99,7 @@ public final class ProfileResource {
   /**
    * Edit the creator's profile.
    *
-   * <p>Changes only the fields sent; the public page (when listed) shows them at once. Images are given as https URLs: files cannot be uploaded through the API. `listedPublicly: false` removes the creator from the public directory. A taken or reserved username answers 409 or 422.
+   * <p>Changes only the fields sent; the public page (when listed) shows them at once. Images are given as https URLs: files cannot be uploaded through the API. `listedPublicly: false` removes the creator from the public directory. `showcaseClips: true` lets the companies the creator worked with show their verified clips on public pages (with an earnings band, never the amount); false takes them down at once. A taken or reserved username answers 409 or 422.
    *
    * <p>Operation {@code profile.update}; audience creator; scopes profile:write.
    * Flags: mutates, idempotent.

@@ -104,7 +104,7 @@ public final class DraftsResource {
    * <p>The creator may now post it and submit the publication with this draft's id; one approved draft backs one publication. Needs the member to review content; moves no money. A note is optional.
    *
    * <p>Operation {@code drafts.approve}; audience business; scopes publications:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public ContentDraft approve(String id) {
     return approve(id, null, null);
@@ -116,7 +116,7 @@ public final class DraftsResource {
    * <p>The creator may now post it and submit the publication with this draft's id; one approved draft backs one publication. Needs the member to review content; moves no money. A note is optional.
    *
    * <p>Operation {@code drafts.approve}; audience business; scopes publications:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public ContentDraft approve(String id, DraftsApproveParams params) {
     return approve(id, params, null);
@@ -128,7 +128,7 @@ public final class DraftsResource {
    * <p>The creator may now post it and submit the publication with this draft's id; one approved draft backs one publication. Needs the member to review content; moves no money. A note is optional.
    *
    * <p>Operation {@code drafts.approve}; audience business; scopes publications:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public ContentDraft approve(String id, DraftsApproveParams params, RequestOptions options) {
     return transport.execute(Operations.DRAFTS_APPROVE, List.of(id), params, options);
@@ -140,7 +140,7 @@ public final class DraftsResource {
    * <p>Sends the draft back with a note or comments (optionally at a second of the video); the creator answers with a new version. Allowed `config.approval.maxRevisions` times per draft, then it must be approved or rejected (409).
    *
    * <p>Operation {@code drafts.request_changes}; audience business; scopes publications:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public ContentDraft requestChanges(String id) {
     return requestChanges(id, null, null);
@@ -152,7 +152,7 @@ public final class DraftsResource {
    * <p>Sends the draft back with a note or comments (optionally at a second of the video); the creator answers with a new version. Allowed `config.approval.maxRevisions` times per draft, then it must be approved or rejected (409).
    *
    * <p>Operation {@code drafts.request_changes}; audience business; scopes publications:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public ContentDraft requestChanges(String id, DraftsRequestChangesParams params) {
     return requestChanges(id, params, null);
@@ -164,7 +164,7 @@ public final class DraftsResource {
    * <p>Sends the draft back with a note or comments (optionally at a second of the video); the creator answers with a new version. Allowed `config.approval.maxRevisions` times per draft, then it must be approved or rejected (409).
    *
    * <p>Operation {@code drafts.request_changes}; audience business; scopes publications:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public ContentDraft requestChanges(String id, DraftsRequestChangesParams params, RequestOptions options) {
     return transport.execute(Operations.DRAFTS_REQUEST_CHANGES, List.of(id), params, options);
@@ -176,7 +176,7 @@ public final class DraftsResource {
    * <p>Ends this draft with a reason the creator reads. The creator can send a different draft.
    *
    * <p>Operation {@code drafts.reject}; audience business; scopes publications:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public ContentDraft reject(String id) {
     return reject(id, null, null);
@@ -188,7 +188,7 @@ public final class DraftsResource {
    * <p>Ends this draft with a reason the creator reads. The creator can send a different draft.
    *
    * <p>Operation {@code drafts.reject}; audience business; scopes publications:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public ContentDraft reject(String id, DraftsRejectParams params) {
     return reject(id, params, null);
@@ -200,7 +200,7 @@ public final class DraftsResource {
    * <p>Ends this draft with a reason the creator reads. The creator can send a different draft.
    *
    * <p>Operation {@code drafts.reject}; audience business; scopes publications:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public ContentDraft reject(String id, DraftsRejectParams params, RequestOptions options) {
     return transport.execute(Operations.DRAFTS_REJECT, List.of(id), params, options);
@@ -212,7 +212,7 @@ public final class DraftsResource {
    * <p>Approves, sends back or rejects up to 100 pending drafts of the organization in one call, with one note for all (required unless approving). Each draft is answered by itself: `results` says which went through and why another did not (already answered, the revision limit); an id that is not one of the organization's drafts fails the whole call with 404. Approving pays a campaign's sample fee where one is set.
    *
    * <p>Operation {@code drafts.bulk_review}; audience business; scopes publications:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public DraftsBulkReviewResult bulkReview(DraftsBulkReviewParams params) {
     return bulkReview(params, null);
@@ -224,7 +224,7 @@ public final class DraftsResource {
    * <p>Approves, sends back or rejects up to 100 pending drafts of the organization in one call, with one note for all (required unless approving). Each draft is answered by itself: `results` says which went through and why another did not (already answered, the revision limit); an id that is not one of the organization's drafts fails the whole call with 404. Approving pays a campaign's sample fee where one is set.
    *
    * <p>Operation {@code drafts.bulk_review}; audience business; scopes publications:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public DraftsBulkReviewResult bulkReview(DraftsBulkReviewParams params, RequestOptions options) {
     return transport.execute(Operations.DRAFTS_BULK_REVIEW, List.of(), params, options);

@@ -20,6 +20,7 @@ import java.util.Map;
  * @param tagline May be null.
  * @param accentColor May be null.
  * @param featuredCampaignId Format: uuid. May be null.
+ * @param verification May be null.
  * @param country May be null.
  * @param contactEmail May be null.
  * @param platformFeeBps May be null.
@@ -34,6 +35,7 @@ public record AccountOrganization(
     @JsonProperty("kind") String kind,
     @JsonProperty("name") String name,
     @JsonProperty("slug") String slug,
+    @JsonProperty("previousSlugs") List<String> previousSlugs,
     @JsonProperty("website") String website,
     @JsonProperty("industry") String industry,
     @JsonProperty("description") String description,
@@ -42,6 +44,8 @@ public record AccountOrganization(
     @JsonProperty("tagline") String tagline,
     @JsonProperty("accentColor") String accentColor,
     @JsonProperty("featuredCampaignId") String featuredCampaignId,
+    @JsonProperty("page") JsonNode page,
+    @JsonProperty("verification") JsonNode verification,
     @JsonProperty("country") String country,
     @JsonProperty("contactEmail") String contactEmail,
     @JsonProperty("platformFeeBps") Long platformFeeBps,

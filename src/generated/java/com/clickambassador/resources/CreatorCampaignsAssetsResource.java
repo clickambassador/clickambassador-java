@@ -24,24 +24,36 @@ public final class CreatorCampaignsAssetsResource {
   /**
    * A campaign's source material.
    *
-   * <p>The files and links the business provides for a campaign (footage, logos, guidelines). Accepted participants get everything; anyone else who may view the campaign gets only the assets open to them. `canDownload` is false for view-only assets. Reads only.
+   * <p>The files and links the business provides for a campaign (footage, logos, guidelines). Accepted participants get everything; anyone else who may view the campaign gets only the assets open to them. `canDownload` is false for view-only assets. An asset may be made for one of the brief's angles (`angleId`) or one platform (`platform`); `angle` and `platform` narrow the list to that kit, which always includes the assets made for every angle and platform. Reads only.
    *
    * <p>Operation {@code creator.campaigns.assets.list}; audience creator; scopes applications:read.
    * Flags: idempotent.
    */
   public List<CreatorCampaignAsset> list(String id) {
-    return list(id, null);
+    return list(id, null, null);
   }
 
   /**
    * A campaign's source material.
    *
-   * <p>The files and links the business provides for a campaign (footage, logos, guidelines). Accepted participants get everything; anyone else who may view the campaign gets only the assets open to them. `canDownload` is false for view-only assets. Reads only.
+   * <p>The files and links the business provides for a campaign (footage, logos, guidelines). Accepted participants get everything; anyone else who may view the campaign gets only the assets open to them. `canDownload` is false for view-only assets. An asset may be made for one of the brief's angles (`angleId`) or one platform (`platform`); `angle` and `platform` narrow the list to that kit, which always includes the assets made for every angle and platform. Reads only.
    *
    * <p>Operation {@code creator.campaigns.assets.list}; audience creator; scopes applications:read.
    * Flags: idempotent.
    */
-  public List<CreatorCampaignAsset> list(String id, RequestOptions options) {
-    return transport.execute(Operations.CREATOR_CAMPAIGNS_ASSETS_LIST, List.of(id), null, options);
+  public List<CreatorCampaignAsset> list(String id, CreatorCampaignsAssetsListParams params) {
+    return list(id, params, null);
+  }
+
+  /**
+   * A campaign's source material.
+   *
+   * <p>The files and links the business provides for a campaign (footage, logos, guidelines). Accepted participants get everything; anyone else who may view the campaign gets only the assets open to them. `canDownload` is false for view-only assets. An asset may be made for one of the brief's angles (`angleId`) or one platform (`platform`); `angle` and `platform` narrow the list to that kit, which always includes the assets made for every angle and platform. Reads only.
+   *
+   * <p>Operation {@code creator.campaigns.assets.list}; audience creator; scopes applications:read.
+   * Flags: idempotent.
+   */
+  public List<CreatorCampaignAsset> list(String id, CreatorCampaignsAssetsListParams params, RequestOptions options) {
+    return transport.execute(Operations.CREATOR_CAMPAIGNS_ASSETS_LIST, List.of(id), params, options);
   }
 }

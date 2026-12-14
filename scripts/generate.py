@@ -25,6 +25,7 @@ KEYWORDS = set(
     volatile while true false null var record yield
     clone finalize getClass hashCode notify notifyAll toString wait equals""".split()
 )
+OBJECT_METHODS = set("clone finalize getClass hashCode notify notifyAll toString wait equals".split())
 # Names of hand-written types a generated model must not shadow.
 RESERVED_MODELS = {"Page", "Paged", "PageInfo", "Params", "Operation", "Operations", "RequestOptions", "Transport",
                    "ClickAmbassador", "Resources"}
@@ -43,6 +44,13 @@ def pascal(s):
 def camel(s):
     p = pascal(s)
     return p[:1].lower() + p[1:]
+
+
+def method(op):
+    """The Java method of an operation: its last segment, with a trailing underscore when Java reserves the word
+    (creators.import is creators().import_). A name Object also has (clone) is fine here: the method takes arguments."""
+    name = camel(op.id.rsplit(".", 1)[1])
+    return name + "_" if name in KEYWORDS - OBJECT_METHODS else name
 
 
 def ident(wire):
@@ -406,7 +414,7 @@ def emit_resources(ops):
 
     for path, node in tree.items():
         name = cname(path)
-        methods = {camel(op.id.rsplit(".", 1)[1]) for op in node["ops"]}
+        methods = {method(op) for op in node["ops"]}
         assert not methods & {accessor(c) for c in node["children"]}, path
         root = not path
         b = javadoc(["The API's resources, by name. {@link %s.ClickAmbassador} is the client." % PKG] if root else
@@ -436,7 +444,7 @@ def emit_resources(ops):
 
 
 def methods_of(op):
-    name = camel(op.id.rsplit(".", 1)[1])
+    name = method(op)
     path_decl = ["String " + ident(p) for p in op.path_params]
     path_args = [ident(p) for p in op.path_params]
     plist = "List.of(" + ", ".join(path_args) + ")"

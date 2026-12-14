@@ -28,7 +28,14 @@ import java.util.Map;
  * @param angle May be null.
  * @param adCode May be null.
  * @param adCodeAt Format: date-time. May be null.
+ * @param adCodeExpiresAt Format: date-time. May be null.
+ * @param adCodeUsedAt Format: date-time. May be null.
+ * @param adCodeRemindedAt Format: date-time. May be null.
+ * @param hook May be null.
+ * @param approvedViews May be null.
+ * @param termsVersion May be null.
  * @param duplicateOfId Set when this is the same video as an earlier publication: it then waits for the brand's review and earns nothing meanwhile Format: uuid. May be null.
+ * @param topPerformerAt Format: date-time. May be null.
  * @param rights What the business may do with the clip beyond the creator's own post (the campaign's `config.rights`); null when the campaign asks for nothing May be null.
  * @param history View counts over time, oldest first
  */
@@ -55,7 +62,14 @@ public record CreatorPublication(
     @JsonProperty("angle") String angle,
     @JsonProperty("adCode") String adCode,
     @JsonProperty("adCodeAt") String adCodeAt,
+    @JsonProperty("adCodeExpiresAt") String adCodeExpiresAt,
+    @JsonProperty("adCodeUsedAt") String adCodeUsedAt,
+    @JsonProperty("adCodeRemindedAt") String adCodeRemindedAt,
+    @JsonProperty("hook") String hook,
+    @JsonProperty("approvedViews") Long approvedViews,
+    @JsonProperty("termsVersion") Long termsVersion,
     @JsonProperty("duplicateOfId") String duplicateOfId,
+    @JsonProperty("topPerformerAt") String topPerformerAt,
     @JsonProperty("campaignName") String campaignName,
     @JsonProperty("currency") String currency,
     @JsonProperty("rights") CreatorPublication.Rights rights,

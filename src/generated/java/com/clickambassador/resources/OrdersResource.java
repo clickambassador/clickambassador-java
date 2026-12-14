@@ -215,7 +215,7 @@ public final class OrdersResource {
    * <p>Asks the creator to revise a delivered order, with a note saying what should change. Uses one of the revisions the package includes; when none are left the call answers 409 and the choice is to approve or to contact the creator. Free.
    *
    * <p>Operation {@code orders.request_revision}; audience business; scopes orders:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public Order requestRevision(String id, OrdersRequestRevisionParams params) {
     return requestRevision(id, params, null);
@@ -227,7 +227,7 @@ public final class OrdersResource {
    * <p>Asks the creator to revise a delivered order, with a note saying what should change. Uses one of the revisions the package includes; when none are left the call answers 409 and the choice is to approve or to contact the creator. Free.
    *
    * <p>Operation {@code orders.request_revision}; audience business; scopes orders:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public Order requestRevision(String id, OrdersRequestRevisionParams params, RequestOptions options) {
     return transport.execute(Operations.ORDERS_REQUEST_REVISION, List.of(id), params, options);

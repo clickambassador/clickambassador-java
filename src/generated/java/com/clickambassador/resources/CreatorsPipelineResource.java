@@ -27,7 +27,7 @@ public final class CreatorsPipelineResource {
    * <p>Sets where the creator stands in this organization's recruiting pipeline, forwards or backwards. Invitations, applications and approvals also advance it on their own. Private to the organization. Free.
    *
    * <p>Operation {@code creators.pipeline.set}; audience business; scopes creators:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public CreatorRelationship set(String creatorId, CreatorsPipelineSetParams params) {
     return set(creatorId, params, null);
@@ -39,7 +39,7 @@ public final class CreatorsPipelineResource {
    * <p>Sets where the creator stands in this organization's recruiting pipeline, forwards or backwards. Invitations, applications and approvals also advance it on their own. Private to the organization. Free.
    *
    * <p>Operation {@code creators.pipeline.set}; audience business; scopes creators:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public CreatorRelationship set(String creatorId, CreatorsPipelineSetParams params, RequestOptions options) {
     return transport.execute(Operations.CREATORS_PIPELINE_SET, List.of(creatorId), params, options);

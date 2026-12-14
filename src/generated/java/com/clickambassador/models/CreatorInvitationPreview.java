@@ -53,9 +53,10 @@ public record CreatorInvitationPreview(
      * @param objective Required to publish. What the content should achieve
      * @param messaging Key points to get across May be null.
      * @param requiredMentions Accounts or names every publication must mention
+     * @param spokenMentions Names that must be said out loud in the video, checked against what is heard in a draft
      * @param hashtags Hashtags every publication must carry
      * @param prohibitedClaims Things creators must not say
-     * @param angles Content angles creators can pick from, like "before and after" or "day in the life"
+     * @param angles Content angles creators pick from when they send a draft or a clip, each with its own hooks, beats, examples and optionally its own rate. A plain string is an angle of that name and nothing more
      * @param lengthGuidance How long a clip should be, like 15 to 45 seconds May be null.
      * @param minSeconds Shortest clip accepted, in seconds; drafts are checked against it May be null.
      * @param maxSeconds Longest clip accepted, in seconds; drafts are checked against it May be null.
@@ -71,9 +72,10 @@ public record CreatorInvitationPreview(
         @JsonProperty("objective") String objective,
         @JsonProperty("messaging") String messaging,
         @JsonProperty("requiredMentions") List<String> requiredMentions,
+        @JsonProperty("spokenMentions") List<String> spokenMentions,
         @JsonProperty("hashtags") List<String> hashtags,
         @JsonProperty("prohibitedClaims") List<String> prohibitedClaims,
-        @JsonProperty("angles") List<String> angles,
+        @JsonProperty("angles") List<JsonNode> angles,
         @JsonProperty("lengthGuidance") String lengthGuidance,
         @JsonProperty("minSeconds") Long minSeconds,
         @JsonProperty("maxSeconds") Long maxSeconds,

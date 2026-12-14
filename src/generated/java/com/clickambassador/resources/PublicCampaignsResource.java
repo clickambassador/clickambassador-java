@@ -109,7 +109,7 @@ public final class PublicCampaignsResource {
    * Flags: idempotent.
    */
   public PublicCampaign get(String id) {
-    return get(id, null);
+    return get(id, null, null);
   }
 
   /**
@@ -120,7 +120,19 @@ public final class PublicCampaignsResource {
    * <p>Operation {@code public.campaigns.get}; no credentials needed.
    * Flags: idempotent.
    */
-  public PublicCampaign get(String id, RequestOptions options) {
-    return transport.execute(Operations.PUBLIC_CAMPAIGNS_GET, List.of(id), null, options);
+  public PublicCampaign get(String id, PublicCampaignsGetParams params) {
+    return get(id, params, null);
+  }
+
+  /**
+   * One public campaign: brief, terms and requirements.
+   *
+   * <p>The offer page of a listed campaign: the brief, what a creator earns, who qualifies, application questions and perks. A campaign that is not publicly listed reads as not found. Needs no credentials.
+   *
+   * <p>Operation {@code public.campaigns.get}; no credentials needed.
+   * Flags: idempotent.
+   */
+  public PublicCampaign get(String id, PublicCampaignsGetParams params, RequestOptions options) {
+    return transport.execute(Operations.PUBLIC_CAMPAIGNS_GET, List.of(id), params, options);
   }
 }

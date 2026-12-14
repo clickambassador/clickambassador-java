@@ -44,10 +44,31 @@ public final class InvitationsCreateParams extends Params {
     }
 
     /**
+     * The title of the notification and email, with the same placeholders; absent: "{brand} invited you to join {campaign}"
+     */
+    public Builder subject(String subject) {
+      return putBody("subject", subject);
+    }
+
+    /**
      * Send the invitation again this many days after it was created while it is unanswered, like [3, 7]; ascending, three at most
      */
     public Builder followUpDays(List<Long> followUpDays) {
       return putBody("followUpDays", followUpDays);
+    }
+
+    /**
+     * Instead of followUpDays: the follow-up steps of a sequence, ascending by afterDays, five at most
+     */
+    public Builder steps(List<InvitationsCreateParams.Step> steps) {
+      return putBody("steps", steps);
+    }
+
+    /**
+     * A second subject and/or first message. Recipients alternate between the two, so each half gets one; not for open links or handles
+     */
+    public Builder variantB(InvitationsCreateParams.VariantB variantB) {
+      return putBody("variantB", variantB);
     }
 
     /**
@@ -61,4 +82,24 @@ public final class InvitationsCreateParams extends Params {
       return new InvitationsCreateParams(this);
     }
   }
+
+  /**
+   * @param afterDays Days after the invitation was created
+   * @param message This step's message, with the same placeholders; absent: the first message again May be null.
+   */
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public record Step(
+      @JsonProperty("afterDays") Long afterDays,
+      @JsonProperty("message") String message) {}
+
+  /**
+   * A second subject and/or first message. Recipients alternate between the two, so each half gets one; not for open links or handles
+   *
+   * @param subject May be null.
+   * @param message May be null.
+   */
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public record VariantB(
+      @JsonProperty("subject") String subject,
+      @JsonProperty("message") String message) {}
 }

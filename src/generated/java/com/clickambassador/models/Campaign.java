@@ -22,6 +22,8 @@ import java.util.Map;
  * @param industry May be null.
  * @param config Compensation and program settings. A connected program's credentials are reduced to their kind; secrets never leave the server
  * @param moderationNote May be null.
+ * @param pausedReason Why a `paused` campaign is paused: `manual` (a member paused it), `moderation` (Click Ambassador did; `moderationNote` says why), `payment_failed` (an invoice of the organization is overdue). Null in every other status; a campaign out of money is `budget_exhausted`, not paused One of: manual, moderation, payment_failed. May be null.
+ * @param pausedBy The user who paused it; null when it was paused automatically Format: uuid. May be null.
  * @param createdBy Format: uuid. May be null.
  * @param publishedAt Format: date-time. May be null.
  * @param createdAt Format: date-time.
@@ -50,6 +52,9 @@ public record Campaign(
     @JsonProperty("earnedCents") Long earnedCents,
     @JsonProperty("paidCents") Long paidCents,
     @JsonProperty("moderationNote") String moderationNote,
+    @JsonProperty("pausedReason") String pausedReason,
+    @JsonProperty("pausedBy") String pausedBy,
     @JsonProperty("createdBy") String createdBy,
     @JsonProperty("publishedAt") String publishedAt,
+    @JsonProperty("termsVersion") Long termsVersion,
     @JsonProperty("createdAt") String createdAt) {}

@@ -15,12 +15,16 @@ import java.util.Map;
  * @param campaignId Format: uuid.
  * @param creatorId Format: uuid.
  * @param platform One of: tiktok, instagram, youtube, facebook, x.
+ * @param angle May be null.
+ * @param hook May be null.
  * @param status One of: pending, changes_requested, approved, rejected.
  * @param rounds Every version sent with the answer it got, oldest first; the last is the current one
- * @param checks The current version against the brief; fix what is not ok before the reviewer has to ask
+ * @param checks The current version against the brief: mentions (written or said), `spokenMentions` (must be said), hashtags, disclosure, prohibited claims (in the caption and in what is said, word for word, and by meaning where the organization saved an AI key), length and frame
+ * @param transcript What is said in the current version's video, heard by our own speech-to-text; `text` is empty when nobody speaks. Null when the draft is not a video file at a public https address (a page that plays it cannot be heard) May be null.
  * @param publicationId Format: uuid. May be null.
- * @param postMatch The published post compared with this draft (hashtags, length), where the platform lets the post be read; null until then. Not ok: the publication waits for a reviewer and earns nothing meanwhile May be null.
+ * @param postMatch The published post compared with this draft, once; null until then. `ok: false`: the publication waits for a reviewer and earns nothing meanwhile (fraud alert `draft_mismatch`) May be null.
  * @param submittedAt Format: date-time.
+ * @param slaWarnedAt Format: date-time. May be null.
  * @param decidedAt Format: date-time. May be null.
  * @param createdAt Format: date-time.
  */
@@ -31,12 +35,16 @@ public record CreatorDraft(
     @JsonProperty("campaignId") String campaignId,
     @JsonProperty("creatorId") String creatorId,
     @JsonProperty("platform") String platform,
+    @JsonProperty("angle") String angle,
+    @JsonProperty("hook") String hook,
     @JsonProperty("status") String status,
     @JsonProperty("rounds") List<CreatorDraft.Round> rounds,
     @JsonProperty("checks") List<CreatorDraft.Check> checks,
+    @JsonProperty("transcript") CreatorDraft.Transcript transcript,
     @JsonProperty("publicationId") String publicationId,
     @JsonProperty("postMatch") CreatorDraft.PostMatch postMatch,
     @JsonProperty("submittedAt") String submittedAt,
+    @JsonProperty("slaWarnedAt") String slaWarnedAt,
     @JsonProperty("decidedAt") String decidedAt,
     @JsonProperty("createdAt") String createdAt,
     @JsonProperty("creatorName") String creatorName,
@@ -80,19 +88,132 @@ public record CreatorDraft(
         @JsonProperty("text") String text) {}
   }
 
+  /**
+   * @param kind One of: mention, spoken, hashtag, disclosure, claim, length, frame. May be null.
+   * @param value The mention, hashtag, disclosure or claim the rule is about May be null.
+   * @param caption Whether it is written in the caption or hashtags May be null.
+   * @param transcript Whether it is said in the video; null when the video could not be heard (the draft is not a video file, or it has no sound) May be null.
+   * @param atSeconds Where in the video it is said May be null.
+   */
   @JsonInclude(JsonInclude.Include.NON_NULL)
   public record Check(
       @JsonProperty("rule") String rule,
-      @JsonProperty("ok") Boolean ok) {}
+      @JsonProperty("ok") Boolean ok,
+      @JsonProperty("kind") String kind,
+      @JsonProperty("value") String value,
+      @JsonProperty("caption") Boolean caption,
+      @JsonProperty("transcript") Boolean transcript,
+      @JsonProperty("atSeconds") Double atSeconds) {}
+
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public record Transcript(
+      @JsonProperty("language") String language,
+      @JsonProperty("text") String text,
+      @JsonProperty("segments") List<CreatorDraft.Transcript.Segment> segments) {
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record Segment(
+        @JsonProperty("start") Double start,
+        @JsonProperty("end") Double end,
+        @JsonProperty("text") String text) {}
+  }
 
   /**
    * @param checkedAt Format: date-time.
-   * @param frames The video itself, where the platform publishes pictures of it (YouTube): `match` when those pictures are moments of the approved draft, `differ` when they are not (a problem), `unread` when the draft is a link to a page and not a video file; absent where the platform gives no pictures One of: match, differ, unread. May be null.
+   * @param ok False when a check failed, true when every check that ran passed, null when none could run May be null.
+   * @param frames The `video` check in one word; `unread`: the draft is a link to a page and not a video file One of: match, differ, unread. May be null.
+   * @param checks Each comparison. `ok: null` with a `reason` means it could not run (`platform_does_not_expose_text`, `platform_does_not_expose_length`, `platform_does_not_expose_media`, `draft_is_not_a_video_file`, `draft_does_not_state_its_length`, `could_not_be_heard`, `no_speech`): never a pass. `video`: `stills_phash` compares the pictures a platform publishes of the video (YouTube) with the draft's frames, `frame_phash` the posted file itself (sandbox `videoUrl`). `audio`: `transcript` compares what is said, where the posted file can be heard May be null.
    */
   @JsonInclude(JsonInclude.Include.NON_NULL)
   public record PostMatch(
       @JsonProperty("checkedAt") String checkedAt,
       @JsonProperty("ok") Boolean ok,
       @JsonProperty("problems") List<String> problems,
-      @JsonProperty("frames") String frames) {}
+      @JsonProperty("frames") String frames,
+      @JsonProperty("checks") CreatorDraft.PostMatch.Checks checks) {
+    /**
+     * Each comparison. `ok: null` with a `reason` means it could not run (`platform_does_not_expose_text`, `platform_does_not_expose_length`, `platform_does_not_expose_media`, `draft_is_not_a_video_file`, `draft_does_not_state_its_length`, `could_not_be_heard`, `no_speech`): never a pass. `video`: `stills_phash` compares the pictures a platform publishes of the video (YouTube) with the draft's frames, `frame_phash` the posted file itself (sandbox `videoUrl`). `audio`: `transcript` compares what is said, where the posted file can be heard
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record Checks(
+        @JsonProperty("hashtags") CreatorDraft.PostMatch.Checks.Hashtags hashtags,
+        @JsonProperty("length") CreatorDraft.PostMatch.Checks.Length length,
+        @JsonProperty("video") CreatorDraft.PostMatch.Checks.Video video,
+        @JsonProperty("audio") CreatorDraft.PostMatch.Checks.Audio audio) {
+      /**
+       * @param ok May be null.
+       * @param reason May be null.
+       * @param similarity May be null.
+       * @param method May be null.
+       * @param threshold May be null.
+       * @param draftSeconds May be null.
+       * @param postSeconds May be null.
+       */
+      @JsonInclude(JsonInclude.Include.NON_NULL)
+      public record Hashtags(
+          @JsonProperty("ok") Boolean ok,
+          @JsonProperty("reason") String reason,
+          @JsonProperty("similarity") Double similarity,
+          @JsonProperty("method") String method,
+          @JsonProperty("threshold") Double threshold,
+          @JsonProperty("draftSeconds") Double draftSeconds,
+          @JsonProperty("postSeconds") Double postSeconds) {}
+
+      /**
+       * @param ok May be null.
+       * @param reason May be null.
+       * @param similarity May be null.
+       * @param method May be null.
+       * @param threshold May be null.
+       * @param draftSeconds May be null.
+       * @param postSeconds May be null.
+       */
+      @JsonInclude(JsonInclude.Include.NON_NULL)
+      public record Length(
+          @JsonProperty("ok") Boolean ok,
+          @JsonProperty("reason") String reason,
+          @JsonProperty("similarity") Double similarity,
+          @JsonProperty("method") String method,
+          @JsonProperty("threshold") Double threshold,
+          @JsonProperty("draftSeconds") Double draftSeconds,
+          @JsonProperty("postSeconds") Double postSeconds) {}
+
+      /**
+       * @param ok May be null.
+       * @param reason May be null.
+       * @param similarity May be null.
+       * @param method May be null.
+       * @param threshold May be null.
+       * @param draftSeconds May be null.
+       * @param postSeconds May be null.
+       */
+      @JsonInclude(JsonInclude.Include.NON_NULL)
+      public record Video(
+          @JsonProperty("ok") Boolean ok,
+          @JsonProperty("reason") String reason,
+          @JsonProperty("similarity") Double similarity,
+          @JsonProperty("method") String method,
+          @JsonProperty("threshold") Double threshold,
+          @JsonProperty("draftSeconds") Double draftSeconds,
+          @JsonProperty("postSeconds") Double postSeconds) {}
+
+      /**
+       * @param ok May be null.
+       * @param reason May be null.
+       * @param similarity May be null.
+       * @param method May be null.
+       * @param threshold May be null.
+       * @param draftSeconds May be null.
+       * @param postSeconds May be null.
+       */
+      @JsonInclude(JsonInclude.Include.NON_NULL)
+      public record Audio(
+          @JsonProperty("ok") Boolean ok,
+          @JsonProperty("reason") String reason,
+          @JsonProperty("similarity") Double similarity,
+          @JsonProperty("method") String method,
+          @JsonProperty("threshold") Double threshold,
+          @JsonProperty("draftSeconds") Double draftSeconds,
+          @JsonProperty("postSeconds") Double postSeconds) {}
+    }
+  }
 }

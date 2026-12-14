@@ -52,7 +52,7 @@ public final class RulesResource {
    * <p>Adds a rule that runs from now on. `auto_approve` accepts applicants as they apply, with the creating member's permissions. `view_milestone` pays `bonusCents` from the campaign budget each time a verified publication reaches `views`, once per publication: that is a standing commitment of money, so creating or changing such a rule needs the scope `money:write` and `bonusCents` within the token's daily cap. The other triggers only notify. View-based triggers are for clipping campaigns.
    *
    * <p>Operation {@code rules.create}; audience business; scopes campaigns:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public AutomationRule create(RulesCreateParams params) {
     return create(params, null);
@@ -64,7 +64,7 @@ public final class RulesResource {
    * <p>Adds a rule that runs from now on. `auto_approve` accepts applicants as they apply, with the creating member's permissions. `view_milestone` pays `bonusCents` from the campaign budget each time a verified publication reaches `views`, once per publication: that is a standing commitment of money, so creating or changing such a rule needs the scope `money:write` and `bonusCents` within the token's daily cap. The other triggers only notify. View-based triggers are for clipping campaigns.
    *
    * <p>Operation {@code rules.create}; audience business; scopes campaigns:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public AutomationRule create(RulesCreateParams params, RequestOptions options) {
     return transport.execute(Operations.RULES_CREATE, List.of(), params, options);
@@ -76,7 +76,7 @@ public final class RulesResource {
    * <p>Changes `enabled`, `config` (replaces the rule's settings; the trigger cannot change), or both. A switched-off rule does nothing until switched on again. Thresholds already announced are not announced again.
    *
    * <p>Operation {@code rules.update}; audience business; scopes campaigns:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public AutomationRule update(String id) {
     return update(id, null, null);
@@ -88,7 +88,7 @@ public final class RulesResource {
    * <p>Changes `enabled`, `config` (replaces the rule's settings; the trigger cannot change), or both. A switched-off rule does nothing until switched on again. Thresholds already announced are not announced again.
    *
    * <p>Operation {@code rules.update}; audience business; scopes campaigns:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public AutomationRule update(String id, RulesUpdateParams params) {
     return update(id, params, null);
@@ -100,7 +100,7 @@ public final class RulesResource {
    * <p>Changes `enabled`, `config` (replaces the rule's settings; the trigger cannot change), or both. A switched-off rule does nothing until switched on again. Thresholds already announced are not announced again.
    *
    * <p>Operation {@code rules.update}; audience business; scopes campaigns:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public AutomationRule update(String id, RulesUpdateParams params, RequestOptions options) {
     return transport.execute(Operations.RULES_UPDATE, List.of(id), params, options);
@@ -112,7 +112,7 @@ public final class RulesResource {
    * <p>Removes the rule for good; it stops acting at once. What it already did (approvals, bonuses) stays. To pause a rule instead, use rules.update with enabled false.
    *
    * <p>Operation {@code rules.delete}; audience business; scopes campaigns:write.
-   * Flags: mutates, idempotent, destructive.
+   * Flags: mutates, idempotent, destructive, dryRun.
    */
   public RulesDeleteResult delete(String id) {
     return delete(id, null);
@@ -124,7 +124,7 @@ public final class RulesResource {
    * <p>Removes the rule for good; it stops acting at once. What it already did (approvals, bonuses) stays. To pause a rule instead, use rules.update with enabled false.
    *
    * <p>Operation {@code rules.delete}; audience business; scopes campaigns:write.
-   * Flags: mutates, idempotent, destructive.
+   * Flags: mutates, idempotent, destructive, dryRun.
    */
   public RulesDeleteResult delete(String id, RequestOptions options) {
     return transport.execute(Operations.RULES_DELETE, List.of(id), null, options);

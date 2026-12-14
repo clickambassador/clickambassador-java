@@ -10,7 +10,9 @@ import com.fasterxml.jackson.databind.JsonNode;
 import java.util.List;
 import java.util.Map;
 import com.clickambassador.models.Campaign;
+import com.clickambassador.models.CampaignDiff;
 import com.clickambassador.models.CampaignSummary;
+import com.clickambassador.models.CampaignsCancelResult;
 import com.clickambassador.models.CampaignsFundResult;
 import com.clickambassador.models.CampaignsGetResult;
 import com.clickambassador.models.CampaignsRefundResult;
@@ -21,6 +23,8 @@ import com.clickambassador.models.CampaignsRefundResult;
 public final class CampaignsResource {
   private final Transport transport;
   private final CampaignsProgramResource program;
+  private final CampaignsTermsResource terms;
+  private final CampaignsReferralResource referral;
   private final CampaignsListingResource listing;
   private final CampaignsCompensationResource compensation;
   private final CampaignsConversionSecretResource conversionSecret;
@@ -29,6 +33,8 @@ public final class CampaignsResource {
   public CampaignsResource(Transport transport) {
     this.transport = transport;
     this.program = new CampaignsProgramResource(transport);
+    this.terms = new CampaignsTermsResource(transport);
+    this.referral = new CampaignsReferralResource(transport);
     this.listing = new CampaignsListingResource(transport);
     this.compensation = new CampaignsCompensationResource(transport);
     this.conversionSecret = new CampaignsConversionSecretResource(transport);
@@ -40,6 +46,20 @@ public final class CampaignsResource {
    */
   public CampaignsProgramResource program() {
     return program;
+  }
+
+  /**
+   * Operations under {@code campaigns.terms}.
+   */
+  public CampaignsTermsResource terms() {
+    return terms;
+  }
+
+  /**
+   * Operations under {@code campaigns.referral}.
+   */
+  public CampaignsReferralResource referral() {
+    return referral;
   }
 
   /**
@@ -199,10 +219,10 @@ public final class CampaignsResource {
   /**
    * Update a draft, paused or budget-exhausted campaign.
    *
-   * <p>Changes the fields sent and leaves the rest. Only a draft, paused or budget-exhausted campaign can be edited; a running one must be paused first (campaigns.pause). A connected program's credentials cannot be written here.
+   * <p>Changes the fields sent and leaves the rest. Only a draft, paused or budget-exhausted campaign can be edited; a running one must be paused first (campaigns.pause). After publishing, `config` is fixed here: rates, caps and the other money terms of a clipping campaign change with campaigns.terms.update, on a running campaign too. The one exception is `{"config": {"onBudgetExhausted": "pause" | "end"}}` sent alone: it changes on any published campaign, running too, and `end` on a campaign whose budget is already used up completes it at once. Two more travel alone the same way: `{"config": {"funding": {"autoTopUp": {belowCents, amountCents, maxPerMonthCents?}}}}` (or `autoTopUp: null` to switch it off) changes the automatic top-up of a rolling-funded campaign in any published status, running too, and nothing else of `funding`; `{"config": {"controls": [...]}}` replaces the rules of a published ambassador campaign while it is paused or budget-exhausted (a clipping campaign's controls change with campaigns.terms.update). A connected program's credentials cannot be written here.
    *
    * <p>Operation {@code campaigns.update}; audience business; scopes campaigns:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public Campaign update(String id) {
     return update(id, null, null);
@@ -211,10 +231,10 @@ public final class CampaignsResource {
   /**
    * Update a draft, paused or budget-exhausted campaign.
    *
-   * <p>Changes the fields sent and leaves the rest. Only a draft, paused or budget-exhausted campaign can be edited; a running one must be paused first (campaigns.pause). A connected program's credentials cannot be written here.
+   * <p>Changes the fields sent and leaves the rest. Only a draft, paused or budget-exhausted campaign can be edited; a running one must be paused first (campaigns.pause). After publishing, `config` is fixed here: rates, caps and the other money terms of a clipping campaign change with campaigns.terms.update, on a running campaign too. The one exception is `{"config": {"onBudgetExhausted": "pause" | "end"}}` sent alone: it changes on any published campaign, running too, and `end` on a campaign whose budget is already used up completes it at once. Two more travel alone the same way: `{"config": {"funding": {"autoTopUp": {belowCents, amountCents, maxPerMonthCents?}}}}` (or `autoTopUp: null` to switch it off) changes the automatic top-up of a rolling-funded campaign in any published status, running too, and nothing else of `funding`; `{"config": {"controls": [...]}}` replaces the rules of a published ambassador campaign while it is paused or budget-exhausted (a clipping campaign's controls change with campaigns.terms.update). A connected program's credentials cannot be written here.
    *
    * <p>Operation {@code campaigns.update}; audience business; scopes campaigns:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public Campaign update(String id, CampaignsUpdateParams params) {
     return update(id, params, null);
@@ -223,13 +243,49 @@ public final class CampaignsResource {
   /**
    * Update a draft, paused or budget-exhausted campaign.
    *
-   * <p>Changes the fields sent and leaves the rest. Only a draft, paused or budget-exhausted campaign can be edited; a running one must be paused first (campaigns.pause). A connected program's credentials cannot be written here.
+   * <p>Changes the fields sent and leaves the rest. Only a draft, paused or budget-exhausted campaign can be edited; a running one must be paused first (campaigns.pause). After publishing, `config` is fixed here: rates, caps and the other money terms of a clipping campaign change with campaigns.terms.update, on a running campaign too. The one exception is `{"config": {"onBudgetExhausted": "pause" | "end"}}` sent alone: it changes on any published campaign, running too, and `end` on a campaign whose budget is already used up completes it at once. Two more travel alone the same way: `{"config": {"funding": {"autoTopUp": {belowCents, amountCents, maxPerMonthCents?}}}}` (or `autoTopUp: null` to switch it off) changes the automatic top-up of a rolling-funded campaign in any published status, running too, and nothing else of `funding`; `{"config": {"controls": [...]}}` replaces the rules of a published ambassador campaign while it is paused or budget-exhausted (a clipping campaign's controls change with campaigns.terms.update). A connected program's credentials cannot be written here.
    *
    * <p>Operation {@code campaigns.update}; audience business; scopes campaigns:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public Campaign update(String id, CampaignsUpdateParams params, RequestOptions options) {
     return transport.execute(Operations.CAMPAIGNS_UPDATE, List.of(id), params, options);
+  }
+
+  /**
+   * Compare a campaign document with the live campaign, changing nothing.
+   *
+   * <p>Send the campaign as you want it (the fields of campaigns.update, and `listing` as campaigns.listing.update takes it); the answer lists every field that differs, with its value now (`from`), in the document (`to`) and the operation that would make the change (`via`): campaigns.update, campaigns.terms.update for the money terms of a published clipping campaign, campaigns.listing.update, campaigns.fund or campaigns.budget.lower for the budget of a published one. Only the fields sent are compared; an object sent (`config`, `eligibility`, `brief`, `listing`) stands for the whole object, so a field it leaves out reads as removed (`to: null`). Defaults, key order and date spelling make no difference. A connected referral program is not part of the document. Needs the permission to manage campaigns. Nothing is changed, with or without dry_run; a change the campaign's status would refuse is still listed, and its operation's own dry run says so.
+   *
+   * <p>Operation {@code campaigns.diff}; audience business; scopes campaigns:read.
+   * Flags: mutates, idempotent, dryRun.
+   */
+  public CampaignDiff diff(String id) {
+    return diff(id, null, null);
+  }
+
+  /**
+   * Compare a campaign document with the live campaign, changing nothing.
+   *
+   * <p>Send the campaign as you want it (the fields of campaigns.update, and `listing` as campaigns.listing.update takes it); the answer lists every field that differs, with its value now (`from`), in the document (`to`) and the operation that would make the change (`via`): campaigns.update, campaigns.terms.update for the money terms of a published clipping campaign, campaigns.listing.update, campaigns.fund or campaigns.budget.lower for the budget of a published one. Only the fields sent are compared; an object sent (`config`, `eligibility`, `brief`, `listing`) stands for the whole object, so a field it leaves out reads as removed (`to: null`). Defaults, key order and date spelling make no difference. A connected referral program is not part of the document. Needs the permission to manage campaigns. Nothing is changed, with or without dry_run; a change the campaign's status would refuse is still listed, and its operation's own dry run says so.
+   *
+   * <p>Operation {@code campaigns.diff}; audience business; scopes campaigns:read.
+   * Flags: mutates, idempotent, dryRun.
+   */
+  public CampaignDiff diff(String id, CampaignsDiffParams params) {
+    return diff(id, params, null);
+  }
+
+  /**
+   * Compare a campaign document with the live campaign, changing nothing.
+   *
+   * <p>Send the campaign as you want it (the fields of campaigns.update, and `listing` as campaigns.listing.update takes it); the answer lists every field that differs, with its value now (`from`), in the document (`to`) and the operation that would make the change (`via`): campaigns.update, campaigns.terms.update for the money terms of a published clipping campaign, campaigns.listing.update, campaigns.fund or campaigns.budget.lower for the budget of a published one. Only the fields sent are compared; an object sent (`config`, `eligibility`, `brief`, `listing`) stands for the whole object, so a field it leaves out reads as removed (`to: null`). Defaults, key order and date spelling make no difference. A connected referral program is not part of the document. Needs the permission to manage campaigns. Nothing is changed, with or without dry_run; a change the campaign's status would refuse is still listed, and its operation's own dry run says so.
+   *
+   * <p>Operation {@code campaigns.diff}; audience business; scopes campaigns:read.
+   * Flags: mutates, idempotent, dryRun.
+   */
+  public CampaignDiff diff(String id, CampaignsDiffParams params, RequestOptions options) {
+    return transport.execute(Operations.CAMPAIGNS_DIFF, List.of(id), params, options);
   }
 
   /**
@@ -262,7 +318,7 @@ public final class CampaignsResource {
    * <p>Stops new joins, submissions and earnings on an active campaign until it is resumed. What creators already earned stays owed. Reversible.
    *
    * <p>Operation {@code campaigns.pause}; audience business; scopes campaigns:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public Campaign pause(String id) {
     return pause(id, null);
@@ -274,7 +330,7 @@ public final class CampaignsResource {
    * <p>Stops new joins, submissions and earnings on an active campaign until it is resumed. What creators already earned stays owed. Reversible.
    *
    * <p>Operation {@code campaigns.pause}; audience business; scopes campaigns:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public Campaign pause(String id, RequestOptions options) {
     return transport.execute(Operations.CAMPAIGNS_PAUSE, List.of(id), null, options);
@@ -286,7 +342,7 @@ public final class CampaignsResource {
    * <p>Sets a paused campaign (or one whose budget was topped up after running out) running again: creators can join, submit and earn from the budget. The campaigns state machine refuses any other starting status with a 409.
    *
    * <p>Operation {@code campaigns.resume}; audience business; scopes campaigns:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public Campaign resume(String id) {
     return resume(id, null);
@@ -298,7 +354,7 @@ public final class CampaignsResource {
    * <p>Sets a paused campaign (or one whose budget was topped up after running out) running again: creators can join, submit and earn from the budget. The campaigns state machine refuses any other starting status with a 409.
    *
    * <p>Operation {@code campaigns.resume}; audience business; scopes campaigns:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public Campaign resume(String id, RequestOptions options) {
     return transport.execute(Operations.CAMPAIGNS_RESUME, List.of(id), null, options);
@@ -310,7 +366,7 @@ public final class CampaignsResource {
    * <p>Ends a running or paused campaign for good: no new joins, submissions or earnings. What creators already earned stays owed and is paid out; the unspent budget can then be returned with campaigns.refund. Cannot be reopened.
    *
    * <p>Operation {@code campaigns.complete}; audience business; scopes campaigns:write.
-   * Flags: mutates, idempotent, destructive.
+   * Flags: mutates, idempotent, destructive, dryRun.
    */
   public Campaign complete(String id) {
     return complete(id, null);
@@ -322,34 +378,82 @@ public final class CampaignsResource {
    * <p>Ends a running or paused campaign for good: no new joins, submissions or earnings. What creators already earned stays owed and is paid out; the unspent budget can then be returned with campaigns.refund. Cannot be reopened.
    *
    * <p>Operation {@code campaigns.complete}; audience business; scopes campaigns:write.
-   * Flags: mutates, idempotent, destructive.
+   * Flags: mutates, idempotent, destructive, dryRun.
    */
   public Campaign complete(String id, RequestOptions options) {
     return transport.execute(Operations.CAMPAIGNS_COMPLETE, List.of(id), null, options);
   }
 
   /**
-   * Cancel a campaign.
+   * Cancel a campaign, optionally refunding its unspent budget at once.
    *
-   * <p>Calls a campaign off before or while it runs. Creators are told, nothing more is earned, earnings already recorded stay owed, and the unspent budget can be returned with campaigns.refund. Cannot be undone.
+   * <p>Calls a campaign off before or while it runs. Creators are told, nothing more is earned, and earnings already recorded stay owed. Cannot be undone. The unspent budget returns by itself once no earning is still waiting out its hold; with `refund: true` (needs the finance.manage permission) what is unspent now is sent back in the same call and the answer's `refund` says how much and by which route. Money reserved for earnings on hold is not part of it: what remains of it after the holds returns by itself. A card refund is sent at once; the bank usually shows it within 5 to 10 business days. dry_run=true answers what would be refunded.
    *
    * <p>Operation {@code campaigns.cancel}; audience business; scopes campaigns:write.
-   * Flags: mutates, idempotent, destructive.
+   * Flags: mutates, idempotent, destructive, dryRun.
    */
-  public Campaign cancel(String id) {
-    return cancel(id, null);
+  public CampaignsCancelResult cancel(String id) {
+    return cancel(id, null, null);
   }
 
   /**
-   * Cancel a campaign.
+   * Cancel a campaign, optionally refunding its unspent budget at once.
    *
-   * <p>Calls a campaign off before or while it runs. Creators are told, nothing more is earned, earnings already recorded stay owed, and the unspent budget can be returned with campaigns.refund. Cannot be undone.
+   * <p>Calls a campaign off before or while it runs. Creators are told, nothing more is earned, and earnings already recorded stay owed. Cannot be undone. The unspent budget returns by itself once no earning is still waiting out its hold; with `refund: true` (needs the finance.manage permission) what is unspent now is sent back in the same call and the answer's `refund` says how much and by which route. Money reserved for earnings on hold is not part of it: what remains of it after the holds returns by itself. A card refund is sent at once; the bank usually shows it within 5 to 10 business days. dry_run=true answers what would be refunded.
    *
    * <p>Operation {@code campaigns.cancel}; audience business; scopes campaigns:write.
-   * Flags: mutates, idempotent, destructive.
+   * Flags: mutates, idempotent, destructive, dryRun.
    */
-  public Campaign cancel(String id, RequestOptions options) {
-    return transport.execute(Operations.CAMPAIGNS_CANCEL, List.of(id), null, options);
+  public CampaignsCancelResult cancel(String id, CampaignsCancelParams params) {
+    return cancel(id, params, null);
+  }
+
+  /**
+   * Cancel a campaign, optionally refunding its unspent budget at once.
+   *
+   * <p>Calls a campaign off before or while it runs. Creators are told, nothing more is earned, and earnings already recorded stay owed. Cannot be undone. The unspent budget returns by itself once no earning is still waiting out its hold; with `refund: true` (needs the finance.manage permission) what is unspent now is sent back in the same call and the answer's `refund` says how much and by which route. Money reserved for earnings on hold is not part of it: what remains of it after the holds returns by itself. A card refund is sent at once; the bank usually shows it within 5 to 10 business days. dry_run=true answers what would be refunded.
+   *
+   * <p>Operation {@code campaigns.cancel}; audience business; scopes campaigns:write.
+   * Flags: mutates, idempotent, destructive, dryRun.
+   */
+  public CampaignsCancelResult cancel(String id, CampaignsCancelParams params, RequestOptions options) {
+    return transport.execute(Operations.CAMPAIGNS_CANCEL, List.of(id), params, options);
+  }
+
+  /**
+   * Copy a campaign into a new draft.
+   *
+   * <p>Creates a draft with the source campaign's type, description, brand, access mode, platforms, eligibility, config, brief, listing and its own assets, in any status of the source. The planned budget is the source's budget. Not copied: start and end dates, money paid in, participants, invitations, and a connected Referalli program (its credentials belong to one campaign: set it again with campaigns.program.connect). Nothing is visible to creators and no money moves until the draft is funded and published.
+   *
+   * <p>Operation {@code campaigns.clone}; audience business; scopes campaigns:write.
+   * Flags: mutates, dryRun.
+   */
+  public Campaign clone(String id) {
+    return clone(id, null, null);
+  }
+
+  /**
+   * Copy a campaign into a new draft.
+   *
+   * <p>Creates a draft with the source campaign's type, description, brand, access mode, platforms, eligibility, config, brief, listing and its own assets, in any status of the source. The planned budget is the source's budget. Not copied: start and end dates, money paid in, participants, invitations, and a connected Referalli program (its credentials belong to one campaign: set it again with campaigns.program.connect). Nothing is visible to creators and no money moves until the draft is funded and published.
+   *
+   * <p>Operation {@code campaigns.clone}; audience business; scopes campaigns:write.
+   * Flags: mutates, dryRun.
+   */
+  public Campaign clone(String id, CampaignsCloneParams params) {
+    return clone(id, params, null);
+  }
+
+  /**
+   * Copy a campaign into a new draft.
+   *
+   * <p>Creates a draft with the source campaign's type, description, brand, access mode, platforms, eligibility, config, brief, listing and its own assets, in any status of the source. The planned budget is the source's budget. Not copied: start and end dates, money paid in, participants, invitations, and a connected Referalli program (its credentials belong to one campaign: set it again with campaigns.program.connect). Nothing is visible to creators and no money moves until the draft is funded and published.
+   *
+   * <p>Operation {@code campaigns.clone}; audience business; scopes campaigns:write.
+   * Flags: mutates, dryRun.
+   */
+  public Campaign clone(String id, CampaignsCloneParams params, RequestOptions options) {
+    return transport.execute(Operations.CAMPAIGNS_CLONE, List.of(id), params, options);
   }
 
   /**
@@ -358,7 +462,7 @@ public final class CampaignsResource {
    * <p>Hides a completed or cancelled campaign from the working lists. Its records and money history stay readable; an archived campaign can no longer be edited.
    *
    * <p>Operation {@code campaigns.archive}; audience business; scopes campaigns:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public Campaign archive(String id) {
     return archive(id, null);
@@ -370,7 +474,7 @@ public final class CampaignsResource {
    * <p>Hides a completed or cancelled campaign from the working lists. Its records and money history stay readable; an archived campaign can no longer be edited.
    *
    * <p>Operation {@code campaigns.archive}; audience business; scopes campaigns:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public Campaign archive(String id, RequestOptions options) {
     return transport.execute(Operations.CAMPAIGNS_ARCHIVE, List.of(id), null, options);

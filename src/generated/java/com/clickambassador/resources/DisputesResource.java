@@ -105,7 +105,7 @@ public final class DisputesResource {
    * <p>Asks the platform to review a record of one of the organization's campaigns: a publication (invalid_submission, suspicious_views, rule_violation) or a conversion (ineligible_conversion, rule_violation). The platform's team decides and both sides see the decision; no money moves by opening a dispute. One open dispute per record: a second answers 409.
    *
    * <p>Operation {@code disputes.open}; audience business; scopes finance:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public Dispute open(DisputesOpenParams params) {
     return open(params, null);
@@ -117,7 +117,7 @@ public final class DisputesResource {
    * <p>Asks the platform to review a record of one of the organization's campaigns: a publication (invalid_submission, suspicious_views, rule_violation) or a conversion (ineligible_conversion, rule_violation). The platform's team decides and both sides see the decision; no money moves by opening a dispute. One open dispute per record: a second answers 409.
    *
    * <p>Operation {@code disputes.open}; audience business; scopes finance:write.
-   * Flags: mutates.
+   * Flags: mutates, dryRun.
    */
   public Dispute open(DisputesOpenParams params, RequestOptions options) {
     return transport.execute(Operations.DISPUTES_OPEN, List.of(), params, options);

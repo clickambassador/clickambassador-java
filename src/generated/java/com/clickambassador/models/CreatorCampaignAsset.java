@@ -13,6 +13,8 @@ import java.util.Map;
  * @param id Format: uuid.
  * @param access One of: downloadable, view_only, participants_only.
  * @param usageNotes May be null.
+ * @param angleId The angle whose kit it belongs to; null: for every angle May be null.
+ * @param platform The platform it is cut for; null: for any May be null.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record CreatorCampaignAsset(
@@ -22,4 +24,6 @@ public record CreatorCampaignAsset(
     @JsonProperty("url") String url,
     @JsonProperty("access") String access,
     @JsonProperty("usageNotes") String usageNotes,
-    @JsonProperty("canDownload") Boolean canDownload) {}
+    @JsonProperty("canDownload") Boolean canDownload,
+    @JsonProperty("angleId") String angleId,
+    @JsonProperty("platform") String platform) {}

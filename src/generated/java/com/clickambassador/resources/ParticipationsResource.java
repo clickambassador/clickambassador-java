@@ -17,15 +17,24 @@ import com.clickambassador.models.ParticipationsListResult;
  */
 public final class ParticipationsResource {
   private final Transport transport;
+  private final ParticipationsShortlistResource shortlist;
   private final ParticipationsTagsResource tags;
   private final ParticipationsTermsResource terms;
   private final ParticipationsActivityBonusResource activityBonus;
 
   public ParticipationsResource(Transport transport) {
     this.transport = transport;
+    this.shortlist = new ParticipationsShortlistResource(transport);
     this.tags = new ParticipationsTagsResource(transport);
     this.terms = new ParticipationsTermsResource(transport);
     this.activityBonus = new ParticipationsActivityBonusResource(transport);
+  }
+
+  /**
+   * Operations under {@code participations.shortlist}.
+   */
+  public ParticipationsShortlistResource shortlist() {
+    return shortlist;
   }
 
   /**
@@ -52,7 +61,7 @@ public final class ParticipationsResource {
   /**
    * List a campaign's participants and applications.
    *
-   * <p>Everyone who joined, applied to or was invited into one campaign, with the creator's public identity. Filter by status (`applied` and `pending_approval` are the ones waiting for a decision). Reads only.
+   * <p>Everyone who joined, applied to or was invited into one campaign, with the creator's public identity. Filter by status (`applied` and `pending_approval` are the ones waiting for a decision; `waitlisted` ones are accepted and waiting for a seat under eligibility.maxActiveCreators) and by `shortlisted`. Each row carries a `score`, 0 to 100, computed when read from records only (verified audience 20, verified views 25, approval rate 25, completed campaigns 15, a category the campaign asks for 15), with its parts; `sort=score` puts the strongest first. Reads only.
    *
    * <p>Operation {@code participations.list}; audience business; scopes participations:read.
    * Flags: idempotent.
@@ -64,7 +73,7 @@ public final class ParticipationsResource {
   /**
    * List a campaign's participants and applications.
    *
-   * <p>Everyone who joined, applied to or was invited into one campaign, with the creator's public identity. Filter by status (`applied` and `pending_approval` are the ones waiting for a decision). Reads only.
+   * <p>Everyone who joined, applied to or was invited into one campaign, with the creator's public identity. Filter by status (`applied` and `pending_approval` are the ones waiting for a decision; `waitlisted` ones are accepted and waiting for a seat under eligibility.maxActiveCreators) and by `shortlisted`. Each row carries a `score`, 0 to 100, computed when read from records only (verified audience 20, verified views 25, approval rate 25, completed campaigns 15, a category the campaign asks for 15), with its parts; `sort=score` puts the strongest first. Reads only.
    *
    * <p>Operation {@code participations.list}; audience business; scopes participations:read.
    * Flags: idempotent.
@@ -76,7 +85,7 @@ public final class ParticipationsResource {
   /**
    * List a campaign's participants and applications.
    *
-   * <p>Everyone who joined, applied to or was invited into one campaign, with the creator's public identity. Filter by status (`applied` and `pending_approval` are the ones waiting for a decision). Reads only.
+   * <p>Everyone who joined, applied to or was invited into one campaign, with the creator's public identity. Filter by status (`applied` and `pending_approval` are the ones waiting for a decision; `waitlisted` ones are accepted and waiting for a seat under eligibility.maxActiveCreators) and by `shortlisted`. Each row carries a `score`, 0 to 100, computed when read from records only (verified audience 20, verified views 25, approval rate 25, completed campaigns 15, a category the campaign asks for 15), with its parts; `sort=score` puts the strongest first. Reads only.
    *
    * <p>Operation {@code participations.list}; audience business; scopes participations:read.
    * Flags: idempotent.
@@ -90,7 +99,7 @@ public final class ParticipationsResource {
   /**
    * List a campaign's participants and applications.
    *
-   * <p>Everyone who joined, applied to or was invited into one campaign, with the creator's public identity. Filter by status (`applied` and `pending_approval` are the ones waiting for a decision). Reads only.
+   * <p>Everyone who joined, applied to or was invited into one campaign, with the creator's public identity. Filter by status (`applied` and `pending_approval` are the ones waiting for a decision; `waitlisted` ones are accepted and waiting for a seat under eligibility.maxActiveCreators) and by `shortlisted`. Each row carries a `score`, 0 to 100, computed when read from records only (verified audience 20, verified views 25, approval rate 25, completed campaigns 15, a category the campaign asks for 15), with its parts; `sort=score` puts the strongest first. Reads only.
    *
    * <p>Operation {@code participations.list}; audience business; scopes participations:read.
    * Flags: idempotent.
@@ -104,34 +113,46 @@ public final class ParticipationsResource {
   /**
    * Approve an application.
    *
-   * <p>Accepts a creator who applied: they become an active participant, are told, and can start publishing or referring. From then on what they earn is charged to the campaign budget.
+   * <p>Accepts a creator who applied: they become an active participant, are told, and can start publishing or referring. From then on what they earn is charged to the campaign budget. `terms` sets this creator's own pay in the same step (the shape participations.terms.set takes); `rateCardId` does the same from a saved rate card (rate_cards.list). Only that creator sees their terms. When the campaign has eligibility.maxActiveCreators and every seat is taken, the creator becomes `waitlisted` instead and gets the next seat that frees; approving a `waitlisted` creator seats them when one is free.
    *
    * <p>Operation {@code participations.approve}; audience business; scopes participations:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public Participation approve(String id) {
-    return approve(id, null);
+    return approve(id, null, null);
   }
 
   /**
    * Approve an application.
    *
-   * <p>Accepts a creator who applied: they become an active participant, are told, and can start publishing or referring. From then on what they earn is charged to the campaign budget.
+   * <p>Accepts a creator who applied: they become an active participant, are told, and can start publishing or referring. From then on what they earn is charged to the campaign budget. `terms` sets this creator's own pay in the same step (the shape participations.terms.set takes); `rateCardId` does the same from a saved rate card (rate_cards.list). Only that creator sees their terms. When the campaign has eligibility.maxActiveCreators and every seat is taken, the creator becomes `waitlisted` instead and gets the next seat that frees; approving a `waitlisted` creator seats them when one is free.
    *
    * <p>Operation {@code participations.approve}; audience business; scopes participations:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
-  public Participation approve(String id, RequestOptions options) {
-    return transport.execute(Operations.PARTICIPATIONS_APPROVE, List.of(id), null, options);
+  public Participation approve(String id, ParticipationsApproveParams params) {
+    return approve(id, params, null);
+  }
+
+  /**
+   * Approve an application.
+   *
+   * <p>Accepts a creator who applied: they become an active participant, are told, and can start publishing or referring. From then on what they earn is charged to the campaign budget. `terms` sets this creator's own pay in the same step (the shape participations.terms.set takes); `rateCardId` does the same from a saved rate card (rate_cards.list). Only that creator sees their terms. When the campaign has eligibility.maxActiveCreators and every seat is taken, the creator becomes `waitlisted` instead and gets the next seat that frees; approving a `waitlisted` creator seats them when one is free.
+   *
+   * <p>Operation {@code participations.approve}; audience business; scopes participations:write.
+   * Flags: mutates, idempotent, dryRun.
+   */
+  public Participation approve(String id, ParticipationsApproveParams params, RequestOptions options) {
+    return transport.execute(Operations.PARTICIPATIONS_APPROVE, List.of(id), params, options);
   }
 
   /**
    * Reject an application.
    *
-   * <p>Declines a creator's application; they are told, with the note when one is given. The creator cannot work on the campaign.
+   * <p>Declines a creator's application (or takes them off the waitlist); they are told, with the note when one is given. The creator cannot work on the campaign. For a note you send often, keep it as a saved reply (replies.create, replies.list) and send its text here. `inviteToCampaignId` invites the creator to another of your campaigns in the same step.
    *
    * <p>Operation {@code participations.reject}; audience business; scopes participations:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public Participation reject(String id) {
     return reject(id, null, null);
@@ -140,10 +161,10 @@ public final class ParticipationsResource {
   /**
    * Reject an application.
    *
-   * <p>Declines a creator's application; they are told, with the note when one is given. The creator cannot work on the campaign.
+   * <p>Declines a creator's application (or takes them off the waitlist); they are told, with the note when one is given. The creator cannot work on the campaign. For a note you send often, keep it as a saved reply (replies.create, replies.list) and send its text here. `inviteToCampaignId` invites the creator to another of your campaigns in the same step.
    *
    * <p>Operation {@code participations.reject}; audience business; scopes participations:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public Participation reject(String id, ParticipationsRejectParams params) {
     return reject(id, params, null);
@@ -152,10 +173,10 @@ public final class ParticipationsResource {
   /**
    * Reject an application.
    *
-   * <p>Declines a creator's application; they are told, with the note when one is given. The creator cannot work on the campaign.
+   * <p>Declines a creator's application (or takes them off the waitlist); they are told, with the note when one is given. The creator cannot work on the campaign. For a note you send often, keep it as a saved reply (replies.create, replies.list) and send its text here. `inviteToCampaignId` invites the creator to another of your campaigns in the same step.
    *
    * <p>Operation {@code participations.reject}; audience business; scopes participations:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public Participation reject(String id, ParticipationsRejectParams params, RequestOptions options) {
     return transport.execute(Operations.PARTICIPATIONS_REJECT, List.of(id), params, options);
@@ -167,7 +188,7 @@ public final class ParticipationsResource {
    * <p>Stops an accepted creator from submitting and earning on this campaign until reinstated; they are told, with the reason when given. What they already earned stays owed. Reversible with participations.reinstate.
    *
    * <p>Operation {@code participations.suspend}; audience business; scopes participations:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public Participation suspend(String id) {
     return suspend(id, null, null);
@@ -179,7 +200,7 @@ public final class ParticipationsResource {
    * <p>Stops an accepted creator from submitting and earning on this campaign until reinstated; they are told, with the reason when given. What they already earned stays owed. Reversible with participations.reinstate.
    *
    * <p>Operation {@code participations.suspend}; audience business; scopes participations:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public Participation suspend(String id, ParticipationsSuspendParams params) {
     return suspend(id, params, null);
@@ -191,7 +212,7 @@ public final class ParticipationsResource {
    * <p>Stops an accepted creator from submitting and earning on this campaign until reinstated; they are told, with the reason when given. What they already earned stays owed. Reversible with participations.reinstate.
    *
    * <p>Operation {@code participations.suspend}; audience business; scopes participations:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public Participation suspend(String id, ParticipationsSuspendParams params, RequestOptions options) {
     return transport.execute(Operations.PARTICIPATIONS_SUSPEND, List.of(id), params, options);
@@ -203,7 +224,7 @@ public final class ParticipationsResource {
    * <p>Lets a suspended creator work on the campaign again; they are told. From then on what they earn is charged to the campaign budget as before.
    *
    * <p>Operation {@code participations.reinstate}; audience business; scopes participations:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public Participation reinstate(String id) {
     return reinstate(id, null);
@@ -215,7 +236,7 @@ public final class ParticipationsResource {
    * <p>Lets a suspended creator work on the campaign again; they are told. From then on what they earn is charged to the campaign budget as before.
    *
    * <p>Operation {@code participations.reinstate}; audience business; scopes participations:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public Participation reinstate(String id, RequestOptions options) {
     return transport.execute(Operations.PARTICIPATIONS_REINSTATE, List.of(id), null, options);
@@ -227,7 +248,7 @@ public final class ParticipationsResource {
    * <p>Closes one creator's work on the campaign as done. They stop earning on it, keep what they earned, and both sides can then review each other (reviews.create). Cannot be reopened.
    *
    * <p>Operation {@code participations.complete}; audience business; scopes participations:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public Participation complete(String id) {
     return complete(id, null);
@@ -239,7 +260,7 @@ public final class ParticipationsResource {
    * <p>Closes one creator's work on the campaign as done. They stop earning on it, keep what they earned, and both sides can then review each other (reviews.create). Cannot be reopened.
    *
    * <p>Operation {@code participations.complete}; audience business; scopes participations:write.
-   * Flags: mutates, idempotent.
+   * Flags: mutates, idempotent, dryRun.
    */
   public Participation complete(String id, RequestOptions options) {
     return transport.execute(Operations.PARTICIPATIONS_COMPLETE, List.of(id), null, options);
