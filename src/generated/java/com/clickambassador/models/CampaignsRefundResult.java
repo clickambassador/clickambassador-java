@@ -11,7 +11,20 @@ import java.util.Map;
 
 /**
  * @param refundedCents Integer cents
+ * @param refunds One entry per card or bank payment refunded at the payment provider, newest payment first. Empty for test money and when nothing was sent
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record CampaignsRefundResult(
-    @JsonProperty("refundedCents") Long refundedCents) {}
+    @JsonProperty("refundedCents") Long refundedCents,
+    @JsonProperty("refunds") List<CampaignsRefundResult.Refund> refunds) {
+  /**
+   * @param providerRefundId The provider's id of the refund (Stripe: re_...)
+   * @param status As the provider reported it when the refund was made: Stripe says `pending`, `succeeded`, `requires_action`, `failed` or `canceled`. It is not updated afterwards May be null.
+   * @param amountCents Integer cents sent back to that payment
+   */
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public record Refund(
+      @JsonProperty("providerRefundId") String providerRefundId,
+      @JsonProperty("status") String status,
+      @JsonProperty("amountCents") Long amountCents) {}
+}

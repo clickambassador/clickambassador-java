@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Input of {@code exports.create}: Export datasets as download links, or push them to the organization's bucket now.
+ * Input of {@code exports.create}: Export datasets as download links, or push them to the organization's bucket or BigQuery dataset now.
  */
 public final class ExportsCreateParams extends Params {
   private ExportsCreateParams(Builder builder) {
@@ -25,14 +25,14 @@ public final class ExportsCreateParams extends Params {
     }
 
     /**
-     * For `link`; a bucket push always writes all four
+     * For `link`; a bucket push always writes all four, a BigQuery load every one that has rows
      */
     public Builder datasets(List<String> datasets) {
       return putBody("datasets", datasets);
     }
 
     /**
-     * One of: link, bucket.
+     * One of: link, bucket, bigquery.
      */
     public Builder destination(String destination) {
       return putBody("destination", destination);

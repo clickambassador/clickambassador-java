@@ -56,7 +56,7 @@ public record CreatorProfile(
     @JsonProperty("socialAccounts") List<CreatorSocialAccount> socialAccounts) {
   /**
    * @param countries Percent of the audience per country, five at most May be null.
-   * @param verified Present when the figures were read from that platform's own analytics of the creator's connected account; absent: stated by the creator Always "youtube". May be null.
+   * @param verified Present when the figures were checked: `manual` by Click Ambassador against the creator's own platform analytics, `youtube` read from YouTube channel analytics earlier. Absent on self-reported figures. One of: youtube, manual. May be null.
    * @param asOf With `verified`: the day (YYYY-MM-DD) the figures were read; they are read again every week May be null.
    * @param ageGroup The largest age group One of: 13-17, 18-24, 25-34, 35-44, 45+. May be null.
    * @param femalePercent May be null.

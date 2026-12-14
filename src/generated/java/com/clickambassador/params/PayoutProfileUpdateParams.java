@@ -54,7 +54,7 @@ public final class PayoutProfileUpdateParams extends Params {
     }
 
     /**
-     * on_request: only creator.payouts.request pays. weekly: Mondays. monthly: the 1st One of: on_request, weekly, monthly.
+     * on_request (the default): earnings from every campaign wait in one balance until creator.payouts.request withdraws them. weekly: withdrawn automatically on Mondays. monthly: on the 1st. Nothing below the minimum goes out either way One of: on_request, weekly, monthly.
      */
     public Builder schedule(String schedule) {
       return putBody("schedule", schedule);

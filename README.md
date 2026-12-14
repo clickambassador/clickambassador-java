@@ -20,7 +20,7 @@ repositories {
     maven("https://jitpack.io")
 }
 dependencies {
-    implementation("com.github.clickambassador:clickambassador-java:v0.1.1")
+    implementation("com.github.clickambassador:clickambassador-java:v0.1.2")
 }
 ```
 
@@ -32,7 +32,7 @@ dependencies {
 <dependency>
   <groupId>com.github.clickambassador</groupId>
   <artifactId>clickambassador-java</artifactId>
-  <version>v0.1.1</version>
+  <version>v0.1.2</version>
 </dependency>
 ```
 
@@ -49,7 +49,7 @@ repositories {
     }
 }
 dependencies {
-    implementation("com.clickambassador:clickambassador-java:0.1.1")
+    implementation("com.clickambassador:clickambassador-java:0.1.2")
 }
 ```
 
@@ -57,10 +57,10 @@ Or take the jar from the [release page](https://github.com/clickambassador/click
 where it was built:
 
 ```sh
-gh attestation verify clickambassador-java-0.1.1.jar --repo clickambassador/clickambassador-java
+gh attestation verify clickambassador-java-0.1.2.jar --repo clickambassador/clickambassador-java
 ```
 
-From Maven Central (once published): `implementation("com.clickambassador:clickambassador-java:0.1.1")`.
+From Maven Central (once published): `implementation("com.clickambassador:clickambassador-java:0.1.2")`.
 
 ## Quickstart
 

@@ -13,12 +13,14 @@ import java.util.Map;
  * @param report The weekly report by email; null when off May be null.
  * @param digest The daily digest; null when off. The webhook address is never returned May be null.
  * @param exportBucket The organization's own bucket for the weekly data push; null when none. The secret key is never returned May be null.
+ * @param exportBigquery The organization's BigQuery dataset for the weekly load; null when none. The service account's key is never returned May be null.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record ReportingSettings(
     @JsonProperty("report") ReportingSettings.Report report,
     @JsonProperty("digest") ReportingSettings.Digest digest,
-    @JsonProperty("exportBucket") ReportingSettings.ExportBucket exportBucket) {
+    @JsonProperty("exportBucket") ReportingSettings.ExportBucket exportBucket,
+    @JsonProperty("exportBigquery") ReportingSettings.ExportBigquery exportBigquery) {
   /**
    * @param weekday 0 = Sunday to 6 = Saturday, UTC
    * @param recipients User ids of members
@@ -51,6 +53,19 @@ public record ReportingSettings(
       @JsonProperty("region") String region,
       @JsonProperty("accessKeyId") String accessKeyId,
       @JsonProperty("prefix") String prefix,
+      @JsonProperty("lastPushedWeek") String lastPushedWeek,
+      @JsonProperty("lastError") String lastError) {}
+
+  /**
+   * @param clientEmail The service account that loads the data
+   * @param lastPushedWeek The Monday of the last week loaded Format: date. May be null.
+   * @param lastError Why the last load failed; null after a success May be null.
+   */
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public record ExportBigquery(
+      @JsonProperty("projectId") String projectId,
+      @JsonProperty("dataset") String dataset,
+      @JsonProperty("clientEmail") String clientEmail,
       @JsonProperty("lastPushedWeek") String lastPushedWeek,
       @JsonProperty("lastError") String lastError) {}
 }

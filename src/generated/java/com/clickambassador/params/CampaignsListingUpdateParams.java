@@ -36,6 +36,20 @@ public final class CampaignsListingUpdateParams extends Params {
     }
 
     /**
+     * The listing's title on cards and the campaign page, in place of the campaign name
+     */
+    public Builder headline(String headline) {
+      return putBody("headline", headline);
+    }
+
+    /**
+     * The listing's description on cards and the campaign page, in place of the campaign description
+     */
+    public Builder summary(String summary) {
+      return putBody("summary", summary);
+    }
+
+    /**
      * The listing's text in other languages, keyed by locale (`es`, `pt-BR`): `headline`, `summary`, `highlights`, `faq`, written by the business. The public listing picks one from the visitor's browser languages, the creator workspace from the creator's languages; nothing is translated by machine
      */
     public Builder translations(Map<String, CampaignsListingUpdateParams.Translation> translations) {

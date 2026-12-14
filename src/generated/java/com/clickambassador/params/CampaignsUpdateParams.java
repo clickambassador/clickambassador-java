@@ -40,10 +40,17 @@ public final class CampaignsUpdateParams extends Params {
     }
 
     /**
-     * One of: public, application, invite_only.
+     * Who may join. After publishing it can only be tightened: public to application or invite_only, application to invite_only One of: public, application, invite_only.
      */
     public Builder accessMode(String accessMode) {
       return putBody("accessMode", accessMode);
+    }
+
+    /**
+     * Default true. False keeps the campaign out of the marketplace, search, recommendations, the company page and the sitemap, while it runs as before: its address and invite links still open it, and linked campaigns still enter creators in it. A referral program that is part of a listed clipping campaign (campaigns.referral.link) is never listed on its own, whatever this says: it is shown inside that campaign
+     */
+    public Builder listed(Boolean listed) {
+      return putBody("listed", listed);
     }
 
     /**

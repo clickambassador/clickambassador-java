@@ -10,12 +10,14 @@ import java.util.List;
 import java.util.Map;
 
 /**
+ * @param partOf On an ambassador campaign: the listed clipping campaign that enters its creators in this program (campaigns.referral.link). While set, the marketplace shows this program inside that campaign and not as its own card; its address still opens. Null otherwise Format: uuid. May be null.
  * @param brand May be null.
  * @param participantsByStatus Participant count per participation status; statuses with none are absent
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record CampaignsGetResult(
     @JsonProperty("campaign") Campaign campaign,
+    @JsonProperty("partOf") String partOf,
     @JsonProperty("brand") Brand brand,
     @JsonProperty("budget") CampaignsGetResult.Budget budget,
     @JsonProperty("participantsByStatus") Map<String, Long> participantsByStatus) {

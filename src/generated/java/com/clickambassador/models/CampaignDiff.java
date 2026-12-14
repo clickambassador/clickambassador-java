@@ -21,7 +21,7 @@ public record CampaignDiff(
     @JsonProperty("same") Boolean same,
     @JsonProperty("changes") List<CampaignDiff.Change> changes) {
   /**
-   * @param path `name`, or `config.cpmCents` for a field of an object
+   * @param path `name`, or `config.cpmCents` for a field of an object; deeper with `partial`, like `config.cpmCentsByPlatform.tiktok`
    * @param from On the campaign now; null when absent May be null.
    * @param to In the document; null when absent May be null.
    * @param via One of: campaigns.update, campaigns.terms.update, campaigns.listing.update, campaigns.fund, campaigns.budget.lower.

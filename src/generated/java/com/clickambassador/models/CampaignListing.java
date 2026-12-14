@@ -11,6 +11,8 @@ import java.util.Map;
 
 /**
  * @param language The language the listing's own text is written in
+ * @param headline The listing's title on cards and the campaign page, in place of the campaign name May be null.
+ * @param summary The listing's description on cards and the campaign page, in place of the campaign description May be null.
  * @param translations The listing's text in other languages, keyed by locale (`es`, `pt-BR`): `headline`, `summary`, `highlights`, `faq`, written by the business. The public listing picks one from the visitor's browser languages, the creator workspace from the creator's languages; nothing is translated by machine
  * @param coverUrl Format: uri. May be null.
  * @param gallery Pictures and videos of the listing. Each is an image address, or {url, type, caption}: an address you host or the `url` assets.upload_url returned; a video is an uploaded file or a YouTube or TikTok link
@@ -21,6 +23,8 @@ import java.util.Map;
 public record CampaignListing(
     @JsonProperty("sections") CampaignListing.Sections sections,
     @JsonProperty("language") String language,
+    @JsonProperty("headline") String headline,
+    @JsonProperty("summary") String summary,
     @JsonProperty("translations") Map<String, CampaignListing.Translation> translations,
     @JsonProperty("coverUrl") String coverUrl,
     @JsonProperty("gallery") List<JsonNode> gallery,

@@ -17,10 +17,8 @@ import java.util.Map;
  * @param followersVerified False: the number was typed by the creator and is not checked
  * @param ownershipProof One of: none, oauth, bio_code, manual, dm_code.
  * @param verificationCode The code to paste into the account's public bio, once verification was started May be null.
- * @param verifyAgainBy A proof by code lasts 90 days: after this the account is unverified until proven again. Null for sign-in and unverified accounts Format: date-time. May be null.
- * @param messageCodeSentAt When a code was last sent to the account by direct message; null when none is waiting Format: date-time. May be null.
+ * @param verifyAgainBy A proof by code lasts 90 days: after this the account is unverified until proven again. Null for unverified accounts Format: date-time. May be null.
  * @param createdAt Format: date-time.
- * @param oauthConnected The creator signed in with the platform, so its own numbers can be read
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record CreatorSocialAccount(
@@ -34,6 +32,4 @@ public record CreatorSocialAccount(
     @JsonProperty("ownershipProof") String ownershipProof,
     @JsonProperty("verificationCode") String verificationCode,
     @JsonProperty("verifyAgainBy") String verifyAgainBy,
-    @JsonProperty("messageCodeSentAt") String messageCodeSentAt,
-    @JsonProperty("createdAt") String createdAt,
-    @JsonProperty("oauthConnected") Boolean oauthConnected) {}
+    @JsonProperty("createdAt") String createdAt) {}
