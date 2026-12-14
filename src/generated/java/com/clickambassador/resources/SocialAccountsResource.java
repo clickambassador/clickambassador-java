@@ -18,14 +18,10 @@ import com.clickambassador.models.SocialAccountsRemoveResult;
 public final class SocialAccountsResource {
   private final Transport transport;
   private final SocialAccountsVerificationResource verification;
-  private final SocialAccountsMessageCodeResource messageCode;
-  private final SocialAccountsConnectResource connect;
 
   public SocialAccountsResource(Transport transport) {
     this.transport = transport;
     this.verification = new SocialAccountsVerificationResource(transport);
-    this.messageCode = new SocialAccountsMessageCodeResource(transport);
-    this.connect = new SocialAccountsConnectResource(transport);
   }
 
   /**
@@ -36,23 +32,9 @@ public final class SocialAccountsResource {
   }
 
   /**
-   * Operations under {@code social_accounts.message_code}.
-   */
-  public SocialAccountsMessageCodeResource messageCode() {
-    return messageCode;
-  }
-
-  /**
-   * Operations under {@code social_accounts.connect}.
-   */
-  public SocialAccountsConnectResource connect() {
-    return connect;
-  }
-
-  /**
    * The creator's social accounts and their verification state.
    *
-   * <p>Each account with whether ownership is proven and how, whether the follower count is the platform's own, and the pending bio code if verification was started. Also the status read after social_accounts.connect.start: `oauthConnected` turns true once the creator finished signing in. Reads only.
+   * <p>Each account with whether ownership is proven and how, whether the follower count is the platform's own, and the pending bio code if verification was started. Reads only.
    *
    * <p>Operation {@code social_accounts.list}; audience creator; scopes profile:read.
    * Flags: idempotent.
@@ -64,7 +46,7 @@ public final class SocialAccountsResource {
   /**
    * The creator's social accounts and their verification state.
    *
-   * <p>Each account with whether ownership is proven and how, whether the follower count is the platform's own, and the pending bio code if verification was started. Also the status read after social_accounts.connect.start: `oauthConnected` turns true once the creator finished signing in. Reads only.
+   * <p>Each account with whether ownership is proven and how, whether the follower count is the platform's own, and the pending bio code if verification was started. Reads only.
    *
    * <p>Operation {@code social_accounts.list}; audience creator; scopes profile:read.
    * Flags: idempotent.
@@ -76,7 +58,7 @@ public final class SocialAccountsResource {
   /**
    * Add a social account.
    *
-   * <p>Adds an account from a handle or profile link. Ownership starts unproven and a follower count given here is self-reported; prove ownership with social_accounts.verification.start (bio code) or social_accounts.connect.start (platform sign-in). An account another creator has verified answers 409.
+   * <p>Adds an account from a handle or profile link. Ownership starts unproven and a follower count given here is self-reported; prove ownership with social_accounts.verification.start (a code in the bio). An account another creator has verified answers 409.
    *
    * <p>Operation {@code social_accounts.add}; audience creator; scopes profile:write.
    * Flags: mutates.
@@ -88,7 +70,7 @@ public final class SocialAccountsResource {
   /**
    * Add a social account.
    *
-   * <p>Adds an account from a handle or profile link. Ownership starts unproven and a follower count given here is self-reported; prove ownership with social_accounts.verification.start (bio code) or social_accounts.connect.start (platform sign-in). An account another creator has verified answers 409.
+   * <p>Adds an account from a handle or profile link. Ownership starts unproven and a follower count given here is self-reported; prove ownership with social_accounts.verification.start (a code in the bio). An account another creator has verified answers 409.
    *
    * <p>Operation {@code social_accounts.add}; audience creator; scopes profile:write.
    * Flags: mutates.
@@ -100,7 +82,7 @@ public final class SocialAccountsResource {
   /**
    * Remove a social account.
    *
-   * <p>Deletes one of the creator's social accounts with its verification and stored platform sign-in. Publications already submitted from it stay. Adding it again starts unverified.
+   * <p>Deletes one of the creator's social accounts with its verification. Publications already submitted from it stay. Adding it again starts unverified.
    *
    * <p>Operation {@code social_accounts.remove}; audience creator; scopes profile:write.
    * Flags: mutates, idempotent, destructive.
@@ -112,7 +94,7 @@ public final class SocialAccountsResource {
   /**
    * Remove a social account.
    *
-   * <p>Deletes one of the creator's social accounts with its verification and stored platform sign-in. Publications already submitted from it stay. Adding it again starts unverified.
+   * <p>Deletes one of the creator's social accounts with its verification. Publications already submitted from it stay. Adding it again starts unverified.
    *
    * <p>Operation {@code social_accounts.remove}; audience creator; scopes profile:write.
    * Flags: mutates, idempotent, destructive.

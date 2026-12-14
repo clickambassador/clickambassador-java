@@ -20,7 +20,8 @@ import java.util.Map;
  * @param tagline May be null.
  * @param accentColor May be null.
  * @param featuredCampaignId Format: uuid. May be null.
- * @param verification May be null.
+ * @param page The company page's sections, media, theme, sharing settings and brand guidelines
+ * @param verification A domain check that was started; `verifiedAt` says whether it passed May be null.
  * @param country May be null.
  * @param contactEmail May be null.
  * @param platformFeeBps May be null.
@@ -44,8 +45,8 @@ public record AccountOrganization(
     @JsonProperty("tagline") String tagline,
     @JsonProperty("accentColor") String accentColor,
     @JsonProperty("featuredCampaignId") String featuredCampaignId,
-    @JsonProperty("page") JsonNode page,
-    @JsonProperty("verification") JsonNode verification,
+    @JsonProperty("page") AccountOrganization.PageItem page,
+    @JsonProperty("verification") AccountOrganization.Verification verification,
     @JsonProperty("country") String country,
     @JsonProperty("contactEmail") String contactEmail,
     @JsonProperty("platformFeeBps") Long platformFeeBps,
@@ -54,4 +55,156 @@ public record AccountOrganization(
     @JsonProperty("verifiedAt") String verifiedAt,
     @JsonProperty("suspendedAt") String suspendedAt,
     @JsonProperty("createdAt") String createdAt,
-    @JsonProperty("role") String role) {}
+    @JsonProperty("role") String role) {
+  /**
+   * The company page's sections, media, theme, sharing settings and brand guidelines
+   *
+   * @param sections May be null.
+   * @param about Plain text. A blank line starts a paragraph; a line starting with `## ` is a heading May be null.
+   * @param values Why creators work with the company: none, or 3 to 6 cards May be null.
+   * @param faq May be null.
+   * @param gallery May be null.
+   * @param press "As seen on": where the company was written about May be null.
+   * @param contact May be null.
+   * @param featuredCampaignIds Campaigns of this organization pinned to the top of the page, in this order, while they are listed May be null.
+   * @param stats Which computed figures the page shows. Each appears only once there are enough records behind it May be null.
+   * @param videoUrl A video in place of the cover: an uploaded MP4 (assets.upload_url), or a YouTube or TikTok link Format: uri. May be null.
+   * @param secondaryColor With the accent colour, shades the band behind the page header May be null.
+   * @param logoDarkUrl The logo shown to visitors whose device uses a dark theme Format: uri. May be null.
+   * @param coverFocus The point of the cover image that stays in view when it is cropped, in percent from the left and from the top May be null.
+   * @param coverMobileUrl A cover cropped for phones, shown in place of the cover on screens narrower than 640 px Format: uri. May be null.
+   * @param theme May be null.
+   * @param seo May be null.
+   * @param guidelines Brand guidelines, shown on the company page and linked from every campaign's brief May be null.
+   */
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public record PageItem(
+      @JsonProperty("sections") AccountOrganization.PageItem.Sections sections,
+      @JsonProperty("about") String about,
+      @JsonProperty("values") List<AccountOrganization.PageItem.Value> values,
+      @JsonProperty("faq") List<AccountOrganization.PageItem.Faq> faq,
+      @JsonProperty("gallery") List<AccountOrganization.PageItem.Gallery> gallery,
+      @JsonProperty("press") List<AccountOrganization.PageItem.Press> press,
+      @JsonProperty("contact") List<AccountOrganization.PageItem.Contact> contact,
+      @JsonProperty("featuredCampaignIds") List<String> featuredCampaignIds,
+      @JsonProperty("stats") List<String> stats,
+      @JsonProperty("videoUrl") String videoUrl,
+      @JsonProperty("secondaryColor") String secondaryColor,
+      @JsonProperty("logoDarkUrl") String logoDarkUrl,
+      @JsonProperty("coverFocus") AccountOrganization.PageItem.CoverFocus coverFocus,
+      @JsonProperty("coverMobileUrl") String coverMobileUrl,
+      @JsonProperty("theme") AccountOrganization.PageItem.Theme theme,
+      @JsonProperty("seo") AccountOrganization.PageItem.Seo seo,
+      @JsonProperty("guidelines") AccountOrganization.PageItem.Guidelines guidelines) {
+    /**
+     * @param order Sections in the order the page shows them; ones left out follow in the usual order May be null.
+     * @param hidden Sections the page leaves out. `campaigns` is always shown May be null.
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record Sections(
+        @JsonProperty("order") List<String> order,
+        @JsonProperty("hidden") List<String> hidden) {}
+
+    /**
+     * @param icon One of: dollar, bolt, clock, shield, heart, star, users, chart, message, globe.
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record Value(
+        @JsonProperty("icon") String icon,
+        @JsonProperty("title") String title,
+        @JsonProperty("text") String text) {}
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record Faq(
+        @JsonProperty("question") String question,
+        @JsonProperty("answer") String answer) {}
+
+    /**
+     * @param type One of: image, video. May be null.
+     * @param url An address you host, or the `url` assets.upload_url returned. A video: an uploaded file, or a YouTube or TikTok link Format: uri.
+     * @param caption May be null.
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record Gallery(
+        @JsonProperty("type") String type,
+        @JsonProperty("url") String url,
+        @JsonProperty("caption") String caption) {}
+
+    /**
+     * @param url Format: uri.
+     * @param logoUrl Format: uri. May be null.
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record Press(
+        @JsonProperty("name") String name,
+        @JsonProperty("url") String url,
+        @JsonProperty("logoUrl") String logoUrl) {}
+
+    /**
+     * @param label Like Email or Discord
+     * @param value An email address or a link
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record Contact(
+        @JsonProperty("label") String label,
+        @JsonProperty("value") JsonNode value) {}
+
+    /**
+     * The point of the cover image that stays in view when it is cropped, in percent from the left and from the top
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record CoverFocus(
+        @JsonProperty("x") Long x,
+        @JsonProperty("y") Long y) {}
+
+    /**
+     * @param buttons Corners of the page's buttons: rounded, pill or square One of: rounded, pill, square. May be null.
+     * @param headings How the page's headings are set in the one font the site ships: heavy (extra bold), medium (semibold) or caps (capitals) One of: heavy, medium, caps. May be null.
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record Theme(
+        @JsonProperty("buttons") String buttons,
+        @JsonProperty("headings") String headings) {}
+
+    /**
+     * @param title May be null.
+     * @param description May be null.
+     * @param imageUrl The picture a shared link shows; the cover otherwise Format: uri. May be null.
+     * @param noindex Asks search engines not to list the company page May be null.
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record Seo(
+        @JsonProperty("title") String title,
+        @JsonProperty("description") String description,
+        @JsonProperty("imageUrl") String imageUrl,
+        @JsonProperty("noindex") Boolean noindex) {}
+
+    /**
+     * Brand guidelines, shown on the company page and linked from every campaign's brief
+     *
+     * @param dos May be null.
+     * @param donts May be null.
+     * @param approvedClaims May be null.
+     * @param bannedClaims May be null.
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record Guidelines(
+        @JsonProperty("dos") List<String> dos,
+        @JsonProperty("donts") List<String> donts,
+        @JsonProperty("approvedClaims") List<String> approvedClaims,
+        @JsonProperty("bannedClaims") List<String> bannedClaims) {}
+  }
+
+  /**
+   * A domain check that was started; `verifiedAt` says whether it passed
+   *
+   * @param method One of: dns. May be null.
+   * @param domain May be null.
+   * @param token May be null.
+   */
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public record Verification(
+      @JsonProperty("method") String method,
+      @JsonProperty("domain") String domain,
+      @JsonProperty("token") String token) {}
+}

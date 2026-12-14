@@ -17,7 +17,7 @@ import java.util.Map;
  * @param applicationNote May be null.
  * @param invitationId Format: uuid. May be null.
  * @param source May be null.
- * @param compensationOverride Terms agreed with this creator that replace the campaign's, when the business set any
+ * @param compensationOverride Terms agreed with this creator that replace the campaign's, when the business set any May be null.
  * @param referralParticipantId May be null.
  * @param referralCode May be null.
  * @param referralUrl May be null.

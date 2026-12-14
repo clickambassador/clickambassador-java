@@ -27,6 +27,7 @@ import java.util.Map;
  * @param upcomingTerms A change of terms that creators were given notice of: `terms` still shows what is in force, this what changes and when. Clips submitted before `effectiveAt` keep the current terms May be null.
  * @param presentation Cover, gallery, highlights, FAQ, application questions and perks
  * @param stats Counts the business chose to show (`presentation.liveStats`): accepted creators, verified clips, cents paid out to creators. Each null when switched off or still zero May be null.
+ * @param listed False: the business keeps the campaign out of lists and search; it opens by its id only
  * @param locale The translation applied to `name`, `description`, `presentation.highlights` and `presentation.faq` (see the `locale` query parameter); null: as the business first wrote them May be null.
  * @param exampleClips The campaign's most viewed verified clips, only of creators who agreed to have their work shown; each with the range of what it earned. Empty when the listing hides its `clips` section May be null.
  * @param participation May be null.
@@ -58,6 +59,7 @@ public record CreatorCampaignOffer(
     @JsonProperty("upcomingTerms") CreatorCampaignOffer.UpcomingTerms upcomingTerms,
     @JsonProperty("presentation") CreatorCampaignOffer.Presentation presentation,
     @JsonProperty("stats") CreatorCampaignOffer.Stats stats,
+    @JsonProperty("listed") Boolean listed,
     @JsonProperty("locale") String locale,
     @JsonProperty("exampleClips") List<CreatorCampaignOffer.ExampleClip> exampleClips,
     @JsonProperty("participation") CreatorParticipation participation,
@@ -148,6 +150,10 @@ public record CreatorCampaignOffer(
   public record UpcomingTerms(
       @JsonProperty("effectiveAt") String effectiveAt,
       @JsonProperty("changes") Map<String, CreatorCampaignOffer.UpcomingTerms.Change> changes) {
+    /**
+     * @param from May be null.
+     * @param to May be null.
+     */
     @JsonInclude(JsonInclude.Include.NON_NULL)
     public record Change(
         @JsonProperty("from") JsonNode from,
@@ -158,6 +164,8 @@ public record CreatorCampaignOffer(
    * Cover, gallery, highlights, FAQ, application questions and perks
    *
    * @param language The language the listing's own text is written in
+   * @param headline The listing's title on cards and the campaign page, in place of the campaign name May be null.
+   * @param summary The listing's description on cards and the campaign page, in place of the campaign description May be null.
    * @param translations The listing's text in other languages, keyed by locale (`es`, `pt-BR`): `headline`, `summary`, `highlights`, `faq`, written by the business. The public listing picks one from the visitor's browser languages, the creator workspace from the creator's languages; nothing is translated by machine
    * @param coverUrl Format: uri. May be null.
    * @param gallery Pictures and videos of the listing. Each is an image address, or {url, type, caption}: an address you host or the `url` assets.upload_url returned; a video is an uploaded file or a YouTube or TikTok link
@@ -167,6 +175,8 @@ public record CreatorCampaignOffer(
   public record Presentation(
       @JsonProperty("sections") CreatorCampaignOffer.Presentation.Sections sections,
       @JsonProperty("language") String language,
+      @JsonProperty("headline") String headline,
+      @JsonProperty("summary") String summary,
       @JsonProperty("translations") Map<String, CreatorCampaignOffer.Presentation.Translation> translations,
       @JsonProperty("coverUrl") String coverUrl,
       @JsonProperty("gallery") List<JsonNode> gallery,

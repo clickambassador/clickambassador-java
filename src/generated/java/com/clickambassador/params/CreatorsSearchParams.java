@@ -70,7 +70,7 @@ public final class CreatorsSearchParams extends Params {
     }
 
     /**
-     * Only creators whose audience figures were read from a connected account's own analytics (`audience.verified`), not stated by the creator. With audienceCountry, the country filter then runs on verified figures only
+     * Only creators whose audience figures were read from a platform's own analytics (`audience.verified`), not stated by the creator. Platform analytics are no longer read, so no creator can newly get this: only figures read from a YouTube channel earlier carry it. With audienceCountry, the country filter then runs on verified figures only
      */
     public Builder verifiedAudience(Boolean verifiedAudience) {
       return putQuery("verifiedAudience", verifiedAudience);

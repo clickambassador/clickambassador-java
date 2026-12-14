@@ -25,7 +25,7 @@ public record CampaignTermsVersion(
     @JsonProperty("id") String id,
     @JsonProperty("campaignId") String campaignId,
     @JsonProperty("version") Long version,
-    @JsonProperty("config") Map<String, JsonNode> config,
+    @JsonProperty("config") JsonNode config,
     @JsonProperty("kind") String kind,
     @JsonProperty("changes") Map<String, CampaignTermsVersion.Change> changes,
     @JsonProperty("effectiveAt") String effectiveAt,
