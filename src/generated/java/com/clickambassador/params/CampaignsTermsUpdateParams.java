@@ -57,7 +57,7 @@ public final class CampaignsTermsUpdateParams extends Params {
    * @param cpmCents Required to publish. Cents paid per 1,000 verified views May be null.
    * @param cpmCentsByPlatform A different base rate for a platform, like {"tiktok": 300}; platforms not listed pay cpmCents. Tiers still apply above their view counts May be null.
    * @param cpmCentsByCountry A different base rate by the creator's country (the country on their profile, not where the viewers are: platforms do not report that), like {"US": 500}. Wins over cpmCentsByPlatform May be null.
-   * @param countryRateBasis Which country cpmCentsByCountry reads. `profile` (the default): the country on the creator's profile. `audience`: the country most of the creator's viewers are in, where a connected account's own analytics say so (audience `verified`); a creator without verified audience figures is paid the platform or base rate, never a country rate on their own word One of: profile, audience. May be null.
+   * @param countryRateBasis Which country cpmCentsByCountry reads. `profile` (the default): the country on the creator's profile. `audience`: the country most of the creator's viewers are in, where the platform's own analytics said so (audience `verified`; no longer read, so no creator can newly get it); a creator without verified audience figures is paid the platform or base rate, never a country rate on their own word One of: profile, audience. May be null.
    * @param tiers A different rate from a view count upward, ascending by fromViews May be null.
    * @param minQualifyingViews A publication earns nothing below this many views May be null.
    * @param publicationBonusCents Flat bonus in cents for each approved publication May be null.
@@ -120,7 +120,7 @@ public final class CampaignsTermsUpdateParams extends Params {
        * @param maxLevel Creators at this level or below One of: new, rising, pro, top. May be null.
        * @param minFollowers Followers of the creator's largest account (of the clip's account, for a clip) May be null.
        * @param maxFollowers May be null.
-       * @param verifiedAudience Whether the creator's audience figures were read from a platform's own analytics May be null.
+       * @param verifiedAudience Whether the creator's audience figures were read from a platform's own analytics. Platform analytics are no longer read, so no creator can newly get this: only figures read from a YouTube channel earlier carry it May be null.
        * @param countries Creators whose profile country is one of these; a creator without a country never matches May be null.
        * @param notCountries Creators whose profile country is none of these, or who gave none: [{when:{notCountries:["US","CA"]},then:{application:"reject"}}] refuses everyone outside the two May be null.
        * @param audienceCountry With minAudiencePercent: creators with at least that share of their audience in this country. Only verified audience figures count; a creator without them never matches May be null.

@@ -40,10 +40,17 @@ public final class CampaignsDiffParams extends Params {
     }
 
     /**
-     * One of: public, application, invite_only.
+     * Who may join. After publishing it can only be tightened: public to application or invite_only, application to invite_only One of: public, application, invite_only.
      */
     public Builder accessMode(String accessMode) {
       return putBody("accessMode", accessMode);
+    }
+
+    /**
+     * Default true. False keeps the campaign out of the marketplace, search, recommendations, the company page and the sitemap, while it runs as before: its address and invite links still open it, and linked campaigns still enter creators in it. A referral program that is part of a listed clipping campaign (campaigns.referral.link) is never listed on its own, whatever this says: it is shown inside that campaign
+     */
+    public Builder listed(Boolean listed) {
+      return putBody("listed", listed);
     }
 
     /**
@@ -104,10 +111,17 @@ public final class CampaignsDiffParams extends Params {
     }
 
     /**
-     * The whole listing, as campaigns.listing.update takes it
+     * The whole listing, as campaigns.listing.update takes it; with `partial`, the fields of it to compare
      */
     public Builder listing(CampaignsDiffParams.Listing listing) {
       return putBody("listing", listing);
+    }
+
+    /**
+     * Compare only the fields present in the document, at every depth of `config`, `eligibility`, `brief` and `listing`
+     */
+    public Builder partial(Boolean partial) {
+      return putBody("partial", partial);
     }
 
     public CampaignsDiffParams build() {
@@ -178,10 +192,12 @@ public final class CampaignsDiffParams extends Params {
       @JsonProperty("exampleUrls") List<String> exampleUrls) {}
 
   /**
-   * The whole listing, as campaigns.listing.update takes it
+   * The whole listing, as campaigns.listing.update takes it; with `partial`, the fields of it to compare
    *
    * @param sections May be null.
    * @param language The language the listing's own text is written in May be null.
+   * @param headline The listing's title on cards and the campaign page, in place of the campaign name May be null.
+   * @param summary The listing's description on cards and the campaign page, in place of the campaign description May be null.
    * @param translations The listing's text in other languages, keyed by locale (`es`, `pt-BR`): `headline`, `summary`, `highlights`, `faq`, written by the business. The public listing picks one from the visitor's browser languages, the creator workspace from the creator's languages; nothing is translated by machine May be null.
    * @param coverUrl Format: uri. May be null.
    * @param gallery Pictures and videos of the listing. Each is an image address, or {url, type, caption}: an address you host or the `url` assets.upload_url returned; a video is an uploaded file or a YouTube or TikTok link May be null.
@@ -196,6 +212,8 @@ public final class CampaignsDiffParams extends Params {
   public record Listing(
       @JsonProperty("sections") CampaignsDiffParams.Listing.Sections sections,
       @JsonProperty("language") String language,
+      @JsonProperty("headline") String headline,
+      @JsonProperty("summary") String summary,
       @JsonProperty("translations") Map<String, CampaignsDiffParams.Listing.Translation> translations,
       @JsonProperty("coverUrl") String coverUrl,
       @JsonProperty("gallery") List<Object> gallery,

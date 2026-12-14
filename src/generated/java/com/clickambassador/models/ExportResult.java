@@ -12,11 +12,13 @@ import java.util.Map;
 /**
  * @param files For `link` May be null.
  * @param pushed For `bucket` May be null.
+ * @param loaded For `bigquery` May be null.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record ExportResult(
     @JsonProperty("files") List<ExportResult.File> files,
-    @JsonProperty("pushed") ExportResult.Pushed pushed) {
+    @JsonProperty("pushed") ExportResult.Pushed pushed,
+    @JsonProperty("loaded") ExportResult.Loaded loaded) {
   /**
    * @param dataset One of: publications, earnings, participations, conversions.
    * @param url GET it before `expiresAt`
@@ -37,4 +39,26 @@ public record ExportResult(
   public record Pushed(
       @JsonProperty("bucket") String bucket,
       @JsonProperty("keys") List<String> keys) {}
+
+  /**
+   * For `bigquery`
+   *
+   * @param tables One per dataset that has rows; a dataset without rows is not loaded
+   */
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public record Loaded(
+      @JsonProperty("projectId") String projectId,
+      @JsonProperty("dataset") String dataset,
+      @JsonProperty("tables") List<ExportResult.Loaded.Table> tables) {
+    /**
+     * @param table One of: publications, earnings, participations, conversions.
+     * @param jobId The BigQuery load job
+     * @param state The job's state when read once after it was started: PENDING, RUNNING or DONE
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record Table(
+        @JsonProperty("table") String table,
+        @JsonProperty("jobId") String jobId,
+        @JsonProperty("state") String state) {}
+  }
 }

@@ -20,7 +20,10 @@ import java.util.Map;
  * @param startsAt Format: date-time. May be null.
  * @param endsAt Format: date-time. May be null.
  * @param industry May be null.
- * @param config Compensation and program settings. A connected program's credentials are reduced to their kind; secrets never leave the server
+ * @param eligibility Who may join. Every field is optional; an empty object lets anyone in
+ * @param config Compensation and program settings, by campaign type. A connected program's credentials are reduced to their kind; secrets never leave the server
+ * @param brief The creative brief creators work from. Publishing needs `objective`
+ * @param presentation The listing: cover, gallery, highlights, FAQ, application questions and perks (campaigns.listing.update)
  * @param moderationNote May be null.
  * @param pausedReason Why a `paused` campaign is paused: `manual` (a member paused it), `moderation` (Click Ambassador did; `moderationNote` says why), `payment_failed` (an invoice of the organization is overdue). Null in every other status; a campaign out of money is `budget_exhausted`, not paused One of: manual, moderation, payment_failed. May be null.
  * @param pausedBy The user who paused it; null when it was paused automatically Format: uuid. May be null.
@@ -41,14 +44,15 @@ public record CampaignsReferralLinkResult(
     @JsonProperty("status") String status,
     @JsonProperty("sandbox") Boolean sandbox,
     @JsonProperty("accessMode") String accessMode,
+    @JsonProperty("listed") Boolean listed,
     @JsonProperty("startsAt") String startsAt,
     @JsonProperty("endsAt") String endsAt,
     @JsonProperty("platforms") List<String> platforms,
     @JsonProperty("industry") String industry,
-    @JsonProperty("eligibility") Map<String, JsonNode> eligibility,
-    @JsonProperty("config") Map<String, JsonNode> config,
-    @JsonProperty("brief") Map<String, JsonNode> brief,
-    @JsonProperty("presentation") Map<String, JsonNode> presentation,
+    @JsonProperty("eligibility") CampaignsReferralLinkResult.Eligibility eligibility,
+    @JsonProperty("config") JsonNode config,
+    @JsonProperty("brief") CampaignsReferralLinkResult.Brief brief,
+    @JsonProperty("presentation") CampaignsReferralLinkResult.Presentation presentation,
     @JsonProperty("currency") String currency,
     @JsonProperty("budgetCents") Long budgetCents,
     @JsonProperty("earnedCents") Long earnedCents,
@@ -61,4 +65,144 @@ public record CampaignsReferralLinkResult(
     @JsonProperty("termsVersion") Long termsVersion,
     @JsonProperty("createdAt") String createdAt,
     @JsonProperty("entered") Long entered,
-    @JsonProperty("alreadyIn") Long alreadyIn) {}
+    @JsonProperty("alreadyIn") Long alreadyIn) {
+  /**
+   * Who may join. Every field is optional; an empty object lets anyone in
+   *
+   * @param countries ISO 3166-1 alpha-2 codes creators must be in; empty means worldwide May be null.
+   * @param platforms Platforms a creator needs a connected account on; empty means the campaign's platforms May be null.
+   * @param minFollowers Followers needed on one connected account; 0, null or absent means no minimum May be null.
+   * @param categories Category slugs from public.categories.list the creator must work in; empty means any May be null.
+   * @param requireVerifiedAccount Only creators with a verified social account May be null.
+   * @param requireApproval Public campaigns: hold joiners until a member approves them May be null.
+   * @param autoApprove Application campaigns: accept eligible applicants without review May be null.
+   * @param maxActiveCreators The most creators the campaign holds at once (accepted or suspended). A creator who would get in while it is full is `waitlisted`, and the one waiting longest takes the next seat that frees; null or absent: no limit May be null.
+   */
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public record Eligibility(
+      @JsonProperty("countries") List<String> countries,
+      @JsonProperty("platforms") List<String> platforms,
+      @JsonProperty("minFollowers") Long minFollowers,
+      @JsonProperty("categories") List<String> categories,
+      @JsonProperty("requireVerifiedAccount") Boolean requireVerifiedAccount,
+      @JsonProperty("requireApproval") Boolean requireApproval,
+      @JsonProperty("autoApprove") Boolean autoApprove,
+      @JsonProperty("maxActiveCreators") Long maxActiveCreators) {}
+
+  /**
+   * The creative brief creators work from. Publishing needs `objective`
+   *
+   * @param objective Required to publish. What the content should achieve May be null.
+   * @param messaging Key points to get across May be null.
+   * @param requiredMentions Accounts or names every publication must mention May be null.
+   * @param spokenMentions Names that must be said out loud in the video, checked against what is heard in a draft May be null.
+   * @param hashtags Hashtags every publication must carry May be null.
+   * @param prohibitedClaims Things creators must not say May be null.
+   * @param angles Content angles creators pick from when they send a draft or a clip, each with its own hooks, beats, examples and optionally its own rate. A plain string is an angle of that name and nothing more May be null.
+   * @param lengthGuidance How long a clip should be, like 15 to 45 seconds May be null.
+   * @param minSeconds Shortest clip accepted, in seconds; drafts are checked against it May be null.
+   * @param maxSeconds Longest clip accepted, in seconds; drafts are checked against it May be null.
+   * @param aspectRatio The frame a clip must have; drafts are checked against it One of: 9:16, 16:9, 1:1, 4:5. May be null.
+   * @param editingRequirements Captions, format, watermark and similar rules May be null.
+   * @param platformNotes A note per platform, keyed by platform name May be null.
+   * @param disclosure The ad disclosure creators must use, like #ad May be null.
+   * @param publicationInstructions How and when to post May be null.
+   * @param exampleUrls Links to content that shows the style wanted May be null.
+   */
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public record Brief(
+      @JsonProperty("objective") String objective,
+      @JsonProperty("messaging") String messaging,
+      @JsonProperty("requiredMentions") List<String> requiredMentions,
+      @JsonProperty("spokenMentions") List<String> spokenMentions,
+      @JsonProperty("hashtags") List<String> hashtags,
+      @JsonProperty("prohibitedClaims") List<String> prohibitedClaims,
+      @JsonProperty("angles") List<JsonNode> angles,
+      @JsonProperty("lengthGuidance") String lengthGuidance,
+      @JsonProperty("minSeconds") Long minSeconds,
+      @JsonProperty("maxSeconds") Long maxSeconds,
+      @JsonProperty("aspectRatio") String aspectRatio,
+      @JsonProperty("editingRequirements") String editingRequirements,
+      @JsonProperty("platformNotes") Map<String, String> platformNotes,
+      @JsonProperty("disclosure") String disclosure,
+      @JsonProperty("publicationInstructions") String publicationInstructions,
+      @JsonProperty("exampleUrls") List<String> exampleUrls) {}
+
+  /**
+   * The listing: cover, gallery, highlights, FAQ, application questions and perks (campaigns.listing.update)
+   *
+   * @param sections May be null.
+   * @param language The language the listing's own text is written in May be null.
+   * @param headline The listing's title on cards and the campaign page, in place of the campaign name May be null.
+   * @param summary The listing's description on cards and the campaign page, in place of the campaign description May be null.
+   * @param translations The listing's text in other languages, keyed by locale (`es`, `pt-BR`): `headline`, `summary`, `highlights`, `faq`, written by the business. The public listing picks one from the visitor's browser languages, the creator workspace from the creator's languages; nothing is translated by machine May be null.
+   * @param coverUrl Format: uri. May be null.
+   * @param gallery Pictures and videos of the listing. Each is an image address, or {url, type, caption}: an address you host or the `url` assets.upload_url returned; a video is an uploaded file or a YouTube or TikTok link May be null.
+   * @param liveStats Counts the listing shows, computed from records: creators (accepted creators), clips (verified publications), paid (paid out to creators). Each appears once it is above zero May be null.
+   * @param highlights May be null.
+   * @param faq May be null.
+   * @param questions May be null.
+   * @param welcomeMessage May be null.
+   * @param perks May be null.
+   */
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public record Presentation(
+      @JsonProperty("sections") CampaignsReferralLinkResult.Presentation.Sections sections,
+      @JsonProperty("language") String language,
+      @JsonProperty("headline") String headline,
+      @JsonProperty("summary") String summary,
+      @JsonProperty("translations") Map<String, CampaignsReferralLinkResult.Presentation.Translation> translations,
+      @JsonProperty("coverUrl") String coverUrl,
+      @JsonProperty("gallery") List<JsonNode> gallery,
+      @JsonProperty("liveStats") List<String> liveStats,
+      @JsonProperty("highlights") List<String> highlights,
+      @JsonProperty("faq") List<CampaignsReferralLinkResult.Presentation.Faq> faq,
+      @JsonProperty("questions") List<CampaignsReferralLinkResult.Presentation.Question> questions,
+      @JsonProperty("welcomeMessage") String welcomeMessage,
+      @JsonProperty("perks") List<String> perks) {
+    /**
+     * @param order Sections in the order the listing shows them; ones left out follow in the usual order May be null.
+     * @param hidden Sections the listing leaves out. `pay`, `brief` and `eligibility` are always shown. `clips`: example clips, the campaign's most viewed verified clips of creators who agreed to be shown May be null.
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record Sections(
+        @JsonProperty("order") List<String> order,
+        @JsonProperty("hidden") List<String> hidden) {}
+
+    /**
+     * @param headline The listing's title, in place of the campaign name May be null.
+     * @param summary In place of the campaign description May be null.
+     * @param highlights May be null.
+     * @param faq May be null.
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record Translation(
+        @JsonProperty("headline") String headline,
+        @JsonProperty("summary") String summary,
+        @JsonProperty("highlights") List<String> highlights,
+        @JsonProperty("faq") List<CampaignsReferralLinkResult.Presentation.Translation.Faq> faq) {
+      @JsonInclude(JsonInclude.Include.NON_NULL)
+      public record Faq(
+          @JsonProperty("question") String question,
+          @JsonProperty("answer") String answer) {}
+    }
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record Faq(
+        @JsonProperty("question") String question,
+        @JsonProperty("answer") String answer) {}
+
+    /**
+     * @param type One of: short_text, long_text, single_choice, link, file.
+     * @param options May be null.
+     * @param required May be null.
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record Question(
+        @JsonProperty("id") String id,
+        @JsonProperty("label") String label,
+        @JsonProperty("type") String type,
+        @JsonProperty("options") List<String> options,
+        @JsonProperty("required") Boolean required) {}
+  }
+}

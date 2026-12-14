@@ -179,9 +179,6 @@ import com.clickambassador.models.SandboxPublicationsSubmitResult;
 import com.clickambassador.models.SavedReply;
 import com.clickambassador.models.SavedSearch;
 import com.clickambassador.models.SavedSearchesDeleteResult;
-import com.clickambassador.models.SocialAccountsConnectStartResult;
-import com.clickambassador.models.SocialAccountsMessageCodeConfirmResult;
-import com.clickambassador.models.SocialAccountsMessageCodeSendResult;
 import com.clickambassador.models.SocialAccountsRemoveResult;
 import com.clickambassador.models.SocialAccountsVerificationCheckResult;
 import com.clickambassador.models.SocialAccountsVerificationStartResult;
@@ -549,7 +546,7 @@ public final class Operations {
   public static final Operation<DatasetExport> EXPORTS_GET =
       new Operation<>("exports.get", "GET", "/api/v1/exports/{dataset}", new TypeReference<DatasetExport>() {}, true, false, true, false, false, false, false, false, true, "business", List.of("analytics:read"), List.of("dataset"), List.of(), null);
 
-  /** Export datasets as download links, or push them to the organization's bucket now. */
+  /** Export datasets as download links, or push them to the organization's bucket or BigQuery dataset now. */
   public static final Operation<ExportResult> EXPORTS_CREATE =
       new Operation<>("exports.create", "POST", "/api/v1/exports", new TypeReference<ExportResult>() {}, true, true, false, false, false, false, false, true, false, "business", List.of("analytics:read"), List.of(), List.of(), null);
 
@@ -560,6 +557,14 @@ public final class Operations {
   /** Forget the organization's bucket and stop the weekly push. */
   public static final Operation<ReportingSettings> EXPORTS_BUCKET_REMOVE =
       new Operation<>("exports.bucket.remove", "DELETE", "/api/v1/exports/bucket", new TypeReference<ReportingSettings>() {}, true, true, true, true, false, true, false, false, false, "business", List.of("organization:write"), List.of(), List.of(), null);
+
+  /** Save the organization's BigQuery dataset for the weekly data load. */
+  public static final Operation<ReportingSettings> EXPORTS_BIGQUERY_SET =
+      new Operation<>("exports.bigquery.set", "PUT", "/api/v1/exports/bigquery", new TypeReference<ReportingSettings>() {}, true, true, true, false, false, true, false, true, false, "business", List.of("organization:write"), List.of(), List.of(), null);
+
+  /** Forget the organization's BigQuery dataset and stop the weekly load. */
+  public static final Operation<ReportingSettings> EXPORTS_BIGQUERY_REMOVE =
+      new Operation<>("exports.bigquery.remove", "DELETE", "/api/v1/exports/bigquery", new TypeReference<ReportingSettings>() {}, true, true, true, true, false, true, false, false, false, "business", List.of("organization:write"), List.of(), List.of(), null);
 
   /** Search creators. */
   public static final Operation<Page<CreatorSearchResult>> CREATORS_SEARCH =
@@ -875,7 +880,7 @@ public final class Operations {
 
   /** Start verifying the organization by its website's domain. */
   public static final Operation<VerificationRecord> ORGANIZATION_VERIFICATION_START =
-      new Operation<>("organization.verification.start", "POST", "/api/v1/organization/verification", new TypeReference<VerificationRecord>() {}, true, true, true, false, false, true, false, false, false, "business", List.of("organization:write"), List.of(), List.of(), null);
+      new Operation<>("organization.verification.start", "POST", "/api/v1/organization/verification", new TypeReference<VerificationRecord>() {}, true, true, true, false, false, false, false, false, false, "business", List.of("organization:write"), List.of(), List.of(), null);
 
   /** Look for the verification record and verify the organization. */
   public static final Operation<OrganizationVerification> ORGANIZATION_VERIFICATION_CHECK =
@@ -972,18 +977,6 @@ public final class Operations {
   /** Check the bio for the verification code. */
   public static final Operation<SocialAccountsVerificationCheckResult> SOCIAL_ACCOUNTS_VERIFICATION_CHECK =
       new Operation<>("social_accounts.verification.check", "POST", "/api/v1/creator/social-accounts/{id}/verification/check", new TypeReference<SocialAccountsVerificationCheckResult>() {}, true, true, true, false, false, false, false, false, false, "creator", List.of("profile:write"), List.of("id"), List.of(), null);
-
-  /** Send a code to the account as a direct message. */
-  public static final Operation<SocialAccountsMessageCodeSendResult> SOCIAL_ACCOUNTS_MESSAGE_CODE_SEND =
-      new Operation<>("social_accounts.message_code.send", "POST", "/api/v1/creator/social-accounts/{id}/message-code", new TypeReference<SocialAccountsMessageCodeSendResult>() {}, true, true, false, false, false, false, false, false, false, "creator", List.of("profile:write"), List.of("id"), List.of(), null);
-
-  /** Confirm the code received by direct message. */
-  public static final Operation<SocialAccountsMessageCodeConfirmResult> SOCIAL_ACCOUNTS_MESSAGE_CODE_CONFIRM =
-      new Operation<>("social_accounts.message_code.confirm", "POST", "/api/v1/creator/social-accounts/{id}/message-code/confirm", new TypeReference<SocialAccountsMessageCodeConfirmResult>() {}, true, true, true, false, false, false, false, true, false, "creator", List.of("profile:write"), List.of("id"), List.of(), null);
-
-  /** Start connecting an account by signing in with the platform. */
-  public static final Operation<SocialAccountsConnectStartResult> SOCIAL_ACCOUNTS_CONNECT_START =
-      new Operation<>("social_accounts.connect.start", "POST", "/api/v1/creator/social-accounts/connect", new TypeReference<SocialAccountsConnectStartResult>() {}, true, true, true, false, false, false, false, true, false, "creator", List.of("profile:write"), List.of(), List.of(), null);
 
   /** The creator's reusable application answers. */
   public static final Operation<List<CreatorSavedAnswer>> SAVED_ANSWERS_LIST =
@@ -1417,6 +1410,8 @@ public final class Operations {
     BY_ID.put(EXPORTS_CREATE.id(), EXPORTS_CREATE);
     BY_ID.put(EXPORTS_BUCKET_SET.id(), EXPORTS_BUCKET_SET);
     BY_ID.put(EXPORTS_BUCKET_REMOVE.id(), EXPORTS_BUCKET_REMOVE);
+    BY_ID.put(EXPORTS_BIGQUERY_SET.id(), EXPORTS_BIGQUERY_SET);
+    BY_ID.put(EXPORTS_BIGQUERY_REMOVE.id(), EXPORTS_BIGQUERY_REMOVE);
     BY_ID.put(CREATORS_SEARCH.id(), CREATORS_SEARCH);
     BY_ID.put(CREATORS_GET.id(), CREATORS_GET);
     BY_ID.put(CREATORS_NOTES_UPDATE.id(), CREATORS_NOTES_UPDATE);
@@ -1520,9 +1515,6 @@ public final class Operations {
     BY_ID.put(SOCIAL_ACCOUNTS_REMOVE.id(), SOCIAL_ACCOUNTS_REMOVE);
     BY_ID.put(SOCIAL_ACCOUNTS_VERIFICATION_START.id(), SOCIAL_ACCOUNTS_VERIFICATION_START);
     BY_ID.put(SOCIAL_ACCOUNTS_VERIFICATION_CHECK.id(), SOCIAL_ACCOUNTS_VERIFICATION_CHECK);
-    BY_ID.put(SOCIAL_ACCOUNTS_MESSAGE_CODE_SEND.id(), SOCIAL_ACCOUNTS_MESSAGE_CODE_SEND);
-    BY_ID.put(SOCIAL_ACCOUNTS_MESSAGE_CODE_CONFIRM.id(), SOCIAL_ACCOUNTS_MESSAGE_CODE_CONFIRM);
-    BY_ID.put(SOCIAL_ACCOUNTS_CONNECT_START.id(), SOCIAL_ACCOUNTS_CONNECT_START);
     BY_ID.put(SAVED_ANSWERS_LIST.id(), SAVED_ANSWERS_LIST);
     BY_ID.put(SAVED_ANSWERS_CREATE.id(), SAVED_ANSWERS_CREATE);
     BY_ID.put(SAVED_ANSWERS_UPDATE.id(), SAVED_ANSWERS_UPDATE);
